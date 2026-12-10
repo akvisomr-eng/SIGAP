@@ -47,6 +47,7 @@ import PacProgram from './pac/PacProgram.jsx';
 import PacUsulan from './pac/PacUsulan.jsx';
 import PacTps from './pac/PacTps.jsx';
 import PacInsiden from './pac/PacInsiden.jsx';
+import PacOrganisasi from './pac/PacOrganisasi.jsx';
 import PacLaporan from './pac/PacLaporan.jsx';
 import RelawanApp from './relawan/RelawanApp.jsx';
 
@@ -79,6 +80,7 @@ export default function App() {
         <Route path="usulan" element={<PacUsulan />} />
         <Route path="tps" element={<PacTps />} />
         <Route path="insiden" element={<PacInsiden />} />
+        <Route path="organisasi" element={<PacOrganisasi />} />
         <Route path="laporan" element={<PacLaporan />} />
         <Route path="*" element={<Navigate to="/pac" replace />} />
       </Route>

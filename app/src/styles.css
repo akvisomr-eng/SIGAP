@@ -35,7 +35,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe
 .kpi .lbl { color: var(--mut); font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; }
 .kpi .val { font-size: 26px; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
 .kpi .sub { color: var(--mut); font-size: 11px; }
-.kpi.good .val { color: var(--green); } .kpi.gold .val { color: var(--gold); } .kpi.blue .val { color: var(--blue); } .kpi.red .val { color: var(--red); }
+.kpi.good .val { color: var(--green); } .kpi.gold .val { color: var(--gold); } .kpi.blue .val { color: var(--blue); } .kpi.red .val { color: var(--red); } .kpi.purple .val { color: var(--purple); }
 
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
 .panel h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 1px; color: #cbd5e1; }

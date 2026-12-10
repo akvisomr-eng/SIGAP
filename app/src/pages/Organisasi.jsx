@@ -1,11 +1,27 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Kpi, Table, StatusBadge } from '../components/ui.jsx';
+import OrgAccessGuide from '../components/OrgAccessGuide.jsx';
 import { KABKOTA, fmt } from '../lib/demoData.js';
+import { demoMode, supabase } from '../lib/supabase.js';
+import { useAuth } from '../lib/auth.jsx';
 
 export default function Organisasi() {
-  const dpcVerified = KABKOTA.filter((k) => k.dpc === 'Terverifikasi').length;
-  const pacTotal = KABKOTA.reduce((a, k) => a + k.pac, 0);
-  const pacMadura = KABKOTA.filter((k) => ['3526','3527','3528','3529'].includes(k.code)).reduce((a, k) => a + k.pac, 0);
+  const { role } = useAuth();
+  const isAdmin = ['super_admin', 'national_admin'].includes(role?.role);
+  const [liveCounts, setLiveCounts] = useState(null);
+
+  useEffect(() => {
+    if (demoMode || !isAdmin) return undefined;
+    let on = true;
+    supabase.schema('core').from('role_assignment').select('scope_level').is('revoked_at', null).limit(5000)
+      .then(({ data, error }) => {
+        if (!on || error || !data) return;
+        const c = {};
+        data.forEach((r) => { const k = String(r.scope_level || '—'); c[k] = (c[k] || 0) + 1; });
+        setLiveCounts(c);
+      });
+    return () => { on = false; };
+  }, [isAdmin]);
 
   return (
     <>
@@ -34,6 +50,23 @@ export default function Organisasi() {
         </Table>
         <p className="mut small" style={{ marginTop: 10 }}>DPC belum terverifikasi: {KABKOTA.length - dpcVerified}. Prioritas pembentukan mengikuti <code>docs/JATIM_SCOPE.md</code> (Madura ✅ → Tapal Kuda → Malang → Pantura → lainnya).</p>
       </div>
+
+      {(isAdmin || demoMode) && (
+        <div className="panel">
+          <h2>Penanggung Jawab Aktif per Tingkat {demoMode ? '(contoh — mode demo)' : '(live dari core.role_assignment)'}</h2>
+          <div className="kpis">
+            <Kpi label="Nasional" value={liveCounts?.national ?? (demoMode ? 2 : '—')} tone="purple" />
+            <Kpi label="Kab/Kota (district)" value={liveCounts?.district ?? (demoMode ? 2 : '—')} tone="good" />
+            <Kpi label="Kecamatan (subdistrict)" value={liveCounts?.subdistrict ?? (demoMode ? 1 : '—')} tone="gold" />
+            <Kpi label="Desa (village)" value={liveCounts?.village ?? (demoMode ? 0 : '—')} />
+            <Kpi label="TPS (saksi)" value={liveCounts?.tps ?? (demoMode ? 3 : '—')} tone="blue" />
+          </div>
+          {!demoMode && !liveCounts && isAdmin && <p className="mut small">Memuat jumlah penugasan… (jika kosong: tidak ada peran aktif atau RLS membatasi).</p>}
+          <p className="mut small">Detail &amp; penetapan peran: menu <b>Pengguna &amp; Peran</b> (khusus super admin/nasional).</p>
+        </div>
+      )}
+
+      <OrgAccessGuide />
     </>
   );
 }

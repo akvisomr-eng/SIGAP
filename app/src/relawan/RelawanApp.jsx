@@ -323,6 +323,11 @@ export default function RelawanApp() {
             <li><b>110</b> Polri — ancaman kekerasan langsung.</li>
           </ul>
         </div>
+        <div className="rel-card">
+          <div className="rel-card-title">🏛️ Posisi Anda di SIGAP</div>
+          <p style={{ margin: 0, fontSize: 12, lineHeight: 1.7 }}>DPW Jawa Timur → DPC (kab/kota) → PAC (kecamatan) → Ranting (desa) → <b>Anda: Saksi/Kader TPS</b>.<br />Aplikasi ini terbuka karena peran <b>page_worker</b> terkunci ke TPS tugas Anda — bukan hak akses umum.</p>
+          <ul className="rel-mini"><li><b>Peran hanya dari Admin Provinsi</b> (super admin/nasional) lewat menu Pengguna &amp; Peran di dashboard provinsi — tidak diberikan otomatis saat daftar.</li><li>Butuh ubah tugas/TPS atau peran dicabut? Hubungi <b>DPC wilayah Anda</b> / DPW; pencabutan tercatat (<code>revoked_at</code>).</li><li>Tanpa peran, Anda hanya melihat halaman depan — tidak ada data partai.</li></ul>
+        </div>
         <p className="rel-hint" style={{ textAlign: 'center' }}>Pasal lengkap: buka <Link to="/regulasi">Pengetahuan Hukum &amp; PKPU</Link> di panel admin.</p>
       </main>}
 

@@ -3,6 +3,7 @@ import { useOutletContext, Link } from 'react-router-dom';
 import { Kpi, Table, StatusBadge, Empty } from '../components/ui.jsx';
 import { KABKOTA, TIM_SUKSES } from '../lib/demoData.js';
 import { kabToken, CONTOH_KECAMATAN } from '../lib/scope.js';
+import OrgAccessGuide from '../components/OrgAccessGuide.jsx';
 
 // Struktur organisasi wilayah: DPW → DPC kab → PAC kecamatan
 
@@ -42,6 +43,8 @@ export default function DpcOrganisasi() {
         </div>
         <p className="mut small" style={{ marginTop: 10 }}>Alur persetujuan: <b>PAC mengusulkan → DPC memverifikasi → DPW menetapkan.</b> Pembentukan/verifikasi PAC dilakukan DPC via menu <Link to="/pac">Konsol PAC</Link> dengan admin wilayah masing-masing.</p>
       </div>
+
+      <OrgAccessGuide />
 
       <div className="panel">
         <h2>Koordinator &amp; Penggerak di Wilayah</h2>
