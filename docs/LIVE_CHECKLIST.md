@@ -15,6 +15,7 @@ Tanggal: 10 Desember 2026 · Status: **LIVE di https://akvisomr-eng.github.io/SI
 - [x] Pendaftaran mandiri dibuka kembali (`disable_signup=false`, autoconfirm ON karena SMTP belum ada) — akun baru **tanpa peran** sampai Admin Provinsi menetapkan di Pengguna & Peran.
 - [x] Migrasi 0011: `field.tps_result` insert dibatasi provinsi/wilayah sendiri/TPS sendiri (`core.my_tps_ids()`); baca ikut dibatasi; `service.program_proposal` tidak bisa menitipkan usulan untuk wilayah orang lain.
 - [x] 4 akun demo dibuat (superadmin/DPC/PAC/saksi) dengan peran + scope; kredensial dikirim ke admin lewat chat (TIDAK ditulis di repo). Ganti password sebelum pemakaian produksi.
+- [x] Fix `email_change` NULL di 4 akun demo (10 Des 2026) — seed SQL manual meninggalkan `email_change` NULL → GoTrue gagal scan kolom string → error 500 "Database error querying schema" / "Database error finding user" pada Masuk & Daftar. Kolom token (`confirmation_token`, `recovery_token`, `email_change*`) untuk user hasil seed SQL HARUS di-set '' (bukan NULL). Dibuat via Dashboard/GoTrue = aman.
 - [x] Relawan live-sync: upload foto C1/insiden ke `sigap-bukti` → `photo_url`/`photo_path` tersimpan; `election_id=2` (2029), `party_id=17` (PPP); FK ke `ref.tps` — dropdown C1 mode live memuat TPS asli dari DB; `regency_id` dipilih relawan (38 kab/kota).
 - [x] Verifikasi migrasi 0010 via `pg_policies`: tidak ada policy `public` tersisa pada tabel lapangan; grants anon dicabut.
 
