@@ -1,17 +1,17 @@
 # SIGAP 2029 — Pemenangan PPP Se-Jawa Timur
 
-Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR RI, DPRD Provinsi (14 dapil), dan DPRD Kab/Kota (Mojokerto + Jember + Bangkalan + Sampang + Pamekasan; 33 kab/kota lain menyusul).
+Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR RI, DPRD Provinsi (14 dapil), dan DPRD Kab/Kota (Madura 4/4 + Jember + Mojokerto; 32 kab/kota lain menyusul).
 
 ## Isi repo
 
-- `web/index.html` — dashboard (di-generate dari `web/template.html` + data targets): tab **DPR RI se-Jatim (11 dapil)**, **DPRD Provinsi Jatim (14 dapil)**, dan **DPRD Kab/Kota (Mojokerto + Jember + Bangkalan + Sampang + Pamekasan, filter wilayah)**; filter status, grafik 2024 vs target, export CSV, estimasi TPS (Mojokerto).
+- `web/index.html` — dashboard (di-generate dari `web/template.html` + data targets): tab **DPR RI se-Jatim (11 dapil)**, **DPRD Provinsi Jatim (14 dapil)**, dan **DPRD Kab/Kota (Madura 4/4 + Jember + Mojokerto, filter wilayah)**; filter status, grafik 2024 vs target, export CSV, estimasi TPS (Mojokerto).
 - `data/jatim/dprd_provinsi_2024.json` — suara per partai/dapil DPRD Provinsi 2024 (sumber KPU via Wikipedia) — Sainte-Laguë recompute = 4 kursi PPP 2024 = hasil resmi.
 - `data/targets_dprd_provinsi_2029.json` — target PPP 2029 provinsi (7 kursi inti, gap +174.911; stretch 8 kursi).
 - `docs/TARGET_DPRD_PROVINSI_2029.md` — target & prioritas dapil provinsi.
 - `docs/STRATEGI_DPW_JATIM_2029.md` — strategi eksekutif se-Jawa Timur.
-- `docs/JATIM_SCOPE.md` — tracker cakupan data (provinsi ✅, DPR RI ✅ 11/11, kab/kota 5/38 ⚠️ — Mojokerto pilot + Jember + Bangkalan + Sampang + Pamekasan).
+- `docs/JATIM_SCOPE.md` — tracker cakupan data (provinsi ✅, DPR RI ✅ 11/11, kab/kota 6/38 ⚠️ — Mojokerto pilot + Jember + Bangkalan + Sampang + Pamekasan + Sumenep).
 - `data/jatim/jember_2024.json` — suara per partai/dapil DPRD Kab. Jember 2024 (sumber KPU via Wikipedia/SK KPU Jember 836/2024) — Sainte-Laguë recompute = 50 kursi = infobox resmi.
-- `data/targets_kabkota_2029.json` — target gabungan kab/kota (Mojokerto + Jember + Bangkalan + Sampang + Pamekasan, 37 kursi; Σ gap +101.116).
+- `data/targets_kabkota_2029.json` — target gabungan kab/kota (Madura 4/4 + Jember + Mojokerto, 45 kursi; Σ gap +116.134).
 - `docs/TARGET_JEMBER_2029.md` — target & validasi Sainte-Laguë Jember.
 - `data/jatim/dpr_ri_2024.json` — suara per partai/dapil DPR RI 2024 (sumber KPU via Wikipedia) — Sainte-Laguë recompute = 3 kursi potensial PPP = persis 3 kursi hangus PT.
 - `data/targets_dpr_ri_2029.json` — target PPP 2029 DPR RI (3 kursi REBUT: JTRI3/JTRI8/JTRI11, gap +119.369; hanya bermakna jika PT lolos).
@@ -33,6 +33,7 @@ Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR 
 | DPRD Kab/Kota Bangkalan | 5 kursi (91.694 suara) | **6 kursi** (5 pertahankan + rebut BK5; Σ 109.124 suara, gap +17.430) | ✅ data lengkap |
 | DPRD Kab/Kota Sampang | 6 kursi (85.589 suara) | **7 kursi** (SG1 pertahankan 2 + SG2/SG3/SG4/SG6 + rebut SG5; Σ 102.019 suara, gap +16.430) | ✅ data lengkap |
 | DPRD Kab/Kota Pamekasan | 7 kursi (109.530 suara, Ketua DPRD PPP) | **7 kursi** (pertahankan: PM1/PM2/PM5 1 kursi + PM3/PM4 2 kursi; Σ 128.807 suara, gap +19.277) | ✅ data lengkap |
+| DPRD Kab/Kota Sumenep | 6 kursi (71.947 suara, Waka II DPRD PPP) | **8 kursi** (1 per dapil; rebut SM2/SM5; Σ 86.965 suara, gap +15.018) | ✅ data lengkap |
 
 \* Hanya berarti jika PPP lolos ambang batas parlemen 2029 (belum final, lihat dokumen PT). Kursi DPRD tidak terikat PT.
 
@@ -42,11 +43,11 @@ Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR 
 python3 scripts/calculate_targets.py          # Mojokerto + JTRI8/JTM10
 python3 scripts/calculate_targets_provinsi.py # DPRD Provinsi
 python3 scripts/build_dpr_ri_dataset.py       # data/jatim/dpr_ri_2024.json (sumber: Wikipedia/KPU)
-python3 scripts/build_kabkota_dataset.py      # data/targets_kabkota_2029.json (Mojokerto + Jember + Bangkalan + Sampang + Pamekasan)
+python3 scripts/build_kabkota_dataset.py      # data/targets_kabkota_2029.json (Madura 4/4 + Jember + Mojokerto)
 python3 scripts/build_dashboard.py            # web/index.html
 python3 -m http.server 8080 --directory web   # preview
 ```
 
-Catatan: `scripts/build_dpr_ri_dataset.py` mengandung tabel suara 2024 (transkripsi manual dari Wikipedia — jangan tulis ulang dari sumber lain tanpa verifikasi ke Dokumen D Hasil KPU RI). `scripts/build_kabkota_dataset.py` mengandung tabel Jember, Bangkalan, Sampang & Pamekasan dengan assertion Sainte-Laguë == infobox resmi.
+Catatan: `scripts/build_dpr_ri_dataset.py` mengandung tabel suara 2024 (transkripsi manual dari Wikipedia — jangan tulis ulang dari sumber lain tanpa verifikasi ke Dokumen D Hasil KPU RI). `scripts/build_kabkota_dataset.py` mengandung tabel Jember, Bangkalan, Sampang, Pamekasan & Sumenep dengan assertion Sainte-Laguë == infobox resmi.
 
 Supabase: SQL via Supabase `execute_query` (atau jalankan migration berurutan).
