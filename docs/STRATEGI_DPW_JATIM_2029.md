@@ -6,17 +6,18 @@
 
 - DPRD Provinsi: **4 kursi** (JTM3, JTM4, JTM5, JTM14) dari 120 kursi; 978.008 suara (4,28%).
 - DPR RI: **0 kursi** (PPP se-Jatim 1.203.974 suara, 5,11%; 3 kursi hangus karena PT 4% nasional — JTRI3 153.261, JTRI8 116.554, JTRI11 408.412; PPP nasional 3,87%).
-- DPRD Kab/Kota: **15 kursi** (Mojokerto pilot: 5 kursi dari 8 dapil; Jember: 5 kursi dari 7 dapil; Bangkalan: 5 kursi dari 6 dapil); 35 kab/kota lain belum masuk DB.
+- DPRD Kab/Kota: **21 kursi** (Mojokerto pilot: 5 kursi dari 8 dapil; Jember: 5 kursi dari 7 dapil; Bangkalan: 5 kursi dari 6 dapil; Sampang: 6 kursi dari 6 dapil); 34 kab/kota lain belum masuk DB.
 
 ## Target 2029
 
 1. **DPRD Provinsi — 7 kursi inti** (4 pertahankan + 3 rebut): gap +174.911 suara. Pertahankan JTM4/JTM14/JTM5/JTM3; rebut JTM13 Lamongan/Gresik (+18.868), JTM6 Malang/Batu (+25.229), JTM10 Mojokerto+Jombang (+30.356). Stretch JTM12 → 8 kursi. Detail: `docs/TARGET_DPRD_PROVINSI_2029.md`.
 2. **DPR RI — 3 kursi REBUT** (hanya jika PPP lolos PT nasional; 2029 belum final): **JTRI8** 137.068 (+20.514), **JTRI3** 180.235 (+26.974), **JTRI11** 480.293 (+71.881) — Σ 797.596, gap +119.369. Sainte-Laguë recompute = persis 3 kursi hangus 2024. Termurah: JTRI8 (terintegrasi target provinsi JTM10 & kab/kota Mojokerto), lalu JTRI3, lalu JTRI11 (Madura — basis terkuat PPP se-Jatim, 13,71%). Detail: `docs/TARGET_DPR_RI_2029.md`.
-3. **DPRD Kab/Kota — 3 wilayah lengkap (Mojokerto pilot + Jember + Bangkalan):**
+3. **DPRD Kab/Kota — 4 wilayah lengkap (Mojokerto pilot + Jember + Bangkalan + Sampang):**
    - Mojokerto: target 10 kursi kab/kota dalam 8 dapil (5 bertahan MJ1/MJ2/MJ3/MJ5/KM3 + rebut MJ4/KM1/KM2 + naik MJ5/KM3) — `docs/TARGET_2029.md`, `docs/STRATEGI_PPP_MOJOKERTO_2029.md`.
    - Jember: **7 kursi** (5 pertahankan JE2/JE3/JE4/JE6/JE7 + rebut JE1 +4.727 & JE5 +8.196; Σ target 121.366, gap +26.247) — `docs/TARGET_JEMBER_2029.md`. Jember selaras target provinsi JTM5 (Jember–Lumajang).
    - Bangkalan: **6 kursi** (5 pertahankan BK1/BK2/BK3/BK4/BK6 + rebut BK5 +2.796; Σ target 109.124, gap +17.430) — `docs/TARGET_BANGKALAN_2029.md`. Bangkalan selaras target provinsi JTM14 & DPR RI JTRI11 (basis terkuat PPP se-Jatim, 11,99% — BK4 20,89%).
-   - Setelah tiga wilayah terbukti, replikasi pola ekstraksi ke sisa Madura (Sampang, Pamekasan, Sumenep), Tapal Kuda lain, Malang, Pantura (urutan di `docs/JATIM_SCOPE.md`).
+   - Sampang: **7 kursi** (SG1 pertahankan 2 kursi + SG2/SG3/SG4/SG6 pertahankan + rebut SG5 +2.673; Σ target 102.019, gap +16.430) — `docs/TARGET_SAMPANG_2029.md`. Sampang juga selaras JTM14/JTRI11 (85.589 suara, 11,65%; SG1 20,35%).
+   - Setelah empat wilayah terbukti, replikasi pola ekstraksi ke sisa Madura (Pamekasan, Sumenep), Tapal Kuda lain, Malang, Pantura (urutan di `docs/JATIM_SCOPE.md`).
 
 ## Struktur & SDM
 
@@ -25,7 +26,7 @@
 
 ## Timeline
 
-- **2026:** kelengkapan data (35 kab/kota tersisa + verifikasi Dokumen D Hasil KPU RI), struktur DPC/PAC prioritas (Madura, Tapal Kuda, Pantura), audit TPS 2024, advokasi PT 2029 (PPP usul 2,5%).
+- **2026:** kelengkapan data (34 kab/kota tersisa + verifikasi Dokumen D Hasil KPU RI), struktur DPC/PAC prioritas (Madura, Tapal Kuda, Pantura), audit TPS 2024, advokasi PT 2029 (PPP usul 2,5%).
 - **2027:** kader TPS di dapil prioritas, program basis (pesantren, UMKM, petani), survei internal.
 - **2028:** penetapan caleg (provinsi & DPR RI), saksi 100% TPS prioritas, target per TPS.
 - **2029:** kampanye, pengawalan suara, rekap per TPS real-time (SIGAP v1).
