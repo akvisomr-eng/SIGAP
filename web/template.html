@@ -49,7 +49,7 @@
   <div class="tabs">
     <button id="tab-dpri" class="on" onclick="setTab('dpri')">🏛️ DPR RI se-Jatim (11 dapil)</button>
     <button id="tab-prov" onclick="setTab('prov')">🏛️ DPRD Provinsi Jatim (14 dapil)</button>
-    <button id="tab-mojo" onclick="setTab('mojo')">🏘️ DPRD Kab/Kota (Mojokerto + Jember)</button>
+    <button id="tab-mojo" onclick="setTab('mojo')">🏘️ DPRD Kab/Kota (Mojokerto+Jember+Bangkalan)</button>
   </div>
   <div id="sec-dpri"></div>
   <div id="sec-prov" style="display:none"></div>
@@ -151,21 +151,21 @@ function detailHTMLProv(d){
 }
 function kabRows(){ return region==='ALL' ? KABKOTA.dapil : KABKOTA.dapil.filter(x=>x.regency===region); }
 function regionHTML(){
-  const rs=['ALL','Kab. Mojokerto','Kota Mojokerto','Kab. Jember'];
+  const rs=['ALL','Kab. Mojokerto','Kota Mojokerto','Kab. Jember','Kab. Bangkalan'];
   return `<div class="filters"><span class="mut small" style="align-self:center">Wilayah:</span>${rs.map(r=>`<button class="${region===r?'on':''}" onclick="region='${r}';renderAll()">${r==='ALL'?'Semua':r}</button>`).join('')}</div>`;
 }
 function renderMojo(){
   const all = KABKOTA.dapil, d = kabRows(), t = KABKOTA.totals;
   document.getElementById('sec-mojo').innerHTML = `
     <div class="kpis">
-      <div class="kpi"><span>PPP 2024</span><b>${fmt(t.ppp_votes_2024)} suara</b><span>10 kursi (Mojokerto 5 + Jember 5)</span></div>
-      <div class="kpi"><span>Target 2029</span><b>${fmt(t.target_votes_2029)} suara</b><span>17 kursi kab/kota • gap +${fmt(t.gap_votes)}</span></div>
-      <div class="kpi"><span>REBUT termurah</span><b>KM1 +995</b><span>KM2 +1.679 • MJ4 +2.499 • JE1 +4.727</span></div>
-      <div class="kpi"><span>Jember (baru)</span><b>7 kursi</b><span>target 121.366 suara • gap +26.247 (JE1 & JE5 REBUT)</span></div>
+      <div class="kpi"><span>PPP 2024</span><b>${fmt(t.ppp_votes_2024)} suara</b><span>15 kursi (Mojokerto 5 + Jember 5 + Bangkalan 5)</span></div>
+      <div class="kpi"><span>Target 2029</span><b>${fmt(t.target_votes_2029)} suara</b><span>23 kursi kab/kota • gap +${fmt(t.gap_votes)}</span></div>
+      <div class="kpi"><span>REBUT termurah</span><b>KM1 +995</b><span>KM2 +1.679 • MJ4 +2.499 • BK6/BK1 (tahan kursi ~1.8rb)</span></div>
+      <div class="kpi"><span>Bangkalan (Madura)</span><b>6 kursi</b><span>5 pertahankan + BK5 rebut • Σ 109.124 suara • gap +17.430</span></div>
     </div>
     <div class="card">
-      <h2 style="margin-top:0">DPRD Kab/Kota — target per dapil (Mojokerto + Jember, 2/38)</h2>
-      <p class="mut">Kabupaten Jember: data KPU via Wikipedia (Sainte-Laguë = 50 kursi resmi = infobox ✓). Mojokerto: pilot awal. Target JTM10 (provinsi) & JTRI8 (DPR RI) tidak digandakan di sini — lihat tab masing-masing. Est. TPS hanya untuk Mojokerto.</p>
+      <h2 style="margin-top:0">DPRD Kab/Kota — target per dapil (Mojokerto + Jember + Bangkalan, 3/38)</h2>
+      <p class="mut">Jember & Bangkalan: data KPU via Wikipedia (Sainte-Laguë = 50 kursi resmi = infobox ✓). Mojokerto: pilot awal. Target JTM10 (provinsi) & JTRI8 (DPR RI) tidak digandakan — lihat tab masing-masing. Est. TPS hanya untuk Mojokerto.</p>
       ${regionHTML()}
       ${filtersHTML()}
       ${tableHTML(d, optsKab)}
@@ -211,7 +211,7 @@ function renderScope(){
     <p class="small"><b>✅ DPR RI:</b> 11/11 dapil lengkap (data KPU via Wikipedia + konfirmasi alokasi 87 kursi). Target: 3 kursi REBUT — JTRI8 (+20.514), JTRI3 (+26.974), JTRI11 (+71.881); semua bergantung pada PT nasional 2029.</p>
     <p class="small"><b>✅ DPRD Provinsi Jatim:</b> 14/14 dapil lengkap (Sainte-Laguë = 4 kursi PPP 2024 = hasil resmi). Target inti: 7 kursi, gap +174.911.</p>
     </div><div>
-    <p class="small"><b>✅ DPRD Kab/Kota:</b> 2/38 lengkap (Mojokerto pilot + Jember, keduanya Sainte-Laguë tervalidasi). Urutan berikutnya: Madura (Bangkalan, Sampang, Pamekasan, Sumenep), lalu Tapal Kuda lain (Lumajang, Banyuwangi, Bondowoso, Situbondo).</p>
+    <p class="small"><b>✅ DPRD Kab/Kota:</b> 3/38 lengkap (Mojokerto, Jember, Bangkalan — Sainte-Laguë tervalidasi vs infobox resmi). Urutan berikutnya: Sampang, Pamekasan, Sumenep (Madura sisa), lalu Tapal Kuda (Lumajang, Banyuwangi, Bondowoso, Situbondo).</p>
     <p class="small"><b>Langkah:</b> lanjutkan ekstraksi per kab/kota dari Wikipedia/KPU (pola Jember di <code>scripts/build_kabkota_dataset.py</code>) dan verifikasi ke Dokumen D Hasil kab/kota. Lihat <code>docs/JATIM_SCOPE.md</code>.</p>
   </div></div>`;
 }

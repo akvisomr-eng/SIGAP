@@ -26,6 +26,16 @@ JEMBER = {
  "JE7": ("Sumberbaru, Umbulsari, Tanggul, Semboro, Bangsalsari", 9, [41260,50785,31784,19263,30493,539,1444,16400,552,510,551,11551,517,3849,2974,8827,22852,421,244572]),
 }
 JMBER_SEATS_INFOBOX = {"PKB": 8, "Gerindra": 10, "PDIP": 8, "Golkar": 6, "NasDem": 6, "PKS": 6, "PPP": 5, "PAN": 1}  # 50 kursi resmi
+# Bangkalan: KPU via Wikipedia (SK KPU Kab. Bangkalan 869/2024, diubah 1477/2024). 2024 dapil (PKPU 6/2023).
+BANGKALAN = {
+ "BK1": ("Bangkalan, Socah, Arosbaya", 9, [25305,12655,28737,15415,5111,163,76,3395,140,8715,25,9751,116,8824,316,91,10709,244,129788]),
+ "BK2": ("Geger, Klampis, Sepulu", 9, [24208,12642,25983,13869,14218,86,38,845,183,5857,17,11294,72,4233,50,22,18570,32,132219]),
+ "BK3": ("Tanjung Bumi, Kokop, Konang", 9, [34961,13121,5008,51,13218,8,9593,7989,18,12563,9,11261,4847,12074,38,15,12573,18,137365]),
+ "BK4": ("Blega, Modung, Galis", 9, [22165,15902,12595,10716,11193,5,2,2484,492,4438,0,12384,1,12063,1251,11552,30968,2,148213]),
+ "BK5": ("Burneh, Tanah Merah", 6, [13904,11334,9536,11066,12394,30,13,9636,13,271,6,10029,14,8042,4233,27,8537,34,99119]),
+ "BK6": ("Kamal, Kwanyar, Labang, Tragah", 8, [28318,21030,22197,8241,2801,99,31,2263,15,6393,16,2370,35,12357,1684,27,10337,77,118291]),
+}
+BANGKALAN_SEATS_INFOBOX = {"PKB": 9, "PDIP": 7, "Gerindra": 6, "Golkar": 5, "PAN": 5, "PPP": 5, "NasDem": 4, "Demokrat": 4, "Hanura": 2, "Gelora": 1, "PKS": 1, "Perindo": 1}  # 50 kursi resmi
 
 def sl(votes, seats):
     won = {p: 0 for p in votes}
@@ -51,31 +61,39 @@ def min_votes(votes, seats, want, party="PPP"):
         else: lo = mid + 1
     return lo
 
-# --- Jember baseline + validasi ---
-jember_rows, tot_sanity = [], {"total": 0}
-for code, (wilayah, seats, row) in JEMBER.items():
-    votes = dict(zip(PARTIES, row[:-1]))
-    s = sum(votes.values())
-    assert s == row[-1], f"{code}: {s} != {row[-1]}"
-    won = sl(votes, seats)
-    tot_sanity["total"] += s
-    jember_rows.append({"code": code, "wilayah": wilayah, "seats": seats, "total_valid": row[-1],
-                        "votes": votes, "seats_2024_recompute": won})
-assert tot_sanity["total"] == 1362953
-agg = {p: 0 for p in PARTIES}
-for r in jember_rows:
-    for p in PARTIES: agg[p] += r["seats_2024_recompute"][p] if isinstance(r["seats_2024_recompute"], dict) else r["seats_2024_recompute"].get(p, 0)
-# seats_2024_recompute already dict
-recomp = {p: 0 for p in PARTIES}
-for r in jember_rows:
-    for p, n in r["seats_2024_recompute"].items(): recomp[p] += n
-assert {p: n for p, n in recomp.items() if n} == JMBER_SEATS_INFOBOX, f"Sainte-Laguë != infobox: { {p:n for p,n in recomp.items() if n} }"
+# --- Baseline + validasi (pola sama per kabupaten) ---
+def load_region(table, grand_total, seats_infobox):
+    rows, tot = [], 0
+    for code, (wilayah, seats, row) in table.items():
+        votes = dict(zip(PARTIES, row[:-1]))
+        s = sum(votes.values())
+        assert s == row[-1], f"{code}: {s} != {row[-1]}"
+        won = sl(votes, seats)
+        tot += s
+        rows.append({"code": code, "wilayah": wilayah, "seats": seats, "total_valid": row[-1],
+                     "votes": votes, "seats_2024_recompute": won})
+    assert tot == grand_total, f"{tot} != {grand_total}"
+    recomp = {p: 0 for p in PARTIES}
+    for r in rows:
+        for p, n in r["seats_2024_recompute"].items(): recomp[p] += n
+    assert {p: n for p, n in recomp.items() if n} == seats_infobox, f"Sainte-Laguë != infobox: { {p:n for p,n in recomp.items() if n} }"
+    return rows
+
+jember_rows = load_region(JEMBER, 1362953, JMBER_SEATS_INFOBOX)
 print("validasi Sainte-Laguë Jember == infobox resmi (50 kursi) ✓")
+bangkalan_rows = load_region(BANGKALAN, 764995, BANGKALAN_SEATS_INFOBOX)
+print("validasi Sainte-Laguë Bangkalan == infobox resmi (50 kursi) ✓")
 
 (ROOT / "data/jatim/jember_2024.json").write_text(json.dumps(
     {"source": "KPU via Wikipedia (DPRD Kabupaten Jember, tabel Hasil pemilihan umum 2024; sumber SK KPU Kabupaten Jember 836/2024 & 914/2024), akses 2026-12-10",
      "election_id": 1, "body_level": "dprd_kabkota", "regency": "Kabupaten Jember", "regency_id": 3509,
      "dapil": [{**r, "name": f"Jember {r['code'][2:]}", "seats_2024_recompute": {p: n for p, n in r["seats_2024_recompute"].items() if n}} for r in jember_rows]},
+    indent=2, ensure_ascii=False))
+(ROOT / "data/jatim/bangkalan_2024.json").write_text(json.dumps(
+    {"source": "KPU via Wikipedia (DPRD Kabupaten Bangkalan, tabel Hasil pemilihan umum 2024; sumber SK KPU Kab. Bangkalan 869/2024, diubah 1477/2024), akses 2026-12-10",
+     "election_id": 1, "body_level": "dprd_kabkota", "regency": "Kabupaten Bangkalan", "regency_id": 3526,
+     "note": "Dapil 2024 (PKPU 6/2023): B5 = Burneh/Tanah Merah (6 kursi), B6 = Kamal/Kwanyar/Labang/Tragah (8 kursi) — berbeda dari dapil 2019.",
+     "dapil": [{**r, "name": f"Bangkalan {r['code'][2:]}", "seats_2024_recompute": {p: n for p, n in r["seats_2024_recompute"].items() if n}} for r in bangkalan_rows]},
     indent=2, ensure_ascii=False))
 
 # --- Targets 2029 ---
@@ -106,15 +124,14 @@ for r in mojo["dapil"]:
         r = {**r, "regency": "Kota Mojokerto"}; combined.append(r)
     # JTM10 & JTRI8 sengaja tidak digandakan — lihat tab Provinsi & DPR RI
 
-je_targets = []
-for r in jember_rows:
-    code = r["code"]; votes = r["votes"]
-    won = r["seats_2024_recompute"]
-    ppp_cur = won.get("PPP", 0)
-    je_targets.append(target_row(code, f"Jember {code[2:]}", "Kab. Jember", "dprd_kabkota", r["seats"],
-                                 r["total_valid"], votes, ppp_cur, 1, None,
-                                 {"wilayah": r["wilayah"]}))
-combined += je_targets
+for region_rows, label, prefix in ((jember_rows, "Jember", "Kab. Jember"), (bangkalan_rows, "Bangkalan", "Kab. Bangkalan")):
+    for r in region_rows:
+        code = r["code"]; votes = r["votes"]
+        won = r["seats_2024_recompute"]
+        ppp_cur = won.get("PPP", 0)
+        combined.append(target_row(code, f"{label} {code[2:]}", prefix, "dprd_kabkota", r["seats"],
+                                   r["total_valid"], votes, ppp_cur, 1, None,
+                                   {"wilayah": r["wilayah"]}))
 
 tot = {
  "ppp_votes_2024": sum(r["ppp_votes_2024"] for r in combined),
@@ -125,7 +142,7 @@ tot = {
 }
 out = {"generated": "2026-12-10", "method": "Sainte-Lague (kab/kota: tanpa PT)",
        "assumptions": {"growth_total_valid": GROWTH, "safety_margin": MARGIN},
-       "note": "Mojokerto (MJ*/KM*) dari data/targets_2029.json; Jember dari data/jatim/jember_2024.json. JTM10/JTRI8 tidak digandakan di sini.",
+       "note": "Mojokerto (MJ*/KM*) dari data/targets_2029.json; Jember & Bangkalan dari data/jatim/*_2024.json. JTM10/JTRI8 tidak digandakan di sini.",
        "totals": tot, "dapil": combined}
 (ROOT / "data/targets_kabkota_2029.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
 print(json.dumps(tot, indent=2))
