@@ -50,6 +50,39 @@ export default function RelawanApp() {
     ['jas', 'Jaket/rompi saksi + atribut PPP'],
   ];
 
+  const TUGAS_SEED = [
+    { id: 'wa-1', judul: 'Pesan WA: “Ayo coklit! Pastikan nama Anda masuk DPT”', jenis: 'Pesan WA', teks: 'Saudara/i, pastikan nama Anda & keluarga terdaftar dalam DPT 2029. Periksa ke TPS terdekat atau hubungi kader PPP di desa Anda. #Coklit2029 #PPPJawaTimur' },
+    { id: 'wa-2', judul: 'Poster: “Satu TPS, Satu Kemenangan”', jenis: 'Poster', teks: 'Unduh poster resmi dari grup PAC Anda dan sebarkan ke status WhatsApp / story IG.' },
+    { id: 'wa-3', judul: 'Video 30″: program “Harga Kebutuhan Rakyat”', jenis: 'Video', teks: 'Video kampanye 30 detik — sebarkan ke grup keluarga & RT/RW.' },
+    { id: 'wa-4', judul: 'Ajakan hadir pengajian akbar PAC', jenis: 'Pesan WA', teks: 'Undangan: Pengajian Akbar PAC setempat — hadirkan warga. Lihat grup PAC untuk waktu & tempat.' },
+  ];
+  const [tugas, setTugas] = useState(() => load('sigap_relawan_tugas', { tersebar: 0, target: 30, doneIds: [] }));
+  const [kunjungan, setKunjungan] = useState(() => load('sigap_relawan_kunjungan', []));
+  const [visit, setVisit] = useState({ rtRw: '', keperluan: 'coklit', catatan: '' });
+  const [installPrompt, setInstallPrompt] = useState(null);
+  React.useEffect(() => {
+    const h = (e) => { e.preventDefault(); setInstallPrompt(e); };
+    window.addEventListener('beforeinstallprompt', h);
+    return () => window.removeEventListener('beforeinstallprompt', h);
+  }, []);
+  const bagikanTugas = async (item) => {
+    try {
+      if (navigator.share) await navigator.share({ title: item.judul, text: item.teks });
+      else { await navigator.clipboard?.writeText(item.teks); notify('Teks disalin — tempel ke WA/IG'); }
+      const next = { ...tugas, tersebar: tugas.tersebar + 1, doneIds: [...new Set([...(tugas.doneIds || []), item.id])] };
+      setTugas(next); save('sigap_relawan_tugas', next);
+    } catch { /* user batal share */ }
+  };
+  const tambahKunjungan = (e) => {
+    e.preventDefault();
+    if (!visit.rtRw.trim()) { notify('Isi RT/RW atau keterangan lokasi', 'error'); return; }
+    const next = [{ id: Date.now(), ...visit, rtRw: visit.rtRw.trim(), catatan: visit.catatan.trim(), created_at: new Date().toISOString() }, ...kunjungan];
+    setKunjungan(next); save('sigap_relawan_kunjungan', next);
+    setVisit({ rtRw: '', keperluan: 'coklit', catatan: '' });
+    notify('Kunjungan tercatat — laporkan rekap ke PAC Anda');
+  };
+  const pasangApk = async () => { if (!installPrompt) return; installPrompt.prompt(); try { await installPrompt.userChoice; } catch {} setInstallPrompt(null); };
+
   const setProfileSave = (next) => { setProfile(next); save('sigap_relawan_profile', next); };
   const setQueueSave = (next) => { setQueue(next); save('sigap_relawan_queue', next); };
   const setChecksSave = (k) => { const next = { ...checks, [k]: !checks[k] }; setChecks(next); save('sigap_hariH_checks', next); };
@@ -127,7 +160,7 @@ export default function RelawanApp() {
   return (
     <div className="relawan-shell">
       <header className="relawan-top">
-        <div className="relawan-brand"><span className="relawan-logo">☾★</span><div><b>SIGAP Relawan</b><small>DPW PPP Jawa Timur • {demoMode ? 'MODE DEMO' : 'LIVE'}</small></div></div>
+        <div className="relawan-brand"><span className="relawan-logo">☾★</span><div><b>SIGAP Relawan</b><small>DPW PPP JATIM • {demoMode ? 'MODE DEMO' : 'LIVE'} • v1</small></div></div>
         <Link to="/" className="relawan-admin-link">Panel Admin →</Link>
       </header>
 
@@ -135,6 +168,9 @@ export default function RelawanApp() {
         <div className="rel-hero">
           <div className="rel-countdown"><b>{cd.text}</b><small>menuju Pemilu 2029 (target internal — sesuaikan bila PKPU jadwal terbit)</small></div>
         </div>
+        {installPrompt && (
+          <button className="rel-save-btn" style={{ background: '#fbbf24' }} onClick={pasangApk}>📲 Pasang SIGAP Relawan di HP (ikon layaknya aplikasi)</button>
+        )}
         <label className="rel-field"><span>Nama Anda</span><input value={profile.nama} onChange={(e) => setProfileSave({ ...profile, nama: e.target.value })} placeholder="mis. Lukman Hakim" /></label>
         <label className="rel-field"><span>Peran</span><select value={profile.peran} onChange={(e) => setProfileSave({ ...profile, peran: e.target.value })}>{['Saksi C1', 'Saksi Cadangan', 'Kader Coklit', 'Relawan Digital', 'Penggerak PAC', 'Koordinator TPS'].map((p) => <option key={p}>{p}</option>)}</select></label>
         <label className="rel-field"><span>Wilayah tugas</span><input value={profile.wilayah} onChange={(e) => setProfileSave({ ...profile, wilayah: e.target.value })} placeholder="mis. Blega, Bangkalan" /></label>
@@ -196,6 +232,51 @@ export default function RelawanApp() {
         </form>
       </main>}
 
+      {tab === 'sosialisasi' && <main className="relawan-body">
+        <div className="rel-card">
+          <div className="rel-card-title">📣 Misi Sebar Hari Ini</div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}><b style={{ fontSize: 22 }}>{tugas.tersebar} <small style={{ fontSize: 11, color: '#7fd6a4' }}>/ target {tugas.target}</small></b><span className="rel-status ok">{Math.min(100, Math.round((tugas.tersebar / tugas.target) * 100))}%</span></div>
+          <div className="rel-progress"><div style={{ width: `${Math.min(100, (tugas.tersebar / tugas.target) * 100)}%` }} /></div>
+          <p className="rel-hint">Sebar bahan resmi ke status WA / grup / story. <b>Hanya materi resmi PAC/DPC/DPW</b> — jangan sebarkan hoaks. Setiap “Bagikan” dihitung 1.</p>
+        </div>
+        {TUGAS_SEED.map((item) => (
+          <div key={item.id} className="rel-card">
+            <div className="rel-card-title">{item.jenis === 'Video' ? '🎬' : item.jenis === 'Poster' ? '🖼️' : '💬'} {item.jenis}</div>
+            <p style={{ margin: 0, fontSize: 13 }}>{item.judul}</p>
+            <button className="rel-save-btn" onClick={() => bagikanTugas(item)}>📤 Bagikan Sekarang</button>
+          </div>
+        ))}
+        <div className="rel-card accent">
+          <div className="rel-card-title">⛔ Jangan Lakukan</div>
+          <ul className="rel-mini"><li>Jangan sebarkan isu SARA / hoaks — ini pelanggaran & merugikan partai.</li><li>Jangan kampanye di luar masa kampanye resmi (PKPU).</li><li>Jangan sebar data warga — hanya dengan persetujuan (opt-in).</li></ul>
+        </div>
+      </main>}
+
+      {tab === 'kunjungan' && <main className="relawan-body">
+        <form className="rel-card" onSubmit={tambahKunjungan}>
+          <div className="rel-card-title">🏘️ Kunjungan Rumah / Bantu Coklit</div>
+          <label className="rel-field"><span>RT/RW atau titik lokasi</span><input value={visit.rtRw} onChange={(e) => setVisit({ ...visit, rtRw: e.target.value })} placeholder="mis. RT 02/RW 03, Dusun Blega Barat" required /></label>
+          <label className="rel-field"><span>Keperluan</span><select value={visit.keperluan} onChange={(e) => setVisit({ ...visit, keperluan: e.target.value })}><option value="coklit">Coklit / pendataan warga</option><option value="sosialisasi">Sosialisasi program</option><option value="aspirasi">Serap aspirasi warga</option><option value="jemput-bola">Jemput bola (lansia/disabilitas)</option></select></label>
+          <label className="rel-field"><span>Catatan (jumlah KK, temuan, tindak lanjut)</span><textarea rows="2" value={visit.catatan} onChange={(e) => setVisit({ ...visit, catatan: e.target.value })} placeholder="mis. 12 KK ditemui, 3 warga belum terdaftar — sudah dicatat untuk pantarlih" /></label>
+          <button className="rel-save-btn" type="submit">💾 Simpan Kunjungan</button>
+          <p className="rel-hint">Data tersimpan di HP. Rekap kunjungan tunjukkan ke PAC setempat saat pertemuan — jangan sebar data warga ke grup umum.</p>
+        </form>
+        <div className="rel-card">
+          <div className="rel-card-title">📊 Rekap Anda</div>
+          <div className="rel-grid2" style={{ textAlign: 'center' }}>
+            <div><b style={{ fontSize: 22 }}>{kunjungan.length}</b><small style={{ display: 'block', color: '#7fd6a4' }}>total kunjungan</small></div>
+            <div><b style={{ fontSize: 22 }}>{kunjungan.filter((k) => k.keperluan === 'coklit').length}</b><small style={{ display: 'block', color: '#7fd6a4' }}>kunjungan coklit</small></div>
+          </div>
+        </div>
+        {kunjungan.slice(0, 10).map((k) => (
+          <div key={k.id} className="rel-queue-item">
+            <div className="rel-queue-head"><b>🏘️ {k.rtRw}</b><span className="rel-status ok">{k.keperluan.toUpperCase()}</span></div>
+            <div className="rel-queue-body">{k.catatan || '—'}</div>
+            <div className="rel-queue-foot"><small>{new Date(k.created_at).toLocaleString('id-ID')}</small><button className="rel-delete" onClick={() => { const next = kunjungan.filter((x) => x.id !== k.id); setKunjungan(next); save('sigap_relawan_kunjungan', next); }}>Hapus</button></div>
+          </div>
+        ))}
+      </main>}
+
       {tab === 'antrian' && <main className="relawan-body">
         <div className="rel-card">
           <div className="rel-card-title">📡 Antrian Laporan ({pendingCount} belum tersinkron)</div>
@@ -247,6 +328,8 @@ export default function RelawanApp() {
 
       <nav className="relawan-bottom">
         <TabBtn id="beranda" current={tab} onClick={setTab} ico="🏠" label="Beranda" />
+        <TabBtn id="sosialisasi" current={tab} onClick={setTab} ico="📣" label="Sebar" />
+        <TabBtn id="kunjungan" current={tab} onClick={setTab} ico="🏘️" label="Kunjungan" />
         <TabBtn id="c1" current={tab} onClick={setTab} ico="🗳️" label="Lapor C1" />
         <TabBtn id="insiden" current={tab} onClick={setTab} ico="🚨" label="Insiden" />
         <TabBtn id="antrian" current={tab} onClick={setTab} ico="📡" label={`Antrian${pendingCount ? ` (${pendingCount})` : ''}`} />

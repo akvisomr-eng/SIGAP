@@ -209,9 +209,44 @@ kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 5
 .rel-status { font-size: 9px; font-weight: 800; border-radius: 999px; padding: 2px 8px; align-self: start; letter-spacing: .5px; }
 .rel-status.ok { background: #14532d; color: #bbf7d0; } .rel-status.wait { background: #92400e; color: #fde68a; }
 .rel-delete { background: transparent; border: 0; color: #f87171; font-size: 11px; cursor: pointer; text-decoration: underline; }
-.relawan-bottom { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #0d2417; border-top: 1px solid #14532d; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 30; }
+.relawan-bottom { position: sticky; bottom: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: #0d2417; border-top: 1px solid #14532d; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 30; }
 .rel-tab { background: transparent; border: 0; color: #7fd6a4; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; cursor: pointer; min-height: 52px; }
 .rel-tab span { font-size: 18px; line-height: 1; }
 .rel-tab small { font-size: 8px; letter-spacing: .2px; }
 .rel-tab.active { background: #123524; color: #bbf7d0; }
 @media (min-width: 481px) { .relawan-shell { margin: 12px auto; border-radius: 24px; overflow: hidden; min-height: calc(100vh - 24px); box-shadow: 0 24px 80px rgba(0,0,0,.6); } }
+
+/* ===== Portal shell DPC/PAC — aplikasi mandiri bertema per jenjang ===== */
+.portal-shell { display: flex; min-height: 100vh; background: var(--bg); color: var(--text); width: 100%; }
+.portal-side { width: 252px; flex-shrink: 0; background: var(--bg2); border-right: 1px solid var(--line); padding: 16px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+.portal-side .foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 6px; }
+.portal-body { padding: 18px 20px 64px; max-width: 1440px; width: 100%; margin: 0 auto; }
+.portal-topbar { display: flex; align-items: center; gap: 12px; padding: 12px 20px; position: sticky; top: 0; z-index: 30; }
+.portal-topbar h1 { font-size: 15px; margin: 0; }
+.portal-hamburger { display: none; background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 8px; font-size: 17px; padding: 6px 10px; cursor: pointer; }
+.portal-lock { font-size: 10px; color: #86efac; border: 1px solid #166534; background: #052e1b; border-radius: 999px; padding: 4px 11px; letter-spacing: .4px; white-space: nowrap; }
+.portal-lock.free { color: #bfdbfe; border-color: #1e3a8a; background: #101f3d; }
+.theme-pac .portal-side .logo { background: linear-gradient(135deg, #b45309, #fbbf24); color: #241203; }
+.theme-pac .nav-item.active { background: linear-gradient(90deg, rgba(245,158,11,.18), transparent); border-left: 3px solid #f59e0b; color: #fde68a; }
+.theme-pac .portal-lock { color: #fde68a; border-color: #92400e; background: #241505; }
+.theme-dpc .portal-side .logo { background: linear-gradient(135deg, #166534, #2dd4bf); }
+.theme-dpc .nav-item.active { background: linear-gradient(90deg, rgba(45,212,191,.18), transparent); border-left: 3px solid var(--accent); color: #a7f3d0; }
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50; }
+@media (max-width: 940px) {
+  .portal-side { position: fixed; z-index: 60; left: 0; transform: translateX(-105%); transition: transform .25s; box-shadow: 0 0 60px rgba(0,0,0,.5); }
+  .portal-side.open { transform: none; }
+  .portal-hamburger { display: inline-flex; }
+  .portal-body { padding: 12px 12px 84px; }
+  .portal-topbar { padding: 10px 12px; }
+}
+/* relawan: nav bawah bisa di-scroll utk 7 tab */
+.relawan-bottom.scroll { display: flex; overflow-x: auto; scrollbar-width: none; }
+.relawan-bottom.scroll::-webkit-scrollbar { display: none; }
+.relawan-bottom.scroll .rel-tab { flex: 0 0 64px; }
+.rel-sop-step { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed #14532d; font-size: 12px; color: #d9fbe8; }
+.rel-sop-step:last-child { border-bottom: 0; }
+.rel-sop-num { width: 22px; height: 22px; border-radius: 999px; background: #14532d; color: #bbf7d0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+.rel-contact { display: flex; align-items: center; gap: 10px; background: #07130c; border: 1px solid #14532d; border-radius: 12px; padding: 10px; }
+.rel-contact a.tel { background: #123524; border: 1px solid #166534; color: #86efac; border-radius: 10px; padding: 8px 12px; text-decoration: none; font-weight: 700; }
+.rel-accordion summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #bbf7d0; padding: 4px 0; }
+.rel-accordion summary::-webkit-details-marker { display: none; }

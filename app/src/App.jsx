@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import RequireAuth from './components/RequireAuth.jsx';
 import RequireRole from './components/RequireRole.jsx';
 import { PROVINCE_ROLES, DPC_ROLES, PAC_ROLES, RELAWAN_ROLES } from './lib/auth.jsx';
@@ -25,8 +25,28 @@ import Laporan from './pages/Laporan.jsx';
 import ReportPreview from './pages/ReportPreview.jsx';
 import Pengaturan from './pages/Pengaturan.jsx';
 
-import DpcApp from './dpc/DpcApp.jsx';
-import PacApp from './pac/PacApp.jsx';
+import DpcShell from './dpc/DpcShell.jsx';
+import DpcRingkasan from './dpc/DpcRingkasan.jsx';
+import DpcPeta from './dpc/DpcPeta.jsx';
+import DpcProgram from './dpc/DpcProgram.jsx';
+import DpcKeuangan from './dpc/DpcKeuangan.jsx';
+import DpcUsulan from './dpc/DpcUsulan.jsx';
+import DpcTim from './dpc/DpcTim.jsx';
+import DpcTps from './dpc/DpcTps.jsx';
+import DpcAspirasi from './dpc/DpcAspirasi.jsx';
+import DpcInsiden from './dpc/DpcInsiden.jsx';
+import DpcOrganisasi from './dpc/DpcOrganisasi.jsx';
+import PacShell from './pac/PacShell.jsx';
+import PacRingkasan from './pac/PacRingkasan.jsx';
+import PacCoklit from './pac/PacCoklit.jsx';
+import PacKader from './pac/PacKader.jsx';
+import PacTim from './pac/PacTim.jsx';
+import PacPeta from './pac/PacPeta.jsx';
+import PacProgram from './pac/PacProgram.jsx';
+import PacUsulan from './pac/PacUsulan.jsx';
+import PacTps from './pac/PacTps.jsx';
+import PacInsiden from './pac/PacInsiden.jsx';
+import PacLaporan from './pac/PacLaporan.jsx';
 import RelawanApp from './relawan/RelawanApp.jsx';
 
 const PROVINCE_ONLY = ['super_admin', 'national_admin'];
@@ -35,8 +55,32 @@ export default function App() {
   return (
     <Routes>
       {/* Portal lapisan bawah — masing-masing terkunci per peran */}
-      <Route path="/dpc" element={<RequireAuth><RequireRole allow={DPC_ROLES}><DpcApp /></RequireRole></RequireAuth>} />
-      <Route path="/pac" element={<RequireAuth><RequireRole allow={PAC_ROLES}><PacApp /></RequireRole></RequireAuth>} />
+      <Route path="/dpc" element={<RequireAuth><RequireRole allow={DPC_ROLES}><DpcShell /></RequireRole></RequireAuth>}>
+        <Route index element={<DpcRingkasan />} />
+        <Route path="peta" element={<DpcPeta />} />
+        <Route path="program" element={<DpcProgram />} />
+        <Route path="keuangan" element={<DpcKeuangan />} />
+        <Route path="usulan" element={<DpcUsulan />} />
+        <Route path="tim" element={<DpcTim />} />
+        <Route path="tps" element={<DpcTps />} />
+        <Route path="aspirasi" element={<DpcAspirasi />} />
+        <Route path="insiden" element={<DpcInsiden />} />
+        <Route path="organisasi" element={<DpcOrganisasi />} />
+        <Route path="*" element={<Navigate to="/dpc" replace />} />
+      </Route>
+      <Route path="/pac" element={<RequireAuth><RequireRole allow={PAC_ROLES}><PacShell /></RequireRole></RequireAuth>}>
+        <Route index element={<PacRingkasan />} />
+        <Route path="coklit" element={<PacCoklit />} />
+        <Route path="kader" element={<PacKader />} />
+        <Route path="tim" element={<PacTim />} />
+        <Route path="peta" element={<PacPeta />} />
+        <Route path="program" element={<PacProgram />} />
+        <Route path="usulan" element={<PacUsulan />} />
+        <Route path="tps" element={<PacTps />} />
+        <Route path="insiden" element={<PacInsiden />} />
+        <Route path="laporan" element={<PacLaporan />} />
+        <Route path="*" element={<Navigate to="/pac" replace />} />
+      </Route>
       <Route path="/relawan" element={<RequireAuth><RequireRole allow={RELAWAN_ROLES}><RelawanApp /></RequireRole></RequireAuth>} />
 
       {/* Aplikasi provinsi (super admin dashboard dkk.) */}
