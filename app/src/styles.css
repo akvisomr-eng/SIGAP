@@ -147,3 +147,71 @@ kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 5
   .content { padding: 0; max-width: none; }
   .kop { box-shadow: none; max-width: none; border-radius: 0; }
 }
+
+/* ===== Portal DPC / PAC / Relawan (satu codebase, tiga lensa peran) ===== */
+.portal { min-height: 100vh; background: var(--bg); color: var(--text); }
+.portal-top { position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 18px; background: rgba(16,26,46,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.portal-brand { display: flex; gap: 10px; align-items: center; }
+.portal-brand b { font-size: 13px; }
+.small-logo { width: 42px; height: 42px; font-size: 12px; }
+.portal-scope { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.portal-scope select { min-width: 170px; }
+.portal-main { max-width: 1180px; margin: 0 auto; padding: 18px; }
+.portal-hero { display: flex; justify-content: space-between; gap: 16px; align-items: center; background: linear-gradient(135deg, #123524 0%, #0b1220 100%); border: 1px solid #14532d; padding: 16px 20px; border-radius: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.portal-hero h1 { margin: 0 0 6px; font-size: 24px; }
+.portal-hero-badge { flex-shrink: 0; }
+.b-amber { background: #92400e; color: #fde68a; }
+.b-blue { background: #1e3a5f; color: #bfdbfe; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab.active { background: #14532d; border-color: #166534; color: #bbf7d0; }
+
+/* Relawan — shell mobile (bisa diinstal ke Android via "Add to Home Screen") */
+.relawan-shell { min-height: 100vh; max-width: 480px; margin: 0 auto; background: #07130c; color: #d9fbe8; display: flex; flex-direction: column; font-family: 'Segoe UI', system-ui, sans-serif; border-left: 1px solid #14532d; border-right: 1px solid #14532d; }
+.relawan-top { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #0d2417; border-bottom: 1px solid #14532d; }
+.relawan-brand { display: flex; gap: 10px; align-items: center; }
+.relawan-brand b { font-size: 14px; letter-spacing: .3px; }
+.relawan-brand small { display: block; font-size: 9px; color: #7fd6a4; letter-spacing: 1px; }
+.relawan-logo { width: 40px; height: 40px; border-radius: 12px; background: radial-gradient(circle at 35% 35%, #22c55e, #14532d); display: flex; align-items: center; justify-content: center; color: #04120c; font-weight: 800; font-size: 16px; }
+.relawan-admin-link { font-size: 11px; color: #86efac; text-decoration: none; border: 1px solid #166534; border-radius: 8px; padding: 5px 8px; }
+.relawan-body { flex: 1; padding: 14px 14px 96px; display: grid; gap: 12px; align-content: start; }
+.rel-hero { background: linear-gradient(160deg, #14532d, #07130c); border: 1px solid #166534; border-radius: 16px; padding: 16px; }
+.rel-countdown b { font-size: 26px; display: block; color: #bbf7d0; font-variant-numeric: tabular-nums; }
+.rel-countdown small { color: #86efac; font-size: 10px; }
+.rel-card { background: #0d2417; border: 1px solid #14532d; border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.rel-card.accent { border-color: #b45309; background: #241505; }
+.rel-card-title { font-weight: 800; font-size: 13px; color: #bbf7d0; letter-spacing: .4px; }
+.rel-card.accent .rel-card-title { color: #fcd34d; }
+.rel-field { display: grid; gap: 4px; font-size: 12px; color: #a7f3d0; }
+.rel-field input, .rel-field select, .rel-field textarea { background: #07130c; border: 1px solid #14532d; color: #d9fbe8; border-radius: 10px; padding: 10px 12px; font-size: 14px; min-height: 44px; }
+.rel-field textarea { min-height: 76px; }
+.rel-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rel-photo-btn { display: flex; align-items: center; justify-content: center; gap: 6px; background: #123524; border: 1px dashed #22c55e; color: #86efac; border-radius: 12px; padding: 12px 8px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 48px; text-align: center; }
+.rel-foto-preview { width: 100%; border-radius: 12px; border: 1px solid #14532d; max-height: 220px; object-fit: cover; }
+.rel-save-btn { background: #22c55e; color: #04120c; border: 0; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; min-height: 52px; }
+.rel-save-btn.danger { background: #ef4444; color: #fff; }
+.rel-save-btn:disabled { opacity: .6; }
+.rel-hint { font-size: 10px; color: #7fd6a4; margin: 0; line-height: 1.5; }
+.rel-mini { margin: 0; padding-left: 18px; line-height: 1.8; font-size: 12px; color: #d9fbe8; }
+.rel-check { display: flex; gap: 10px; align-items: center; background: #07130c; border: 1px solid #14532d; border-radius: 10px; padding: 10px 12px; color: #d9fbe8; font-size: 12px; cursor: pointer; text-align: left; min-height: 44px; }
+.rel-check.done { border-color: #22c55e; color: #86efac; text-decoration: line-through; text-decoration-color: #22c55e66; }
+.rel-check-box { width: 20px; height: 20px; border-radius: 6px; border: 1px solid #22c55e; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #04120c; background: transparent; flex-shrink: 0; }
+.rel-check.done .rel-check-box { background: #22c55e; }
+.rel-progress { height: 8px; border-radius: 999px; background: #07130c; overflow: hidden; border: 1px solid #14532d; }
+.rel-progress > div { height: 100%; background: linear-gradient(90deg, #166534, #22c55e); transition: width .3s; }
+.rel-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rel-chip { background: #07130c; border: 1px solid #14532d; color: #a7f3d0; border-radius: 999px; padding: 6px 10px; font-size: 10px; cursor: pointer; text-transform: capitalize; }
+.rel-chip.active { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+.rel-queue-item { background: #0d2417; border: 1px solid #14532d; border-radius: 12px; padding: 10px; display: grid; gap: 4px; }
+.rel-queue-item.synced { opacity: .75; border-color: #14532d; }
+.rel-queue-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.rel-queue-body { font-size: 12px; color: #d9fbe8; }
+.rel-queue-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #7fd6a4; }
+.rel-status { font-size: 9px; font-weight: 800; border-radius: 999px; padding: 2px 8px; align-self: start; letter-spacing: .5px; }
+.rel-status.ok { background: #14532d; color: #bbf7d0; } .rel-status.wait { background: #92400e; color: #fde68a; }
+.rel-delete { background: transparent; border: 0; color: #f87171; font-size: 11px; cursor: pointer; text-decoration: underline; }
+.relawan-bottom { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #0d2417; border-top: 1px solid #14532d; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 30; }
+.rel-tab { background: transparent; border: 0; color: #7fd6a4; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; cursor: pointer; min-height: 52px; }
+.rel-tab span { font-size: 18px; line-height: 1; }
+.rel-tab small { font-size: 8px; letter-spacing: .2px; }
+.rel-tab.active { background: #123524; color: #bbf7d0; }
+@media (min-width: 481px) { .relawan-shell { margin: 12px auto; border-radius: 24px; overflow: hidden; min-height: calc(100vh - 24px); box-shadow: 0 24px 80px rgba(0,0,0,.6); } }

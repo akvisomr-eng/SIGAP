@@ -22,9 +22,16 @@ import Laporan from './pages/Laporan.jsx';
 import ReportPreview from './pages/ReportPreview.jsx';
 import Pengaturan from './pages/Pengaturan.jsx';
 
+import DpcApp from './dpc/DpcApp.jsx';
+import PacApp from './pac/PacApp.jsx';
+import RelawanApp from './relawan/RelawanApp.jsx';
+
 export default function App() {
   return (
     <Routes>
+      <Route path="/dpc" element={<DpcApp />} />
+      <Route path="/pac" element={<PacApp />} />
+      <Route path="/relawan" element={<RelawanApp />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/master-kabkota" element={<MasterKabkota />} />

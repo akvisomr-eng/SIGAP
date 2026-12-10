@@ -31,6 +31,11 @@ const GROUPS = [
   { label: 'Kampanye & Audiens', items: [
     ['/kampanye', '📣', 'Kampanye WA / SMS / Email / Medsos'],
   ]},
+  { label: 'Portal Lapisan Bawah', items: [
+    ['/dpc', '🏙️', 'Konsol DPC (Kab/Kota)'],
+    ['/pac', '🏘️', 'Konsol PAC (Kecamatan)'],
+    ['/relawan', '📱', 'SIGAP Relawan (Android/PWA)'],
+  ]},
   { label: 'Administratif', items: [
     ['/laporan', '📄', 'Laporan & Ekspor'],
     ['/pengaturan', '⚙️', 'Pengaturan & Mode'],

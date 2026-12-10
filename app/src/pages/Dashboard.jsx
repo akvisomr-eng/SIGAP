@@ -32,7 +32,15 @@ export default function Dashboard() {
   return (
     <>
       <div className="alert info">
-        <b>Ruang perintah DPW PPP Jawa Timur 2029.</b> Super Admin = Provinsi; seluruh dashboard kab/kota <b>diturunkan &amp; terintegrasi real-time</b> dari sini (PR #1 belum di-merge per keputusan Anda).
+        <b>Ruang perintah DPW PPP Jawa Timur 2029.</b> Super Admin = Provinsi; dashboard DPC &amp; PAC <b>memakai data yang sama</b> (satu codebase) — setiap laporan dari bawah mengalir ke sini, dan setiap arahan dari sini turun ke bawah. PR #1 belum di-merge per keputusan Anda.
+      </div>
+
+      <div className="panel" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', borderColor: '#14532d' }}>
+        <b style={{ fontSize: 12, letterSpacing: 1, color: '#86efac' }}>PORTAL LAPISAN BAWAH →</b>
+        <Link className="btn secondary small" to="/dpc">🏙️ Konsol DPC (Kab/Kota)</Link>
+        <Link className="btn secondary small" to="/pac">🏘️ Konsol PAC (Kecamatan)</Link>
+        <Link className="btn secondary small" to="/relawan">📱 SIGAP Relawan (Android/PWA)</Link>
+        <span className="mut small">data wilayah tersaring otomatis • installable di HP (Add to Home Screen)</span>
       </div>
 
       <div className="panel" style={{ borderColor: '#7f1d1d' }}>
