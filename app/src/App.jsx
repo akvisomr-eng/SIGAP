@@ -1,5 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
+import RequireAuth from './components/RequireAuth.jsx';
 import Layout from './components/Layout.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import MasterKabkota from './pages/MasterKabkota.jsx';
@@ -29,10 +30,10 @@ import RelawanApp from './relawan/RelawanApp.jsx';
 export default function App() {
   return (
     <Routes>
-      <Route path="/dpc" element={<DpcApp />} />
-      <Route path="/pac" element={<PacApp />} />
-      <Route path="/relawan" element={<RelawanApp />} />
-      <Route element={<Layout />}>
+      <Route path="/dpc" element={<RequireAuth><DpcApp /></RequireAuth>} />
+      <Route path="/pac" element={<RequireAuth><PacApp /></RequireAuth>} />
+      <Route path="/relawan" element={<RequireAuth><RelawanApp /></RequireAuth>} />
+      <Route element={<RequireAuth><Layout /></RequireAuth>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/master-kabkota" element={<MasterKabkota />} />
         <Route path="/dpt" element={<Dpt />} />

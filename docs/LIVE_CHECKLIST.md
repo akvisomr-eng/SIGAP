@@ -1,0 +1,39 @@
+# Checklist Go-Live SIGAP 2029 — DPW PPP Jawa Timur
+Tanggal: 10 Desember 2026 · Status: **SIAP LIVE (perlu 2 langkah manual terakhir)**
+
+## Yang sudah dikerjakan & terverifikasi
+- [x] Hardening RLS migrasi 0010 (apply bertahap via tooling, semua policy `authenticated` + `core.is_registered()` / `core.is_provincial()` / `core.my_regency()`):
+  - `field.tps_result`, `ops.incident`, `service.program_proposal`, `ref.dpt_tps` — sebelumnya `public` (terbuka penuh), sekarang tertutup.
+  - `ops.incident.photo_path` ditambahkan untuk URL bukti.
+  - Grant `anon` dicabut (`42501 permission denied` terbukti dari dalam DB untuk semua tabel terbuka sebelumnya).
+  - Uji `set role authenticated` tanpa JWT: **0 baris** terlihat.
+- [x] Bucket Storage **`sigap-bukti`** (public-read nama acak; upload hanya user terdaftar; delete hanya Provinsi) — migrasi `live_hardening_storage` terapan.
+- [x] API key **publishable** `sigap_web_app` dibuat (9 Des 2026? — 10 Des 2026, d876d424-…); aman dibundel di frontend. **Bukan secret key.**
+- [x] `app/.env` (gitignored) berisi URL + publishable key → `npm run build` OK; preview dev server sekarang **LIVE + halaman login**.
+- [x] Auth nyata: `lib/auth.jsx` (AuthProvider), `RequireAuth` membungkus semua rute (Super Admin, DPC, PAC, Relawan), `pages/Login.jsx` (kop DPW, email+password), chip peran + tombol **Keluar** di topbar.
+- [x] Relawan live-sync: upload foto C1/insiden ke `sigap-bukti` → `photo_url`/`photo_path` tersimpan; `election_id=2` (2029), `party_id=17` (PPP); FK ke `ref.tps` — dropdown C1 mode live memuat TPS asli dari DB; `regency_id` dipilih relawan (38 kab/kota).
+- [x] Verifikasi migrasi 0010 via `pg_policies`: tidak ada policy `public` tersisa pada tabel lapangan; grants anon dicabut.
+
+## Langkah manual terakhir (10 menit, oleh admin)
+1. **Buat akun tim** — Supabase Dashboard → Authentication → Users → *Add user …* (email + password). Pendaftaran publik sudah ditutup (`disable_signup=true`). Minimal: 1 akun untuk Anda (super admin), 1 untuk koordinator DPC, 1 untuk komandan PAC.
+2. **Isi peran** — SQL Editor:
+   ```sql
+   -- Super Admin Provinsi (Anda)
+   insert into core.role_assignment (user_id, role, scope_level)
+   select id, 'super_admin', 'national' from auth.users where email = 'ANDA@contoh.id';
+   -- Admin DPC Kab/Kota (regency_id = kode BPS)
+   insert into core.role_assignment (user_id, role, scope_level, regency_id)
+   select id, 'district_coordinator', 'district', 3526 from auth.users where email = 'DPC@contoh.id';
+   ```
+   (`role_assignment` id auto-increment; kolom wajib: user_id, role, scope_level.)
+3. **Deploy** — Vercel (free tier): import repo → Root Directory `app/` → Build `npm run build` → Output `dist` → Env vars `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (publishable). Domain sudah disiapkan di auth: `https://sigap.pppmojokerto.id` (site_url + uri_allow_list; arahkan DNS A/CNAME ke Vercel; lalu tambahkan domain di Vercel).
+4. **Uji lapangan**: login akun DPC → buka TPS Real-Time → verifikasi C1; login akun Relawan → Lapor C1 (foto+GPS) → Sinkronkan → login DPC/Provinsi → data muncul & bisa diverifikasi. Jalankan `./scripts/live_check.sh` dari mesin Anda (sandbox repo ini tidak punya akses keluar ke Supabase).
+
+## Catatan & batasan yang disengaja
+- **Bucket `sigap-bukti` public-read** dengan nama file acak (UUID): URL tidak bisa ditebak; URL hanya tersebar lewat `field.tps_result.photo_url` / `ops.incident.photo_path` yang hanya terbaca akun terdaftar. Cukup untuk Rp 0; bila perlu privasi penuh, ubah bucket jadi private + Signed URL (butuh kode view foto — sampaikan bila diinginkan).
+- **DPT 2029 TETAP ESTIMASI** sampai KPU menetapkan DPT resmi; impor menggantikan data contoh (`ref.dpt_tps`, migrasi 0009).
+- **2 TPS contoh** di `ref.tps` (910001/910002, ber-label CONTOH) — akan digantikan data resmi KPU per TPS.
+- **Angka suara contoh** pada `field.tps_result` 2029 adalah simulasi pra-Pemilu; bukan hasil resmi.
+- Scope RLS: provinsi = semua; `regency_id != null` = hanya wilayah itu; `NULL` regency = semua wilayah (mis. super_admin/viewer pusat). Saksi (`scope_level='tps'`) tetap bisa mengirim laporan tetapi tidak bisa memverifikasi.
+- PR #1 **belum** di-merge (menunggu keputusan Anda).
+- Backup: Supabase free tier punya backup harian terbatas; ekspor berkala tabel penting via `pg_dump` disarankan sebelum Hari-H.

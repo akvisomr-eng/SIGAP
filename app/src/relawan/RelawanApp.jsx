@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { notify } from '../components/ui.jsx';
-import { demoMode, schemaTable } from '../lib/supabase.js';
-import { TPS_MASTER, fmt } from '../lib/demoData.js';
+import { demoMode, schemaTable, supabase } from '../lib/supabase.js';
+import { TPS_MASTER, KABKOTA, fmt } from '../lib/demoData.js';
 import { countdown, getGps, fileToScaledDataUrl, loadScope, saveScope } from '../lib/portal.js';
 
 const load = (k, f) => loadScope(k, f);
@@ -16,7 +16,15 @@ function TabBtn({ id, current, onClick, ico, label }) {
 export default function RelawanApp() {
   const [tab, setTab] = useState('beranda');
   const cd = useMemo(() => countdown(), []);
-  const [profile, setProfile] = useState(() => load('sigap_relawan_profile', { nama: '', peran: 'Saksi C1', wilayah: 'Blega, Bangkalan' }));
+  const [profile, setProfile] = useState(() => load('sigap_relawan_profile', { nama: '', peran: 'Saksi C1', wilayah: 'Blega, Bangkalan', regencyId: 3526 }));
+  const [liveTps, setLiveTps] = useState([]);
+  React.useEffect(() => {
+    if (!demoMode) schemaTable('ref', 'tps').select('id, name, code').limit(500).then(({ data, error }) => { if (!error && data) setLiveTps(data); }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const tpsOptions = (!demoMode && liveTps.length)
+    ? liveTps.map((t) => ({ id: t.id, name: t.name || t.code }))
+    : TPS_MASTER.map((t) => ({ id: t.id, name: t.name + (demoMode ? '' : ' (contoh — belum ada di ref.tps)') }));
   const [queue, setQueue] = useState(() => load('sigap_relawan_queue', []));
   const [syncMsg, setSyncMsg] = useState('');
   const [syncing, setSyncing] = useState(false);
@@ -54,8 +62,8 @@ export default function RelawanApp() {
     e.preventDefault();
     const ppp = Number(c1.suaraPpp); const sah = Number(c1.suaraSah);
     if (Number.isNaN(ppp) || Number.isNaN(sah) || ppp < 0 || sah <= 0 || ppp > sah) { notify('Suara PPP harus 0–suara sah', 'error'); return; }
-    const tpsMaster = TPS_MASTER.find((t) => t.id === Number(c1.tpsId));
-    setQueueSave([...queue, { id: Date.now(), kind: 'c1', tps_id: tpsMaster?.id, tps: tpsMaster?.name || c1.tpsLain || 'TPS lainnya', regency: null, votes: ppp, suara_sah: sah, foto: c1.foto, gps: c1.gps, reported_by: profile.nama || 'Relawan', created_at: new Date().toISOString(), synced: false }]);
+    const tpsMaster = tpsOptions.find((t) => t.id === Number(c1.tpsId));
+    setQueueSave([...queue, { id: Date.now(), kind: 'c1', tps_id: tpsMaster?.id, tps: tpsMaster?.name || c1.tpsLain || 'TPS lainnya', regency: Number(profile.regencyId) || null, votes: ppp, suara_sah: sah, foto: c1.foto, gps: c1.gps, reported_by: profile.nama || 'Relawan', wilayah: profile.wilayah, created_at: new Date().toISOString(), synced: false }]);
     setC1({ tpsId: TPS_MASTER[0].id, tpsLain: '', suaraPpp: '', suaraSah: '', foto: null, gps: null });
     notify('Laporan C1 tersimpan — tap "Sinkronkan" saat online');
     setTab('antrian');
@@ -64,7 +72,7 @@ export default function RelawanApp() {
   const simpanInsiden = (e) => {
     e.preventDefault();
     if (!inc.description.trim()) { notify('Deskripsi wajib', 'error'); return; }
-    setQueueSave([...queue, { id: Date.now(), kind: 'insiden', category: inc.category, severity: inc.severity, description: inc.description.trim(), foto: inc.foto, gps: inc.gps, reported_by: profile.nama || 'Relawan', wilayah: profile.wilayah, created_at: new Date().toISOString(), synced: false }]);
+    setQueueSave([...queue, { id: Date.now(), kind: 'insiden', category: inc.category, severity: inc.severity, description: inc.description.trim(), foto: inc.foto, gps: inc.gps, reported_by: profile.nama || 'Relawan', wilayah: profile.wilayah, regency: Number(profile.regencyId) || null, created_at: new Date().toISOString(), synced: false }]);
     setInc({ category: 'money_politics', severity: 'tinggi', description: '', foto: null, gps: null });
     notify('Insiden tersimpan — lapor ≤30 mnt via DPC bila kritis');
     setTab('antrian');
@@ -80,14 +88,23 @@ export default function RelawanApp() {
       if (item.synced) { next.push(item); continue; }
       if (!demoMode && navigator.onLine) {
         try {
+          let photoUrl = null;
+          if (item.foto) {
+            const blob = await (await fetch(item.foto)).blob();
+            const uid = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+            const path = `${item.kind}/${uid}.jpg`;
+            const { error: upErr } = await supabase.storage.from('sigap-bukti').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+            if (upErr) throw upErr;
+            photoUrl = supabase.storage.from('sigap-bukti').getPublicUrl(path).data.publicUrl;
+          }
           if (item.kind === 'insiden') {
-            const { error } = await schemaTable('ops', 'incident').insert({ reported_by_name: item.reported_by, village: item.wilayah || null, category: item.category, severity: item.severity === 'kritis' ? 'kritis' : item.severity, description: item.description + (item.gps ? ` [GPS ${item.gps.lat},${item.gps.lng}]` : ''), status: 'baru' });
+            const { error } = await schemaTable('ops', 'incident').insert({ reported_by_name: item.reported_by, regency_id: item.regency ?? null, village: item.wilayah || null, category: item.category, severity: item.severity, description: item.description + (item.gps ? ` [GPS ${item.gps.lat},${item.gps.lng}]` : ''), photo_path: photoUrl, status: 'baru' });
             if (error) throw error;
           } else if (item.kind === 'c1') {
-            const { error } = await schemaTable('field', 'tps_result').insert({ tps_id: item.tps_id || 1001, party: 'PPP', votes: item.votes, source: 'saksi_app', status: 'pending' });
+            const { error } = await schemaTable('field', 'tps_result').insert({ election_id: 2, tps_id: item.tps_id || null, regency_id: item.regency ?? null, party_id: 17, votes: item.votes, source: 'saksi_app', status: 'pending', photo_url: photoUrl, geo_lat: item.gps?.lat ?? null, geo_lng: item.gps?.lng ?? null });
             if (error) throw error;
           }
-          next.push({ ...item, synced: true, foto: null }); ok++; // foto tidak diunggah di mode gratis (Storage butuh kuota)
+          next.push({ ...item, synced: true, foto: null, sync_error: undefined }); ok++;
         } catch (err) {
           next.push({ ...item, sync_error: String(err?.message || err) }); gagal++;
         }
@@ -117,6 +134,7 @@ export default function RelawanApp() {
         <label className="rel-field"><span>Nama Anda</span><input value={profile.nama} onChange={(e) => setProfileSave({ ...profile, nama: e.target.value })} placeholder="mis. Lukman Hakim" /></label>
         <label className="rel-field"><span>Peran</span><select value={profile.peran} onChange={(e) => setProfileSave({ ...profile, peran: e.target.value })}>{['Saksi C1', 'Saksi Cadangan', 'Kader Coklit', 'Relawan Digital', 'Penggerak PAC', 'Koordinator TPS'].map((p) => <option key={p}>{p}</option>)}</select></label>
         <label className="rel-field"><span>Wilayah tugas</span><input value={profile.wilayah} onChange={(e) => setProfileSave({ ...profile, wilayah: e.target.value })} placeholder="mis. Blega, Bangkalan" /></label>
+        <label className="rel-field"><span>Kabupaten/Kota (untuk verifikasi wilayah)</span><select value={profile.regencyId} onChange={(e) => setProfileSave({ ...profile, regencyId: Number(e.target.value) })}>{KABKOTA.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}</select></label>
 
         <div className="rel-card">
           <div className="rel-card-title">✅ Checklist Hari-H</div>
@@ -137,7 +155,7 @@ export default function RelawanApp() {
           <div className="rel-card-title">🗳️ Lapor Hasil C1 (Saksi)</div>
           <label className="rel-field"><span>TPS Anda</span>
             <select value={c1.tpsId} onChange={(e) => setC1({ ...c1, tpsId: e.target.value })}>
-              {TPS_MASTER.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+              {tpsOptions.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
               <option value="lain">TPS lainnya (ketik di bawah)</option>
             </select>
           </label>
@@ -184,7 +202,7 @@ export default function RelawanApp() {
           <div key={q.id} className={'rel-queue-item' + (q.synced ? ' synced' : '')}>
             <div className="rel-queue-head"><b>{q.kind === 'c1' ? `🗳️ C1 — ${q.tps}` : `🚨 ${String(q.category).replace(/_/g, ' ')}`}</b><span className={'rel-status ' + (q.synced ? 'ok' : 'wait')}>{q.synced ? 'TERKIRIM' : 'MENUNGGU'}</span></div>
             <div className="rel-queue-body">{q.kind === 'c1' ? `Suara PPP ${fmt(q.votes)} / sah ${fmt(q.suara_sah)}` : q.description}</div>
-            <div className="rel-queue-foot"><small>{new Date(q.created_at).toLocaleString('id-ID')}{q.gps ? ` • GPS ${q.gps.lat},${q.gps.lng}` : ''}</small><button className="rel-delete" onClick={() => setQueueSave(queue.filter((x) => x.id !== q.id))}>Hapus</button></div>
+            <div className="rel-queue-foot"><small>{new Date(q.created_at).toLocaleString('id-ID')}{q.gps ? ` • GPS ${q.gps.lat},${q.gps.lng}` : ''}{q.sync_error ? ` • ⚠️ ${q.sync_error}` : ''}</small><button className="rel-delete" onClick={() => setQueueSave(queue.filter((x) => x.id !== q.id))}>Hapus</button></div>
           </div>
         ))}
         {queue.length === 0 && <div className="rel-card"><p className="rel-hint">Belum ada laporan. Saat di TPS, gunakan tab <b>Lapor C1</b>.</p></div>}

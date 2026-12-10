@@ -35,12 +35,14 @@ export default function Pengaturan() {
         <p>Saat ini: <span className={'mode-badge' + (demoMode ? '' : ' live')}>{demoMode ? 'MODE DEMO' : 'LIVE — SUPABASE'}</span></p>
         {demoMode ? (
           <ol className="small" style={{ lineHeight: 1.9 }}>
-            <li>Isi <code>app/.env</code> (lihat <code>.env.example</code>): <code>VITE_SUPABASE_URL=https://tigjhztpyemihxqawatj.supabase.co</code> dan <code>VITE_SUPABASE_ANON_KEY=…</code> (Supabase → Project Settings → API).</li>
-            <li>Jalankan ulang <code>npm run dev</code> — badge berubah menjadi LIVE.</li>
-            <li>Modul menulis ke skema <code>field / service / money / core / ref / ops</code> langsung (RLS + grants via migrasi 0008–0009).</li>
+            <li>Isi <code>app/.env</code> (lihat <code>.env.example</code>): <code>VITE_SUPABASE_URL=https://tigjhztpyemihxqawatj.supabase.co</code> dan <code>VITE_SUPABASE_ANON_KEY=sb_publishable_…</code> (publishable key — aman dibundel di frontend; jangan pakai secret key).</li>
+            <li>Jalankan ulang <code>npm run dev</code> — badge berubah menjadi LIVE dan <b>halaman login muncul</b>.</li>
+            <li>Akun tim dibuat oleh Admin Provinsi lewat Supabase Dashboard → Authentication → Users (pendaftaran publik <b>ditutup</b>). Setelah dibuat, isi penugasan peran di SQL: <code>insert into core.role_assignment (user_id, role, scope_level, regency_id) select id, 'district_coordinator', 'district', 3526 from auth.users where email = '…';</code> (regency_id hanya untuk admin kab/kota; <code>NULL</code> = provinsi/nasional).</li>
+            <li>RLS tertutup per wilayah (migrasi 0010): publik tidak bisa membaca/menulis apa pun; data hanya untuk akun yang punya peran; DPC hanya melihat wilayahnya; hanya Provinsi yang bisa menghapus &amp; memverifikasi lintas wilayah.</li>
+            <li>Foto C1 &amp; insiden: bucket Storage <code>sigap-bukti</code> (public-read dengan nama acak; upload hanya user terdaftar).</li>
           </ol>
         ) : (
-          <p className="small">Terhubung ke <code>tigjhztpyemihxqawatj.supabase.co</code>. Migrasi 0001–0009. Untuk feed langsung: aktifkan publication <code>supabase_realtime</code> pada <code>field.tps_result</code>.</p>
+          <p className="small">Terhubung ke <code>tigjhztpyemihxqawatj.supabase.co</code>. Migrasi 0001–0010 (0010 = hardening: RLS tertutup + Storage bukti). Anda masuk sebagai akun terdaftar — akses dibatasi peran di <code>core.role_assignment</code>. Untuk feed langsung: aktifkan publication <code>supabase_realtime</code> pada <code>field.tps_result</code>.</p>
         )}
       </div>
 

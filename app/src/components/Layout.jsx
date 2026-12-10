@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { demoMode } from '../lib/supabase';
+import { demoMode, supabase } from '../lib/supabase';
+import { useAuth } from '../lib/auth.jsx';
 import { Toaster } from './ui.jsx';
 
 const GROUPS = [
@@ -41,6 +42,8 @@ const GROUPS = [
     ['/pengaturan', '⚙️', 'Pengaturan & Mode'],
   ]},
 ];
+
+const scopeText = (s) => ({ national: 'provinsi/nasional', provincial: 'provinsi', province: 'provinsi', district: 'kab/kota', subdistrict: 'kecamatan', tps: 'TPS' }[String(s)] || String(s || '—'));
 
 const TITLES = {
   '/': 'Dashboard Super Admin Provinsi Jawa Timur',
@@ -112,6 +115,8 @@ export default function Layout() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [palOpen, setPalOpen] = useState(false);
+  const { user, role, signOut, demoMode: liveDemo } = useAuth();
+  const sessionUser = liveDemo ? null : user;
 
   useEffect(() => {
     const h = (e) => {
@@ -154,6 +159,12 @@ export default function Layout() {
           <div className="spacer" />
           <button className="btn secondary small no-print" onClick={() => setPalOpen(true)}>🔎 <kbd>Ctrl K</kbd></button>
           <span className={'mode-badge' + (demoMode ? '' : ' live')}>{demoMode ? 'MODE DEMO' : 'LIVE — SUPABASE'}</span>
+          {sessionUser && (
+            <span className="no-print" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span className="badge b-green" title={sessionUser.email}>{role ? `${role.role} · ${scopeText(role.scope)}` : sessionUser.email}</span>
+              <button className="btn secondary small" onClick={signOut}>Keluar</button>
+            </span>
+          )}
         </div>
         <div className="content">
           <Outlet />
