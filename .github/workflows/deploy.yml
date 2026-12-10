@@ -36,6 +36,16 @@ jobs:
       - name: Install dependencies
         working-directory: app
         run: npm ci
+      - name: Lint — tolak pemakaian supabase/client tanpa import (cegah ReferenceError runtime)
+        working-directory: app
+        run: |
+          bad=0
+          while IFS= read -r f; do
+            [ "$f" = "src/lib/supabase.js" ] && continue
+            grep -qE "import[^;]*\\bsupabase\\b[^;]*from" "$f" && continue
+            grep -nE "(^|[^.a-zA-Z_/-])supabase\\." "$f" && { echo "::error file=$f::memakai supabase.* tanpa import"; bad=1; }
+          done < <(grep -rlE "(^|[^.a-zA-Z_/-])supabase\\." src)
+          exit $bad
       - name: Build
         working-directory: app
         env:

@@ -3,7 +3,7 @@ import PortalShell from '../components/PortalShell.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { KABKOTA } from '../lib/demoData.js';
 import { loadScope, saveScope } from '../lib/portal.js';
-import { demoMode } from '../lib/supabase.js';
+import { demoMode, supabase } from '../lib/supabase.js';
 import { CONTOH_KECAMATAN, kabToken } from '../lib/scope.js';
 
 export const PAC_ITEMS = [
