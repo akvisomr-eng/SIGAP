@@ -49,7 +49,7 @@
   <div class="tabs">
     <button id="tab-dpri" class="on" onclick="setTab('dpri')">🏛️ DPR RI se-Jatim (11 dapil)</button>
     <button id="tab-prov" onclick="setTab('prov')">🏛️ DPRD Provinsi Jatim (14 dapil)</button>
-    <button id="tab-mojo" onclick="setTab('mojo')">🏘️ DPRD Kab/Kota (Mojokerto+Jember+Bangkalan+Sampang)</button>
+    <button id="tab-mojo" onclick="setTab('mojo')">🏘️ DPRD Kab/Kota (Mojokerto+Jember+Bangkalan+Sampang+Pamekasan)</button>
   </div>
   <div id="sec-dpri"></div>
   <div id="sec-prov" style="display:none"></div>
@@ -69,7 +69,7 @@ const PROV = /*__PROV__*/null;
 const KABKOTA = /*__KABKOTA__*/null;
 const DPRI = /*__DPRI__*/null;
 const WIL = {JTRI1:"Surabaya, Sidoarjo",JTRI2:"Kab/Kota Pasuruan, Kab/Kota Probolinggo",JTRI3:"Banyuwangi, Bondowoso, Situbondo",JTRI4:"Lumajang, Jember",JTRI5:"Kab. Malang, Kota Batu, Kota Malang",JTRI6:"Tulungagung, Kab/Kota Blitar, Kab/Kota Kediri",JTRI7:"Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi",JTRI9:"Bojonegoro, Tuban",JTRI10:"Lamongan, Gresik",JTRI11:"Bangkalan, Sampang, Pamekasan, Sumenep",JTM1:"Kota Surabaya",JTM2:"Kab. Sidoarjo",JTM3:"Probolinggo, Pasuruan (Kab/Kota)",JTM4:"Banyuwangi, Bondowoso, Situbondo",JTM5:"Jember, Lumajang",JTM6:"Malang, Kota Malang, Kota Batu",JTM7:"Blitar, Tulungagung",JTM8:"Kota Kediri, Kab. Kediri",JTM9:"Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi",JTM10:"Mojokerto, Jombang, Kota Mojokerto",JTM11:"Nganjuk, Madiun, Kota Madiun",JTM12:"Bojonegoro, Tuban",JTM13:"Lamongan, Gresik",JTM14:"Bangkalan, Pamekasan, Sampang, Sumenep",
-MJ1:"Ngoro, Pungging, Mojosari",MJ2:"Jatirejo, Gondang, Pacet, Trawas",MJ3:"Puri, Trowulan, Sooko",MJ4:"Gedeg, Kemlagi, Jetis, Dawarblandong",MJ5:"Kutorejo, Dlanggu, Bangsal, Mojoanyar",KM1:"Magersari",KM2:"Kranggan",KM3:"Prajuritkulon",JTRI8:"Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun"};
+MJ1:"Ngoro, Pungging, Mojosari",MJ2:"Jatirejo, Gondang, Pacet, Trawas",MJ3:"Puri, Trowulan, Sooko",MJ4:"Gedeg, Kemlagi, Jetis, Dawarblandong",MJ5:"Kutorejo, Dlanggu, Bangsal, Mojoanyar",KM1:"Magersari",KM2:"Kranggan",KM3:"Prajuritkulon",JE1:"Ajung, Kaliwates, Sumbersari, Pakusari (Kab. Jember)",JE2:"Rambipuji, Panti, Sukorambi, Patrang, Arjasa (Kab. Jember)",JE3:"Jelbuk, Kalisat, Ledokombo, Sukowono, Sumberjambe (Kab. Jember)",JE4:"Tempurejo, Mumbulsari, Mayang, Silo (Kab. Jember)",JE5:"Balung, Wuluhan, Ambulu, Jenggawah (Kab. Jember)",JE6:"Jombang, Kencong, Gumukmas, Puger (Kab. Jember)",JE7:"Sumberbaru, Umbulsari, Tanggul, Semboro, Bangsalsari (Kab. Jember)",BK1:"Bangkalan, Socah, Arosbaya (Kab. Bangkalan)",BK2:"Geger, Klampis, Sepulu (Kab. Bangkalan)",BK3:"Tanjung Bumi, Kokop, Konang (Kab. Bangkalan)",BK4:"Blega, Modung, Galis (Kab. Bangkalan)",BK5:"Burneh, Tanah Merah (Kab. Bangkalan)",BK6:"Kamal, Kwanyar, Labang, Tragah (Kab. Bangkalan)",SG1:"Pangarengan, Sampang, Torjun (Kab. Sampang)",SG2:"Jrengik, Sreseh, Tambelangan (Kab. Sampang)",SG3:"Banyuates, Ketapang (Kab. Sampang)",SG4:"Sokobanah, Karang Penang (Kab. Sampang)",SG5:"Camplong, Omben (Kab. Sampang)",SG6:"Kedungdung, Robatal (Kab. Sampang)",PM1:"Pamekasan, Tlanakan (Kab. Pamekasan)",PM2:"Palengaan, Proppo (Kab. Pamekasan)",PM3:"Batu Marmar, Pasean, Waru (Kab. Pamekasan)",PM4:"Kadur, Pakong, Pegantenan (Kab. Pamekasan)",PM5:"Galis, Larangan, Pademawu (Kab. Pamekasan)",JTRI8:"Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun"};
 const fmt=n=>n==null?'—':n.toLocaleString('id-ID');
 let activeTab='dpri';
 let filter='ALL';
@@ -151,21 +151,21 @@ function detailHTMLProv(d){
 }
 function kabRows(){ return region==='ALL' ? KABKOTA.dapil : KABKOTA.dapil.filter(x=>x.regency===region); }
 function regionHTML(){
-  const rs=['ALL','Kab. Mojokerto','Kota Mojokerto','Kab. Jember','Kab. Bangkalan','Kab. Sampang'];
+  const rs=['ALL','Kab. Mojokerto','Kota Mojokerto','Kab. Jember','Kab. Bangkalan','Kab. Sampang','Kab. Pamekasan'];
   return `<div class="filters"><span class="mut small" style="align-self:center">Wilayah:</span>${rs.map(r=>`<button class="${region===r?'on':''}" onclick="region='${r}';renderAll()">${r==='ALL'?'Semua':r}</button>`).join('')}</div>`;
 }
 function renderMojo(){
   const all = KABKOTA.dapil, d = kabRows(), t = KABKOTA.totals;
   document.getElementById('sec-mojo').innerHTML = `
     <div class="kpis">
-      <div class="kpi"><span>PPP 2024</span><b>${fmt(t.ppp_votes_2024)} suara</b><span>21 kursi (Mojokerto 5 + Jember 5 + Bangkalan 5 + Sampang 6)</span></div>
-      <div class="kpi"><span>Target 2029</span><b>${fmt(t.target_votes_2029)} suara</b><span>30 kursi kab/kota • gap +${fmt(t.gap_votes)}</span></div>
+      <div class="kpi"><span>PPP 2024</span><b>${fmt(t.ppp_votes_2024)} suara</b><span>28 kursi (Mojokerto 5 + Jember 5 + Bangkalan 5 + Sampang 6 + Pamekasan 7)</span></div>
+      <div class="kpi"><span>Target 2029</span><b>${fmt(t.target_votes_2029)} suara</b><span>37 kursi kab/kota • gap +${fmt(t.gap_votes)}</span></div>
       <div class="kpi"><span>REBUT termurah</span><b>KM1 +995</b><span>KM2 +1.679 • MJ4 +2.499 • JE1 +4.727 • SG5 +2.673</span></div>
-      <div class="kpi"><span>Madura (baru)</span><b>2 wilayah</b><span>Bangkalan 6 kursi (gap +17.430) • Sampang 7 kursi (gap +16.430)</span></div>
+      <div class="kpi"><span>Madura (3 wilayah)</span><b>19 kursi target</b><span>Bangkalan 6 • Sampang 7 • Pamekasan 7 (Σ 339.950, gap +53.137)</span></div>
     </div>
     <div class="card">
-      <h2 style="margin-top:0">DPRD Kab/Kota — target per dapil (Mojokerto + Jember + Bangkalan + Sampang, 4/38)</h2>
-      <p class="mut">Jember & Bangkalan: data KPU via Wikipedia (Sainte-Laguë = 50 kursi resmi = infobox ✓); Sampang 45 kursi = infobox ✓. Mojokerto: pilot awal. Target JTM10 (provinsi) & JTRI8 (DPR RI) tidak digandakan — lihat tab masing-masing. Est. TPS hanya untuk Mojokerto.</p>
+      <h2 style="margin-top:0">DPRD Kab/Kota — target per dapil (Mojokerto + Jember + Bangkalan + Sampang + Pamekasan, 5/38)</h2>
+      <p class="mut">Jember & Bangkalan: data KPU via Wikipedia (Sainte-Laguë = 50 kursi resmi = infobox ✓); Sampang 45 kursi = infobox ✓; Pamekasan 45 kursi = infobox ✓. Mojokerto: pilot awal. Target JTM10 (provinsi) & JTRI8 (DPR RI) tidak digandakan — lihat tab masing-masing. Est. TPS hanya untuk Mojokerto.</p>
       ${regionHTML()}
       ${filtersHTML()}
       ${tableHTML(d, optsKab)}
@@ -211,7 +211,7 @@ function renderScope(){
     <p class="small"><b>✅ DPR RI:</b> 11/11 dapil lengkap (data KPU via Wikipedia + konfirmasi alokasi 87 kursi). Target: 3 kursi REBUT — JTRI8 (+20.514), JTRI3 (+26.974), JTRI11 (+71.881); semua bergantung pada PT nasional 2029.</p>
     <p class="small"><b>✅ DPRD Provinsi Jatim:</b> 14/14 dapil lengkap (Sainte-Laguë = 4 kursi PPP 2024 = hasil resmi). Target inti: 7 kursi, gap +174.911.</p>
     </div><div>
-    <p class="small"><b>✅ DPRD Kab/Kota:</b> 4/38 lengkap (Mojokerto, Jember, Bangkalan, Sampang — Sainte-Laguë tervalidasi vs infobox resmi). Urutan berikutnya: Pamekasan, Sumenep (Madura sisa), lalu Tapal Kuda (Lumajang, Banyuwangi, Bondowoso, Situbondo).</p>
+    <p class="small"><b>✅ DPRD Kab/Kota:</b> 5/38 lengkap (Mojokerto, Jember, Bangkalan, Sampang, Pamekasan — Sainte-Laguë tervalidasi vs infobox resmi). Urutan berikutnya: Sumenep (Madura terakhir), lalu Tapal Kuda (Lumajang, Banyuwangi, Bondowoso, Situbondo).</p>
     <p class="small"><b>Langkah:</b> lanjutkan ekstraksi per kab/kota dari Wikipedia/KPU (pola Jember di <code>scripts/build_kabkota_dataset.py</code>) dan verifikasi ke Dokumen D Hasil kab/kota. Lihat <code>docs/JATIM_SCOPE.md</code>.</p>
   </div></div>`;
 }

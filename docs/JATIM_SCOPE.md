@@ -37,7 +37,7 @@ Sumber: KPU via Wikipedia, tabel "Hasil pemilihan umum 2024" (akses 10 Des 2026)
 
 Catatan sumber: Demokrat JTRI1 (130.189 wiki vs 130.129 bisnis.com) selisih 60 suara; JTRI11 PPP detikJatim 408.402 vs beritajatim/wiki 408.412 — dipakai 408.412. Tidak memengaruhi alokasi kursi maupun target.
 
-## Tingkat DPRD Kab/Kota — ⚠️ 4/38 (Mojokerto pilot ✅, Jember ✅, Bangkalan ✅, Sampang ✅)
+## Tingkat DPRD Kab/Kota — ⚠️ 5/38 (Mojokerto pilot ✅, Jember ✅, Bangkalan ✅, Sampang ✅, Pamekasan ✅)
 
 Jember (7 dapil, 50 kursi): data KPU via Wikipedia (SK KPU Kab. Jember 836/2024 & 914/2024, akses 10 Des 2026). Sainte-Laguë recompute = 50 kursi = infobox resmi (Gerindra 10, PKB 8, PDIP 8, Golkar 6, NasDem 6, PKS 6, PPP 5, PAN 1).
 
@@ -60,17 +60,24 @@ Sampang (6 dapil, 45 kursi): data KPU via Wikipedia (SK KPU Kab. Sampang 587/202
 - **PPP 2024: 85.589 suara (11,65%), 6 kursi** (SG1 ×2, SG2, SG3, SG4, SG6 — SG1 basis terkuat 20,35%).
 - **Target 2029: 7 kursi** (SG1 2 kursi + 1 per dapil lain) — Σ 102.019 suara, gap +16.430; rebut SG5 Camplong/Omben (+2.673).
 
+Pamekasan (5 dapil, 45 kursi): data KPU via Wikipedia (SK KPU Kab. Pamekasan 602/2024, diubah 820/2024, 28 Jul 2024, akses 10 Des 2026; dapil 2019 == 2024). Sainte-Laguë recompute = 45 kursi = infobox resmi (PPP 7, PKB 7, Demokrat 7, PBB 6, PKS 4, NasDem 4, Golkar 3, Gelora 2, Gerindra 2, PDIP 2, PAN 1).
+
+- Data di repo: `data/jatim/pamekasan_2024.json`, `data/targets_kabkota_2029.json` (gabungan MJ/KM + JE + BK + SG + PM), `docs/TARGET_PAMEKASAN_2029.md`, `scripts/build_kabkota_dataset.py`.
+- Data di DB (`supabase/migrations/20261210000006_pamekasan_2024.sql` — sudah diterapkan): `ref.regency` (3528), `ref.electoral_area` (PM1–PM5), `ref.party_result` (90 baris), `ref.area_total` (5), `field.dapil_target` (election_id=2: PM3 & PM4 2 kursi PERTAHANKAN + PM1/PM2/PM5).
+- **PPP 2024: 109.530 suara (17,70%), 7 kursi** (PM1 ×1, PM2 ×1, PM3 ×2, PM4 ×2, PM5 ×1 — PM4 terkuat 26,83%). **Ketua DPRD Pamekasan 2024–2029: Ali Masykur (PPP).**
+- **Target 2029: 7 kursi** (pertahankan: PM3 & PM4 masing-masing 2; Σ 128.807 suara, gap +19.277).
+
 Pilot Mojokerto selesai penuh: 8 dapil (MJ1–MJ5, KM1–KM3) — target 10 kursi kab/kota (target JTM10 provinsi & JTRI8 DPR RI tidak digandakan di tab ini) → `docs/TARGET_2029.md`, `docs/STRATEGI_PPP_MOJOKERTO_2029.md`.
 
-34 kab/kota lain belum diisi. Urutan prioritas (selaras target provinsi):
+33 kab/kota lain belum diisi. Urutan prioritas (selaras target provinsi):
 
-1. **Madura:** ~~Bangkalan~~, ~~Sampang~~, Pamekasan, Sumenep (target provinsi JTM14, DPR RI JTRI11)
+1. **Madura:** ~~Bangkalan~~, ~~Sampang~~, ~~Pamekasan~~, Sumenep (target provinsi JTM14, DPR RI JTRI11)
 2. **Tapal Kuda:** Lumajang, Banyuwangi, Bondowoso, Situbondo, Probolinggo, Pasuruan (target provinsi JTM3/4/5)
 3. **Malang & sekitarnya:** Kota Malang, Kab. Malang, Kota Batu (JTM6)
 4. **Pantura:** Lamongan, Gresik, Bojonegoro, Tuban (JTM12/JTM13)
 5. **Lainnya:** Surabaya, Sidoarjo, Kediri, Blitar, Tulungagung, Madiun, dan sisanya
 
-Per kabupaten kini bisa diekstrak dari Wikipedia (pola "Dewan Perwakilan Rakyat Daerah Kabupaten X" — tabel Hasil pemilihan umum 2024 + infobox komposisi kursi untuk validasi Sainte-Laguë), seperti Jember, Bangkalan & Sampang; verifikasi final ke Dokumen D Hasil kab/kota. Tanpa dua sumber itu, target per dapil tidak bisa dihitung — jangan menduga-duga.
+Per kabupaten kini bisa diekstrak dari Wikipedia (pola "Dewan Perwakilan Rakyat Daerah Kabupaten X" — tabel Hasil pemilihan umum 2024 + infobox komposisi kursi untuk validasi Sainte-Laguë), seperti Jember, Bangkalan, Sampang & Pamekasan; verifikasi final ke Dokumen D Hasil kab/kota. Tanpa dua sumber itu, target per dapil tidak bisa dihitung — jangan menduga-duga.
 
 ## Perbaikan penting (10 Des 2026)
 
@@ -78,6 +85,6 @@ Bug tabrakan kode `JTM8` (DPR RI) vs `JTM8` (DPRD Prov. Kediri) → DPR RI jadi 
 
 ## Yang dibutuhkan untuk menuntaskan se-Jatim
 
-1. **Sisa 34 kab/kota** — ekstraksi dari Wikipedia per kabupaten (pola Jember, Bangkalan & Sampang: tabel Hasil pemilihan umum 2024 + infobox untuk validasi Sainte-Laguë), diverifikasi ke Dokumen D Hasil kab/kota (PDF/Excel dari KPU kab/kota atau jatim.kpu.go.id).
+1. **Sisa 33 kab/kota** — ekstraksi dari Wikipedia per kabupaten (pola Jember, Bangkalan, Sampang & Pamekasan: tabel Hasil pemilihan umum 2024 + infobox untuk validasi Sainte-Laguë), diverifikasi ke Dokumen D Hasil kab/kota (PDF/Excel dari KPU kab/kota atau jatim.kpu.go.id).
 2. **Verifikasi Dokumen D Hasil KPU RI** untuk 11 dapil DPR RI (rekap ini berbasis Wikipedia/KPU online; Dokumen D adalah otoritatif — jatim.kpu.go.id).
 3. Keputusan DPW soal: struktur DPC/PAC se-Jatim diisi kapan; anggaran migrasi data; prioritas kab/kota di luar Mojokerto & Jember.

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Bangun data kab/kota se-Jawa Timur (Mojokerto + Jember + Bangkalan + Sampang).
+"""Bangun data kab/kota se-Jawa Timur (Mojokerto + Jember + Bangkalan + Sampang + Pamekasan).
 
 Sumber Sampang: KPU via Wikipedia, 'Dewan Perwakilan Rakyat Daerah Kabupaten Sampang'
 (tabel Hasil pemilihan umum 2024; sumber SK KPU Kab. Sampang No. 587/2024, 20 Mar 2024),
 akses 2026-12-10 — Sainte-Laguë recompute = 45 kursi = infobox resmi.
-Jember & Bangkalan: pola yang sama (lihat data/jatim/*_2024.json).
+Jember & Bangkalan & Pamekasan: pola yang sama (lihat data/jatim/*_2024.json).
 Mojokerto: diambil dari data/targets_2029.json (MJ*/KM* saja; JTM10/JTRI8 tetap di level masing-masing).
 
 Output:
   - data/jatim/sampang_2024.json      (baseline 2024 per dapil, 18 partai)
-  - data/targets_kabkota_2029.json    (gabungan MJ*/KM*/JE*/BK*/SG*, dipakai dashboard tab kab/kota)
+  - data/jatim/pamekasan_2024.json    (baseline 2024 per dapil, 18 partai)
+  - data/targets_kabkota_2029.json    (gabungan MJ*/KM*/JE*/BK*/SG*/PM*, dipakai dashboard tab kab/kota)
 """
 import json
 from pathlib import Path
@@ -49,6 +50,16 @@ SAMPANG = {
  "SG6": ("Kedungdung, Robatal", 7, [5098,18011,14351,9955,41871,0,47,11850,0,6,15,4682,43,11,3,0,10097,0,116040]),
 }
 SAMPANG_SEATS_INFOBOX = {"NasDem": 15, "PPP": 6, "PKB": 5, "PDIP": 4, "PKS": 4, "PAN": 3, "Gerindra": 3, "Demokrat": 2, "Hanura": 1, "Golkar": 1, "PBB": 1}  # 45 kursi resmi
+
+# Pamekasan: KPU via Wikipedia (SK KPU Kab. Pamekasan 602/2024, diubah 820/2024). 2019 == 2024 dapil.
+PAMEKASAN = {
+ "PM1": ("Pamekasan, Tlanakan", 8, [10717,6397,3711,11201,20942,68,67,11930,33,87,19,5899,9533,9530,77,2411,9075,385,102082]),
+ "PM2": ("Palengaan, Proppo", 9, [18437,4344,16548,9307,1778,28,8166,9675,164,181,10,6515,16214,19755,8,31,17921,21,129103]),
+ "PM3": ("Batu Marmar, Pasean, Waru", 10, [15394,13675,366,213,12682,22,11784,13593,13,348,11,3746,13575,25685,14,13,40580,42,151756]),
+ "PM4": ("Kadur, Pakong, Pegantenan", 9, [22362,7423,10701,999,7095,24,571,6441,387,66,34,9310,9329,9864,19,96,31108,112,115941]),
+ "PM5": ("Galis, Larangan, Pademawu", 9, [22216,3692,4828,16557,9387,47,40,7374,149,76,33,4163,28134,12236,66,107,10846,91,120042]),
+}
+PAMEKASAN_SEATS_INFOBOX = {"PPP": 7, "PKB": 7, "Demokrat": 7, "PBB": 6, "PKS": 4, "NasDem": 4, "Golkar": 3, "Gelora": 2, "Gerindra": 2, "PDIP": 2, "PAN": 1}  # 45 kursi resmi
 
 def sl(votes, seats):
     won = {p: 0 for p in votes}
@@ -98,11 +109,19 @@ bangkalan_rows = load_region(BANGKALAN, 764995, BANGKALAN_SEATS_INFOBOX)
 print("validasi Sainte-Laguë Bangkalan == infobox resmi (50 kursi) ✓")
 sampang_rows = load_region(SAMPANG, 734692, SAMPANG_SEATS_INFOBOX)
 print("validasi Sainte-Laguë Sampang == infobox resmi (45 kursi) ✓")
+pamekasan_rows = load_region(PAMEKASAN, 618924, PAMEKASAN_SEATS_INFOBOX)
+print("validasi Sainte-Laguë Pamekasan == infobox resmi (45 kursi) ✓")
 
 (ROOT / "data/jatim/jember_2024.json").write_text(json.dumps(
     {"source": "KPU via Wikipedia (DPRD Kabupaten Jember, tabel Hasil pemilihan umum 2024; sumber SK KPU Kabupaten Jember 836/2024 & 914/2024), akses 2026-12-10",
      "election_id": 1, "body_level": "dprd_kabkota", "regency": "Kabupaten Jember", "regency_id": 3509,
      "dapil": [{**r, "name": f"Jember {r['code'][2:]}", "seats_2024_recompute": {p: n for p, n in r["seats_2024_recompute"].items() if n}} for r in jember_rows]},
+    indent=2, ensure_ascii=False))
+(ROOT / "data/jatim/pamekasan_2024.json").write_text(json.dumps(
+    {"source": "KPU via Wikipedia (DPRD Kabupaten Pamekasan, tabel Hasil pemilihan umum 2024; sumber SK KPU Kab. Pamekasan 602/2024, diubah 820/2024), akses 2026-12-10",
+     "election_id": 1, "body_level": "dprd_kabkota", "regency": "Kabupaten Pamekasan", "regency_id": 3528,
+     "note": "Dapil 2019 == 2024. PPP memegang Ketua DPRD Pamekasan 2024-2029 (Ali Masykur).",
+     "dapil": [{**r, "name": f"Pamekasan {r['code'][2:]}", "seats_2024_recompute": {p: n for p, n in r["seats_2024_recompute"].items() if n}} for r in pamekasan_rows]},
     indent=2, ensure_ascii=False))
 (ROOT / "data/jatim/sampang_2024.json").write_text(json.dumps(
     {"source": "KPU via Wikipedia (DPRD Kabupaten Sampang, tabel Hasil pemilihan umum 2024; sumber SK KPU Kab. Sampang 587/2024, 20 Mar 2024), akses 2026-12-10",
@@ -145,13 +164,13 @@ for r in mojo["dapil"]:
         r = {**r, "regency": "Kota Mojokerto"}; combined.append(r)
     # JTM10 & JTRI8 sengaja tidak digandakan — lihat tab Provinsi & DPR RI
 
-for region_rows, label, prefix in ((jember_rows, "Jember", "Kab. Jember"), (bangkalan_rows, "Bangkalan", "Kab. Bangkalan"), (sampang_rows, "Sampang", "Kab. Sampang")):
+for region_rows, label, prefix in ((jember_rows, "Jember", "Kab. Jember"), (bangkalan_rows, "Bangkalan", "Kab. Bangkalan"), (sampang_rows, "Sampang", "Kab. Sampang"), (pamekasan_rows, "Pamekasan", "Kab. Pamekasan")):
     for r in region_rows:
         code = r["code"]; votes = r["votes"]
         won = r["seats_2024_recompute"]
         ppp_cur = won.get("PPP", 0)
-        # Sampang: SG1 pertahankan 2 kursi, sisanya 1 kursi per dapil (SG5 rebut)
-        tgt = 2 if code == "SG1" else 1
+        # Sampang: SG1 pertahankan 2 kursi; Pamekasan: PM3 & PM4 pertahankan 2 kursi; sisanya 1 kursi per dapil
+        tgt = {"SG1": 2, "PM3": 2, "PM4": 2}.get(code, 1)
         combined.append(target_row(code, f"{label} {code[2:]}", prefix, "dprd_kabkota", r["seats"],
                                    r["total_valid"], votes, ppp_cur, tgt, None,
                                    {"wilayah": r["wilayah"]}))
@@ -165,7 +184,7 @@ tot = {
 }
 out = {"generated": "2026-12-10", "method": "Sainte-Lague (kab/kota: tanpa PT)",
        "assumptions": {"growth_total_valid": GROWTH, "safety_margin": MARGIN},
-       "note": "Mojokerto (MJ*/KM*) dari data/targets_2029.json; Jember, Bangkalan & Sampang dari data/jatim/*_2024.json. JTM10/JTRI8 tidak digandakan di sini.",
+       "note": "Mojokerto (MJ*/KM*) dari data/targets_2029.json; Jember, Bangkalan, Sampang & Pamekasan dari data/jatim/*_2024.json. JTM10/JTRI8 tidak digandakan di sini.",
        "totals": tot, "dapil": combined}
 (ROOT / "data/targets_kabkota_2029.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
 print(json.dumps(tot, indent=2))
