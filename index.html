@@ -1,22 +1,242 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="SIGAP 2029 — Ekosistem digital DPW PPP Jawa Timur: Super Admin Provinsi, Konsol DPC (kab/kota), Konsol PAC (kecamatan), dan SIGAP Relawan (aplikasi Android/PWA untuk tim sukses): master kab/kota, DPT per TPS, TPS real-time, aspirasi, usulan program, war room multi-agent AI." />
-    <meta name="theme-color" content="#14532d" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="SIGAP Relawan" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-    <title>SIGAP 2029 — Super Admin DPW PPP Jawa Timur</title>
-    <script type="module" crossorigin src="./assets/index-C2cfJkuM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C6Z-svbx.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bersama PPP — DPW PPP Jawa Timur | Gerakan Jawa Timur 2029</title>
+  <meta name="description" content="Situs publik DPW Partai Persatuan Pembangunan Jawa Timur: agenda kegiatan, video kegiatan, galeri, dan pendaftaran relawan. Bersama membangun Jawa Timur." />
+  <link rel="icon" href="./site-assets/img/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./site-assets/styles.css" />
+</head>
+<body>
+
+<!-- Pita transparansi: situs publik, BUKAN situs resmi KPU. Konten bertanda [CONTOH] adalah ilustrasi & akan diganti materi resmi DPW PPP Jatim. -->
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#beranda" aria-label="Bersama PPP — Beranda">
+      <span class="brand-badge" aria-hidden="true">☾★</span>
+      <span class="brand-text"><b>Bersama PPP</b><small>DPW PPP Jawa Timur</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#visi-misi">Visi &amp; Misi</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#video">Video</a>
+      <a href="#berita">Berita Nasional</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-primary btn-sm" data-open-modal>Jadi Relawan</button>
+    <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="nav-mobile" id="navMobile" hidden>
+    <a href="#visi-misi">Visi &amp; Misi</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#video">Video</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#berita">Berita Nasional</a>
+    <a href="#faq">FAQ</a>
+    <button class="btn btn-primary" data-open-modal>Jadi Relawan</button>
+  </div>
+</header>
+
+<main id="beranda">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Beranda">
+    <img class="hero-img" src="./site-assets/img/hero.jpg" alt="Ilustrasi: kerumunan relawan mengibarkan bendera hijau di lapangan terbuka pada sore hari [ILUSTRASI]" />
+    <div class="hero-overlay"></div>
+    <div class="wrap hero-content">
+      <p class="hero-kicker">GERAKAN JAWA TIMUR 2029 <span class="tag">[CONTOH — materi resmi menyusul]</span></p>
+      <h1>Suara Rakyat<br />Jawa Timur, <span class="accent">untuk Jawa Timur.</span></h1>
+      <p class="hero-sub">Kami sedang membangun gerakan relawan terbesar di Jawa Timur — dari kota sampai desa, dari warung kopi sampai TPS. Ikut serta, suaramu menentukan.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary btn-lg" data-open-modal>✊ Saya Mau Jadi Relawan</button>
+        <a class="btn btn-ghost btn-lg" href="#visi-misi">Baca Visi &amp; Misi ↓</a>
+      </div>
+      <dl class="hero-stats" aria-label="Sekilas gerakan">
+        <div><dt>38</dt><dd>Kab/Kota</dd></div>
+        <div><dt>±31,4 jt</dt><dd>DPT Jatim *</dd></div>
+        <div><dt>6</dt><dd>Lapisan Wilayah</dd></div>
+        <div><dt>10</dt><dd>Peran Gerakan</dd></div>
+      </dl>
+      <p class="hero-note">*Angka DPT 2029 adalah <b>ESTIMASI</b> — menunggu KPU menerbitkan DPT resmi Pemilu 2029. Sumber acuan: PKPU No. 3/2022, 15/2023, 18/2023.</p>
+    </div>
+  </section>
+
+  <!-- VISI & MISI -->
+  <section id="visi-misi" class="section">
+    <div class="wrap">
+      <p class="kicker">VISI &amp; MISI <span class="tag">[CONTOH]</span></p>
+      <h2>Bersama membangun Jawa Timur yang adil, sejahtera, dan religius.</h2>
+      <p class="muted">Kerangka kerja gerakan — disusun berdasarkan nilai-nilai PPP dan aspirasi warga Jawa Timur. Detail kebijakan final menunggu keputusan resmi DPW.</p>
+      <div class="cards">
+        <article class="card"><div class="card-ico">🌾</div><h3>Ekonomi Rakyat di Garis Depan</h3><p>Mendorong keberpihakan nyata pada petani, nelayan, pedagang kecil, dan UMKM Jawa Timur — akses modal, pasar, dan pelatihan.</p></article>
+        <article class="card"><div class="card-ico">🏘️</div><h3>Desa &amp; Kampung Lebih Maju</h3><p>Infrastruktur dasar, layanan kesehatan dan pendidikan yang merata dari Banyuwangi hingga Pacitan, dari Madura hingga tapal kuda.</p></article>
+        <article class="card"><div class="card-ico">🕌</div><h3>Religius &amp; Berkeadaban</h3><p>Memperkuat karakter religius dan toleransi sebagai identitas sosial Jawa Timur — santri, petani, dan saudagar bersatu.</p></article>
+        <article class="card"><div class="card-ico">🤝</div><h3>Relawan yang Profesional</h3><p>Kaderisasi transparan, berbasis data, dan partisipatif — setiap relawan paham perannya dan dihargai kontribusinya.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section id="agenda" class="section section-alt">
+    <div class="wrap">
+      <p class="kicker">AGENDA KEGIATAN <span class="tag">[CONTOH — jadwal resmi menyusul]</span></p>
+      <h2>Ikut datang, bawa temanmu.</h2>
+      <div class="agenda-list">
+        <article class="agenda-item">
+          <div class="agenda-date"><b>21</b><span>Des 2026</span></div>
+          <div><h3>Konsolidasi Relawan se-Jawa Timur</h3><p>Surabaya — pemaparan roadmap gerakan &amp; pengarahan koordinator wilayah. <em>[CONTOH]</em></p></div>
+          <button class="btn btn-outline btn-sm" data-open-modal>Ikut →</button>
+        </article>
+        <article class="agenda-item">
+          <div class="agenda-date"><b>10</b><span>Jan 2027</span></div>
+          <div><h3>Bakti Sosial &amp; Cek Kesehatan Gratis</h3><p>Madiun — layanan kesehatan keliling &amp; sembako untuk warga. <em>[CONTOH]</em></p></div>
+          <button class="btn btn-outline btn-sm" data-open-modal>Ikut →</button>
+        </article>
+        <article class="agenda-item">
+          <div class="agenda-date"><b>01</b><span>Feb 2027</span></div>
+          <div><h3>Dialog Rakyat: Aspirasi Pesisir Madura</h3><p>Bangkalan — mendengar langsung petani &amp; nelayan pesisir. <em>[CONTOH]</em></p></div>
+          <button class="btn btn-outline btn-sm" data-open-modal>Ikut →</button>
+        </article>
+      </div>
+      <p class="muted small">Seluruh jadwal di atas adalah ilustrasi. Agenda resmi akan diumumkan di kanal resmi DPW PPP Jawa Timur.</p>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video" class="section">
+    <div class="wrap">
+      <p class="kicker">VIDEO KEGIATAN <span class="tag">[CONTOH]</span></p>
+      <h2>Lihat gerakannya.</h2>
+      <div class="video-grid">
+        <figure class="video-card">
+          <img src="./site-assets/img/bakti-sosial.jpg" alt="Ilustrasi kegiatan bakti sosial relawan [ILUSTRASI]" />
+          <figcaption><span class="play">▶</span><div><b>Bakti Sosial: Sembako untuk Warga</b><small>[CONTOH] Durasi: — • Kanal resmi DPW PPP Jatim (tautan menyusul)</small></div></figcaption>
+        </figure>
+        <div class="video-placeholder" role="note">
+          <div class="vp-ico">📺</div>
+          <p><b>Video kegiatan resmi</b> akan ditayangkan di sini.</p>
+          <p class="muted small">Menunggu tautan kanal resmi DPW PPP Jawa Timur. Kirim tautan video resmi ke pengurus untuk ditampilkan.</p>
+        </div>
+        <div class="video-placeholder" role="note">
+          <div class="vp-ico">🎬</div>
+          <p><b>Kisah Relawan</b></p>
+          <p class="muted small">Profil singkat para relawan di 38 kab/kota — segera hadir. <em>[CONTOH]</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BERITA (tautan kurasi manual — BUKAN agregasi otomatis) -->
+  <section id="berita" class="section section-alt">
+    <div class="wrap">
+      <p class="kicker">BERITA NASIONAL <span class="tag">Kurasi tautan resmi</span></p>
+      <h2>Pantau isu nasional &amp; daerah.</h2>
+      <p class="muted">Kumpulan tautan ke media nasional dan daerah kredibel — dibuka di situs media masing-masing. Tidak ada konten berita yang dikarang ulang oleh situs ini.</p>
+      <ul class="news-links">
+        <li><a href="https://www.kompas.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><b>Kompas.com</b> — Kabar Jawa Timur<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.detik.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><b>Detik.com</b> — Tag: Jawa Timur<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.cnnindonesia.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><b>CNN Indonesia</b> — Tag: Jawa Timur<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.antaranews.com/topik/jawa-timur" target="_blank" rel="noopener noreferrer"><b>ANTARA News</b> — Topik: Jawa Timur<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://surabaya.tribunnews.com/" target="_blank" rel="noopener noreferrer"><b>TribunJatim.com</b> — Berita daerah Jawa Timur<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.kpu.go.id/" target="_blank" rel="noopener noreferrer"><b>KPU RI</b> — Informasi Pemilu resmi<span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p class="muted small">Pembaruan kurasi tautan dilakukan berkala oleh pengurus situs. Situs ini bukan bagian dari media mana pun dan bukan situs resmi KPU.</p>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" class="section">
+    <div class="wrap">
+      <p class="kicker">GALERI <span class="tag">[ILUSTRASI]</span></p>
+      <h2>Wajah-wajah gerakan.</h2>
+      <div class="gallery">
+        <figure><img src="./site-assets/img/hero.jpg" alt="Ilustrasi konsolidasi relawan [ILUSTRASI]" loading="lazy" /><figcaption>[ILUSTRASI] Konsolidasi relawan</figcaption></figure>
+        <figure><img src="./site-assets/img/bakti-sosial.jpg" alt="Ilustrasi bakti sosial relawan [ILUSTRASI]" loading="lazy" /><figcaption>[ILUSTRASI] Bakti sosial di kampung</figcaption></figure>
+      </div>
+      <p class="muted small">Foto dokumentasi resmi kegiatan akan menggantikan ilustrasi di atas setelah materi resmi tersedia.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section-alt">
+    <div class="wrap narrow">
+      <p class="kicker">FAQ</p>
+      <h2>Pertanyaan yang sering diajukan.</h2>
+      <details class="faq-item"><summary>Apakah saya harus menjadi anggota PPP untuk jadi relawan?</summary><p>Tidak. Relawan gerakan terbuka untuk semua warga Jawa Timur yang mendukung cita-cita bersama. Keanggotaan partai adalah keputusan personal terpisah.</p></details>
+      <details class="faq-item"><summary>Apakah data saya aman?</summary><p>Data (nama &amp; nomor WhatsApp) hanya digunakan untuk keperluan koordinasi relawan oleh pengurus DPW PPP Jawa Timur, tidak dijual, dan tidak dibuka ke publik. Penghapusan data dapat diminta sewaktu-waktu melalui kontak resmi.</p></details>
+      <details class="faq-item"><summary>Berapa perkiraan DPT Jawa Timur?</summary><p><b>ESTIMASI ±31,4 juta jiwa</b> — angka final menunggu KPU menerbitkan DPT Pemilu 2029. Angka di situs ini bersifat proyeksi, bukan rekap resmi.</p></details>
+      <details class="faq-item"><summary>Apakah situs ini situs resmi KPU atau pemerintah?</summary><p><b>Bukan.</b> Ini situs publik relawan/pengurus DPW PPP Jawa Timur. Informasi pemilu yang resmi hanya dari kpu.go.id dan kanal KPU daerah.</p></details>
+      <details class="faq-item"><summary>Bagaimana cara ikut agenda?</summary><p>Klik tombol “Jadi Relawan”, isi formulir singkat, dan tim akan menghubungi Anda lewat WhatsApp untuk jadwal terdekat.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA PENUTUP -->
+  <section class="cta" aria-label="Ajakan bergabung">
+    <div class="wrap narrow center">
+      <h2>Satu langkah kecil untuk Jawa Timur.</h2>
+      <p>Isi formulir 30 detik — tim kami hubungi kamu lewat WhatsApp.</p>
+      <button class="btn btn-light btn-lg" data-open-modal>✊ Saya Mau Jadi Relawan</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand footer-brand"><span class="brand-badge">☾★</span><span class="brand-text"><b>Bersama PPP</b><small>DPW PPP Jawa Timur</small></span></p>
+      <p class="muted small">Gerakan relawan Jawa Timur — bekerja untuk rakyat, transparan, dan berbasis data.</p>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <ul class="footer-list">
+        <li>Kantor DPW: <em>[CONTOH] Jl. Gembong No. 00, Surabaya 60271</em></li>
+        <li>Email: <em>[CONTOH] humas@dpwjatim.ppp.id</em></li>
+        <li>Telepon/WA: <em>[CONTOH] (031) 000-0000</em></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul class="footer-list">
+        <li>Situs publik — <b>bukan</b> situs resmi KPU RI.</li>
+        <li>Angka DPT adalah <b>ESTIMASI</b>, bukan rekap KPU.</li>
+        <li>Konten <em>[CONTOH]</em>/<em>[ILUSTRASI]</em> akan diganti materi resmi.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="tahun">2026</span> DPW PPP Jawa Timur. Seluruh hak cipta.</span>
+    <span>Dibuat dengan jujur untuk rakyat Jawa Timur.</span>
+  </div>
+</footer>
+
+<!-- MODAL: FORM RELAWAN -->
+<div class="modal" id="modalRelawan" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close-modal aria-label="Tutup">×</button>
+    <h3 id="modalTitle">✊ Jadi Relawan</h3>
+    <p class="muted small">Isi data singkat — tim DPW PPP Jatim menghubungi Anda via WhatsApp. Dengan mengirim, Anda menyetujui data ini dipakai untuk koordinasi relawan (lihat FAQ).</p>
+    <form id="formRelawan" novalidate>
+      <label>Nama lengkap *<input type="text" name="nama" required minlength="2" maxlength="120" autocomplete="name" /></label>
+      <label>Nomor WhatsApp *<input type="tel" name="wa" required minlength="6" maxlength="32" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" /></label>
+      <label>Kota/Kabupaten<input type="text" name="kota" maxlength="120" placeholder="mis. Mojokerto" /></label>
+      <label>Pesan (opsional)<textarea name="pesan" maxlength="1000" rows="2" placeholder="Minat: relawan lapangan / media sosial / saksi TPS…"></textarea></label>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="btnKirim">Kirim Pendaftaran</button>
+    </form>
+    <div class="form-success" id="formSuccess" hidden>
+      <div class="success-ico">✅</div>
+      <h4>Terima kasih, <span id="successNama"></span>!</h4>
+      <p>Pendaftaran relawan Anda kami terima. Tim akan menghubungi lewat WhatsApp.</p>
+      <button class="btn btn-outline" data-close-modal>Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script src="./site-assets/script.js" defer></script>
+</body>
 </html>

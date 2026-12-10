@@ -1,7 +1,9 @@
-# Deploy aplikasi SIGAP 2029 (app/) ke GitHub Pages — gratis, tanpa server.
-# AKTIF hanya setelah: Repo → Settings → Pages → Source: "GitHub Actions".
-# URL hasil deploy: https://<owner>.github.io/<repo>/  (untuk repo SIGAP:
-# https://akvisomr-eng.github.io/SIGAP/)
+# Deploy situs SIGAP 2029 ke GitHub Pages — gratis, tanpa server.
+# Layout: ROOT = website PUBLIK (index.html statis, committed) — TANPA tautan ke aplikasi.
+#         /portal/ = aplikasi React (hasil build app/, dimirror oleh workflow).
+# AKTIF permanen bila: Repo → Settings → Pages → Source: "GitHub Actions"
+# (fallback legacy "Deploy from a branch" tetap berfungsi karena situs publik di-commit di root).
+# URL: https://akvisomr-eng.github.io/SIGAP/  (publik)  •  https://akvisomr-eng.github.io/SIGAP/portal/  (aplikasi)
 #
 # Env build: publishable key memang publik — aman di-bundle. Override lewat
 # Repo → Settings → Secrets and variables → Actions → Variables (opsional):
@@ -11,7 +13,7 @@ name: Deploy SIGAP ke GitHub Pages
 on:
   push:
     branches: ['main', 'arena/883957f9-sigap']
-    paths: ['app/**', 'data/**', '.github/workflows/deploy.yml']
+    paths: ['app/**', 'data/**', '.github/workflows/deploy.yml', 'index.html', '404.html', 'site-assets/**', '.nojekyll']
   workflow_dispatch:
 
 permissions:
@@ -53,23 +55,30 @@ jobs:
           # Publishable key (publik by design) — default di bawah; bisa di-override via repo Variable
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_ZXJuWNSkyHQ2iTdQNu_5ug_bX4IG7s2' }}
         run: npm run build
-      - name: Mirror built app to repo root (legacy Pages stopgap)
+      - name: Stage _site (website publik + aplikasi di /portal/)
+        run: |
+          rm -rf _site && mkdir -p _site
+          cp index.html 404.html .nojekyll _site/
+          cp -r site-assets _site/site-assets
+          cp -r app/dist _site/portal
+          test -f _site/index.html && test -f _site/portal/index.html && echo "staging OK"
+      - name: Mirror built app to portal/ (legacy Pages stopgap)
         if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           git config user.name "sigap-pages-bot"
           git config user.email "sigap-pages-bot@users.noreply.github.com"
-          cp -f app/dist/index.html app/dist/manifest.webmanifest app/dist/sw.js .
-          rm -rf assets icons && cp -r app/dist/assets . && cp -r app/dist/icons .
-          touch .nojekyll
-          git add index.html assets icons manifest.webmanifest sw.js .nojekyll
-          git diff --cached --quiet && echo "mirror sudah sinkron" && exit 0
-          git commit -m "chore: mirror app/dist ke root untuk legacy Pages [skip ci]"
+          rm -rf portal && mkdir portal
+          cp -f app/dist/index.html app/dist/manifest.webmanifest app/dist/sw.js portal/
+          rm -rf portal/assets portal/icons && cp -r app/dist/assets portal/assets && cp -r app/dist/icons portal/icons
+          git add -A portal
+          git diff --cached --quiet && echo "portal/ sudah sinkron" && exit 0
+          git commit -m "chore: mirror app/dist → portal/ untuk legacy Pages [skip ci]"
           git push origin HEAD:main
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: app/dist
+          path: _site
 
   deploy:
     needs: build
