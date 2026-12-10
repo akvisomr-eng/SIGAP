@@ -21,11 +21,24 @@ export const PAC_ITEMS = [
 
 export default function PacShell() {
   const { role } = useAuth();
-  const lockedRegency = !demoMode && role && ['subdistrict_coordinator', 'village_coordinator'].includes(role.role) && role.regencyId ? Number(role.regencyId) : null;
+  const isPacRole = role && ['subdistrict_coordinator', 'village_coordinator'].includes(role.role);
+  const lockedRegency = !demoMode && isPacRole && role.regencyId ? Number(role.regencyId) : null;
+  const lockedSubdistrict = !demoMode && isPacRole && role.subdistrictId ? Number(role.subdistrictId) : null;
+  // Nama kecamatan dikunci dari ref.subdistrict (LIVE) bila peran terkunci ke subdistrict
+  const [lockedSubName, setLockedSubName] = useState(null);
+  useEffect(() => {
+    if (!lockedSubdistrict) return undefined;
+    let on = true;
+    supabase.schema('ref').from('subdistrict').select('name').eq('id', lockedSubdistrict).maybeSingle()
+      .then(({ data, error }) => { if (on && !error && data?.name) setLockedSubName(data.name); })
+      .catch(() => {});
+    return () => { on = false; };
+  }, [lockedSubdistrict]);
   const [scope, setScope] = useState(() => loadScope('sigap_pac_scope', { regencyId: lockedRegency || 3526, kecamatan: (lockedRegency && CONTOH_KECAMATAN[lockedRegency]) ? CONTOH_KECAMATAN[lockedRegency][0] : 'Blega' }));
   const effRegency = lockedRegency || Number(scope.regencyId);
   const kecamatanList = CONTOH_KECAMATAN[effRegency] || [];
-  const kecamatan = kecamatanList.includes(scope.kecamatan) ? scope.kecamatan : (kecamatanList[0] || '—');
+  const listKec = lockedSubName || (kecamatanList.includes(scope.kecamatan) ? scope.kecamatan : (kecamatanList[0] || '—'));
+  const kecamatan = lockedSubName || listKec;
   const kab = useMemo(() => KABKOTA.find((k) => k.id === effRegency) || KABKOTA.find((k) => k.id === 3526) || KABKOTA[0], [effRegency]);
   const token = kabToken(kab);
 
@@ -59,7 +72,7 @@ export default function PacShell() {
       subtitle="Konsol Kecamatan"
       items={PAC_ITEMS}
       scopeNode={scopeNode}
-      outletContext={{ kab, effRegency, lockedRegency, kecamatan, setKecamatan, kecamatanList, token }}
+      outletContext={{ kab, effRegency, lockedRegency, lockedSubdistrict, kecamatan, setKecamatan, kecamatanList, token }}
       footerNote="PAC mengusulkan → DPC memverifikasi → DPW menetapkan. DPT 2029 masih ESTIMASI."
     />
   );
