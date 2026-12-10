@@ -11,25 +11,31 @@ Sumber: KPU (Model D Hasil Provinsi Jatim) via Wikipedia, 10 Des 2026. Sainte-La
 - Data di repo: `data/jatim/dprd_provinsi_2024.json`, `data/targets_dprd_provinsi_2029.json`, `docs/TARGET_DPRD_PROVINSI_2029.md`.
 - Target inti: **7 kursi** (pertahankan 4 + rebut JTM13/JTM6/JTM10), gap +174.911 suara. Stretch JTM12 → 8 kursi.
 
-## Tingkat DPR RI — ⚠️ 1/11 dapil lengkap
+## Tingkat DPR RI — ✅ LENGKAP (11/11 dapil, 87 kursi)
 
-| Dapil | Wilayah | Kursi | Status |
-|---|---|---|---|
-| JTRI1 | Surabaya, Sidoarjo | 10 | ❌ menunggu tabel lengkap (gerindra 543.677 tertinggi; PPP tidak tampil di media) |
-| JTRI2 | Kab/Kota Pasuruan & Probolinggo | 7 | ❌ menunggu |
-| JTRI3 | Banyuwangi, Situbondo, Bondowoso | 7 | ⚠️ parsial: PPP 153.261 (beritajatim/harianmerahputih); tabel penuh belum ada |
-| JTRI4 | Lumajang, Jember | 8 | ❌ menunggu |
-| JTRI5 | Malang, Kota Batu, Kota Malang | 8 | ❌ menunggu |
-| JTRI6 | Tulungagung, Blitar, Kediri (Kab/Kota) | 9 | ❌ menunggu |
-| JTRI7 | Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi | 8 | ❌ menunggu (sumber beda-beda soal wilayah/kursi) |
-| **JTRI8** | **Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun** | **10** | ✅ **lengkap di DB** (9 partai, PPP 116.554, 0 kursi karena PT 4%) |
-| JTRI9 | Bojonegoro, Tuban | 6 | ❌ menunggu |
-| JTRI10 | Lamongan, Gresik | 6 | ⚠️ parsial: PPP tidak tampil di pemberitaan; PDIP tertinggi 345.576 |
-| JTRI11 | Bangkalan, Sampang, Pamekasan, Sumenep | 8 | ⚠️ parsial: PPP 408.412 (beritajatim.com 2024-03-15; detikJatim 20 Mar 2024 menyebut 408.402) — perlu verifikasi KPU |
+Sumber: KPU via Wikipedia, tabel "Hasil pemilihan umum 2024" (akses 10 Des 2026). Sainte-Laguë recompute divalidasi dua arah: kursi potensial PPP (JTRI3/JTRI8/JTRI11) sama persis dengan 3 kursi hangus karena PT, dan susunan alokasi resmi (tanpa partai di bawah PT) cocok dengan hasil nyata termasuk 87 total kursi.
 
-Sumber kursi per dapil (jumlah kursi 87 DPR RI Jatim): idezia.com (republish daftar KPU) — perlu verifikasi PKPU 6/2023 / Dokumen D Hasil KPU RI. Zona Surabaya Raya memberi angka berbeda (mencurigakan) — tidak dipakai.
+- Data di repo: `data/jatim/dpr_ri_2024.json`, `data/targets_dpr_ri_2029.json`, `docs/TARGET_DPR_RI_2029.md`.
+- Data di DB (`supabase/migrations/20261210000002_dpr_ri_jatim.sql` — sudah diterapkan via execute_query): `ref.electoral_area` (11 baris, JTRI8 = id 10 yang diperbaiki), `ref.party_result` (198 baris, kursi resmi), `ref.area_total` (11 baris), `field.dapil_target` (JTRI3/JTRI8/JTRI11, election_id=2).
+- **PPP 2024: 1.203.974 suara (5,11%), 0 kursi resmi** (3 kursi hangus PT — Putusan MK 116/PUU-XXI/2023).
+- **Target 2029 (skenario PT lolos): 3 kursi REBUT** — JTRI3 180.235 (+26.974), JTRI8 137.068 (+20.514), JTRI11 480.293 (+71.881); Σ target 797.596, gap +119.369.
+- JTRI8 terintegrasi dengan Mojokerto pilot (JTM10 provinsi, DPRD kab/kota). Semua kursi DPR RI hangus jika PPP gagal PT nasional — verifikasi final ke Dokumen D Hasil KPU RI Provinsi Jawa Timur (jatim.kpu.go.id) sebelum penetapan target TPS.
 
-**Jangan** memasukkan data parsial ke `ref.party_result` — Sainte-Laguë butuh tabel penuh 18 partai. Minta Dokumen D Hasil Provinsi DPR RI Jawa Timur (PDF, jatim.kpu.go.id) atau impor dari KPU bila tersedia.
+| Dapil | Wilayah | Kursi | PPP 2024 | % | Status 2029 |
+|---|---|---|---|---|---|
+| JTRI1 | Surabaya, Sidoarjo | 10 | 37.481 | 1,45% | PANTAU |
+| JTRI2 | Kab/Kota Pasuruan & Probolinggo | 7 | 74.397 | 4,10% | PANTAU |
+| JTRI3 | Banyuwangi, Bondowoso, Situbondo | 7 | 153.261 | 8,68% | **REBUT** (target 180.235) |
+| JTRI4 | Lumajang, Jember | 8 | 110.575 | 5,67% | PANTAU |
+| JTRI5 | Kab. Malang, Kota Batu, Kota Malang | 8 | 89.288 | 4,19% | PANTAU |
+| JTRI6 | Tulungagung, Kab/Kota Blitar, Kab/Kota Kediri | 9 | 70.669 | 2,86% | PANTAU |
+| JTRI7 | Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi | 8 | 31.418 | 1,42% | PANTAU |
+| JTRI8 | Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun | 10 | 116.554 | 4,43% | **REBUT** (target 137.068) |
+| JTRI9 | Bojonegoro, Tuban | 6 | 25.212 | 1,70% | PANTAU |
+| JTRI10 | Lamongan, Gresik | 6 | 86.707 | 5,67% | PANTAU |
+| JTRI11 | Bangkalan, Sampang, Pamekasan, Sumenep | 8 | 408.412 | 13,71% | **REBUT** (target 480.293) |
+
+Catatan sumber: Demokrat JTRI1 (130.189 wiki vs 130.129 bisnis.com) selisih 60 suara; JTRI11 PPP detikJatim 408.402 vs beritajatim/wiki 408.412 — dipakai 408.412. Tidak memengaruhi alokasi kursi maupun target.
 
 ## Tingkat DPRD Kab/Kota — ⚠️ 1/38 (Mojokerto, pilot)
 
@@ -52,5 +58,5 @@ Bug tabrakan kode `JTM8` (DPR RI) vs `JTM8` (DPRD Prov. Kediri) → DPR RI jadi 
 ## Yang dibutuhkan untuk menuntaskan se-Jatim
 
 1. **Dokumen D Hasil Kab/Kota** untuk 37 kab/kota (PDF/Excel dari KPU kab/kota atau jatim.kpu.go.id) — atau konfirmasi bahwa data akan diambil dari sumber publik lain (Wikipedia/media) per kabupaten.
-2. **Dokumen D Hasil Provinsi DPR RI** untuk 10 dapil DPR RI (PDF, jatim.kpu.go.id).
+2. **Verifikasi Dokumen D Hasil KPU RI** untuk 11 dapil DPR RI (rekap ini berbasis Wikipedia/KPU online; Dokumen D adalah otoritatif — jatim.kpu.go.id).
 3. Keputusan DPW soal: struktur DPC/PAC se-Jatim diisi kapan; anggaran migrasi data; prioritas kab/kota di luar Mojokerto.
