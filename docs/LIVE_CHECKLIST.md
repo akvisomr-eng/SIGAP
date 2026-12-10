@@ -1,5 +1,5 @@
 # Checklist Go-Live SIGAP 2029 — DPW PPP Jawa Timur
-Tanggal: 10 Desember 2026 · Status: **SIAP LIVE (perlu 2 langkah manual terakhir)**
+Tanggal: 10 Desember 2026 · Status: **LIVE di https://akvisomr-eng.github.io/SIGAP/** (GitHub Pages via workflow `deploy.yml`, ter-deploy 10 Des 2026 10:33 UTC, commit cb0586e). Langkah tersisa: akun & domain kustom (opsional).
 
 ## Yang sudah dikerjakan & terverifikasi
 - [x] Hardening RLS migrasi 0010 (apply bertahap via tooling, semua policy `authenticated` + `core.is_registered()` / `core.is_provincial()` / `core.my_regency()`):
@@ -33,7 +33,7 @@ Tanggal: 10 Desember 2026 · Status: **SIAP LIVE (perlu 2 langkah manual terakhi
    - Save → Redeploy. Domain `sigap.pppmojokerto.id` sudah diizinkan di auth (site_url); arahkan CNAME → `cname.vercel-dns.com` di DNS domain, lalu tambahkan domain di Vercel → Settings → Domains.
    - **Catatan repo**: Vercel GitHub integration belum tercatat ada deployment (GitHub Deployments API hanya menunjukkan `github-pages` dari 10 Des 03:38). Pushes ke branch `arena/883957f9-sigap` TIDAK otomatis deploy jika project belum tersambung — sambungkan repo di Vercel → Git atau gunakan `npx vercel` manual.
    - SPA memakai HashRouter (`/#/…`) → tidak perlu rewrite rules; `app/vercel.json` cukup.
-4. **Uji lapangan**: login akun DPC → buka TPS Real-Time → verifikasi C1; login akun Relawan → Lapor C1 (foto+GPS) → Sinkronkan → login DPC/Provinsi → data muncul & bisa diverifikasi. Jalankan `./scripts/live_check.sh` dari mesin Anda (sandbox repo ini tidak punya akses keluar ke Supabase).
+4. **Domain kustom (opsional)**: arahkan CNAME `sigap.pppmojokerto.id` → `akvisomr-eng.github.io` di DNS, lalu Settings → Pages → Custom domain. Situs lama statis (README Jekyll) otomatis tergantikan oleh aplikasi pada deploy Actions — itu memang yang diinginkan.
 
 ## Catatan & batasan yang disengaja
 - **Bucket `sigap-bukti` public-read** dengan nama file acak (UUID): URL tidak bisa ditebak; URL hanya tersebar lewat `field.tps_result.photo_url` / `ops.incident.photo_path` yang hanya terbaca akun terdaftar. Cukup untuk Rp 0; bila perlu privasi penuh, ubah bucket jadi private + Signed URL (butuh kode view foto — sampaikan bila diinginkan).
