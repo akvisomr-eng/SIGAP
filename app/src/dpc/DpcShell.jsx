@@ -13,6 +13,7 @@ export const DPC_ITEMS = [
   { to: '/dpc/usulan', ico: '📝', label: 'Usulan Program (PAC→DPW)' },
   { to: '/dpc/tim', ico: '🤝', label: 'Tim Sukses & Saksi' },
   { to: '/dpc/tps', ico: '🟢', label: 'TPS Real-Time (Hari-H)' },
+  { to: '/dpc/dps-dpt', ico: '🗳️', label: 'DPS & DPT' },
   { to: '/dpc/aspirasi', ico: '📣', label: 'Aspirasi Masyarakat' },
   { to: '/dpc/insiden', ico: '🚨', label: 'Insiden Wilayah' },
   { to: '/dpc/organisasi', ico: '🏢', label: 'Organisasi DPC–PAC' },

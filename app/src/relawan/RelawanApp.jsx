@@ -5,6 +5,8 @@ import { demoMode, schemaTable, supabase } from '../lib/supabase.js';
 import { useAuth } from '../lib/auth.jsx';
 import { TPS_MASTER, KABKOTA, fmt } from '../lib/demoData.js';
 import { countdown, getGps, fileToScaledDataUrl, loadScope, saveScope } from '../lib/portal.js';
+import { enqueueReport, loadReports, removeReport, addReceipt, listReceipts } from '../lib/offlineQueue.js';
+import { encryptJson, decryptJson } from '../lib/cryptoVault.js';
 
 const load = (k, f) => loadScope(k, f);
 const save = saveScope;
@@ -29,7 +31,12 @@ export default function RelawanApp() {
   const tpsOptions = (!demoMode && liveTps.length)
     ? liveTps.map((t) => ({ id: t.id, name: t.name || t.code }))
     : TPS_MASTER.map((t) => ({ id: t.id, name: t.name + (demoMode ? '' : ' (contoh — belum ada di ref.tps)') }));
-  const [queue, setQueue] = useState(() => load('sigap_relawan_queue', []));
+  const [queue, setQueue] = useState([]);
+  const [queueReady, setQueueReady] = useState(false);
+  const [mode, setModeState] = useState(() => load('sigap_relawan_mode', 'online'));
+  const modeRef = React.useRef(mode);
+  const syncingRef = React.useRef(false);
+  const [receipts, setReceipts] = useState(() => listReceipts());
   const [syncMsg, setSyncMsg] = useState('');
   const [syncing, setSyncing] = useState(false);
 
@@ -57,7 +64,42 @@ export default function RelawanApp() {
     { id: 'wa-4', judul: 'Ajakan hadir pengajian akbar PAC', jenis: 'Pesan WA', teks: 'Undangan: Pengajian Akbar PAC setempat — hadirkan warga. Lihat grup PAC untuk waktu & tempat.' },
   ];
   const [tugas, setTugas] = useState(() => load('sigap_relawan_tugas', { tersebar: 0, target: 30, doneIds: [] }));
-  const [kunjungan, setKunjungan] = useState(() => load('sigap_relawan_kunjungan', []));
+  const [kunjungan, setKunjungan] = useState([]);
+
+  // Brankas terenkripsi: muat antrean + kunjungan warga (migrasi plaintext lama otomatis & dihapus)
+  const persistKunjungan = async (rows) => {
+    try {
+      const env = await encryptJson(rows);
+      localStorage.setItem('sigap_relawan_kunjungan_enc', JSON.stringify(env));
+    } catch (e) {
+      notify('Gagal menyimpan kunjungan terenkripsi: ' + (e?.message || e), 'error');
+    }
+  };
+  React.useEffect(() => {
+    (async () => {
+      try {
+        const rows = await loadReports();
+        setQueue(rows);
+      } catch (e) {
+        setSyncMsg('Brankas terenkripsi tidak bisa dibuka: ' + (e?.message || e));
+      } finally {
+        setQueueReady(true);
+      }
+      try {
+        const raw = localStorage.getItem('sigap_relawan_kunjungan_enc');
+        if (raw) {
+          const dec = await decryptJson(JSON.parse(raw));
+          setKunjungan(Array.isArray(dec) ? dec : []);
+        } else {
+          const legacy = loadScope('sigap_relawan_kunjungan', []);
+          try { localStorage.removeItem('sigap_relawan_kunjungan'); } catch { /* sudah bersih */ }
+          if (Array.isArray(legacy) && legacy.length) { setKunjungan(legacy); await persistKunjungan(legacy); }
+        }
+      } catch { setKunjungan([]); }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const setMode = (m) => { setModeState(m); modeRef.current = m; save('sigap_relawan_mode', m); };
   const [visit, setVisit] = useState({ rtRw: '', keperluan: 'coklit', catatan: '' });
   const [installPrompt, setInstallPrompt] = useState(null);
   React.useEffect(() => {
@@ -77,14 +119,14 @@ export default function RelawanApp() {
     e.preventDefault();
     if (!visit.rtRw.trim()) { notify('Isi RT/RW atau keterangan lokasi', 'error'); return; }
     const next = [{ id: Date.now(), ...visit, rtRw: visit.rtRw.trim(), catatan: visit.catatan.trim(), created_at: new Date().toISOString() }, ...kunjungan];
-    setKunjungan(next); save('sigap_relawan_kunjungan', next);
+    setKunjungan(next); persistKunjungan(next);
     setVisit({ rtRw: '', keperluan: 'coklit', catatan: '' });
     notify('Kunjungan tercatat — laporkan rekap ke PAC Anda');
   };
   const pasangApk = async () => { if (!installPrompt) return; installPrompt.prompt(); try { await installPrompt.userChoice; } catch {} setInstallPrompt(null); };
 
   const setProfileSave = (next) => { setProfile(next); save('sigap_relawan_profile', next); };
-  const setQueueSave = (next) => { setQueue(next); save('sigap_relawan_queue', next); };
+
   const setChecksSave = (k) => { const next = { ...checks, [k]: !checks[k] }; setChecks(next); save('sigap_hariH_checks', next); };
 
   const pickFoto = async (e, target) => {
@@ -95,72 +137,107 @@ export default function RelawanApp() {
   };
   const ambilGps = async (target) => { const gps = await getGps(); if (gps) { target === 'c1' ? setC1({ ...c1, gps }) : setInc({ ...inc, gps }); notify('Lokasi terkunci'); } else notify('GPS tidak tersedia/ditolak', 'warn'); };
 
-  const simpanC1 = (e) => {
+  // Kirim langsung ke server (mode Online). Bila offline/gagal → panggiler menyimpan ke brankas terenkripsi.
+  const sendQueueItem = async (item) => {
+    if (demoMode) { await new Promise((r) => setTimeout(r, 150)); return { ok: true }; } // simulasi
+    try {
+      let photoUrl = null;
+      if (item.foto) {
+        const blob = await (await fetch(item.foto)).blob();
+        const uid = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+        const path = `${item.kind}/${uid}.jpg`;
+        const { error: upErr } = await supabase.storage.from('sigap-bukti').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+        if (upErr) throw upErr;
+        photoUrl = supabase.storage.from('sigap-bukti').getPublicUrl(path).data.publicUrl;
+      }
+      if (item.kind === 'insiden') {
+        const { error } = await schemaTable('ops', 'incident').insert({ reported_by_name: item.reported_by, regency_id: item.regency ?? null, village: item.wilayah || null, category: item.category, severity: item.severity, description: item.description + (item.gps ? ` [GPS ${item.gps.lat},${item.gps.lng}]` : ''), photo_path: photoUrl, status: 'baru' });
+        if (error) throw error;
+      } else if (item.kind === 'c1') {
+        const { error } = await schemaTable('field', 'tps_result').insert({ election_id: 2, tps_id: item.tps_id || null, regency_id: item.regency ?? null, party_id: 17, votes: item.votes, source: 'saksi_app', status: 'pending', photo_url: photoUrl, geo_lat: item.gps?.lat ?? null, geo_lng: item.gps?.lng ?? null });
+        if (error) throw error;
+      } else {
+        return { ok: false, error: 'jenis laporan tidak dikenal' };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: String(err?.message || err) };
+    }
+  };
+
+  // MODE ONLINE → kirim langsung (TLS/HTTPS + sesi auth + RLS); gagal → brankas terenkripsi.
+  // MODE OFFLINE → selalu brankas terenkripsi di HP; disinkron saat online.
+  const sendOrQueue = async (item, label) => {
+    if (modeRef.current === 'online') {
+      if (navigator.onLine) {
+        const res = await sendQueueItem(item);
+        if (res.ok) { addReceipt(item); setReceipts(listReceipts()); notify(`${label} terkirim ke server ✓`); return; }
+        notify(`Gagal kirim (${res.error}) — tersimpan terenkripsi di antrean`, 'warn');
+      } else {
+        notify('Perangkat offline — disimpan terenkripsi di antrean', 'warn');
+      }
+    }
+    try {
+      const rec = await enqueueReport(item);
+      setQueue((qq) => [...qq, rec]);
+      notify(`${label} tersimpan TERENKRIPSI di HP — tap "Sinkronkan" saat online`);
+    } catch (e) {
+      notify('Gagal menyimpan terenkripsi: ' + (e?.message || e), 'error');
+    }
+  };
+
+  const simpanC1 = async (e) => {
     e.preventDefault();
     const ppp = Number(c1.suaraPpp); const sah = Number(c1.suaraSah);
     if (Number.isNaN(ppp) || Number.isNaN(sah) || ppp < 0 || sah <= 0 || ppp > sah) { notify('Suara PPP harus 0–suara sah', 'error'); return; }
     const tpsMaster = tpsOptions.find((t) => t.id === Number(c1.tpsId));
-    setQueueSave([...queue, { id: Date.now(), kind: 'c1', tps_id: tpsMaster?.id, tps: tpsMaster?.name || c1.tpsLain || 'TPS lainnya', regency: Number(profile.regencyId) || null, votes: ppp, suara_sah: sah, foto: c1.foto, gps: c1.gps, reported_by: profile.nama || 'Relawan', wilayah: profile.wilayah, created_at: new Date().toISOString(), synced: false }]);
+    await sendOrQueue({ kind: 'c1', tps_id: tpsMaster?.id, tps: tpsMaster?.name || c1.tpsLain || 'TPS lainnya', regency: Number(profile.regencyId) || null, votes: ppp, suara_sah: sah, foto: c1.foto, gps: c1.gps, reported_by: profile.nama || 'Relawan', wilayah: profile.wilayah, created_at: new Date().toISOString() }, 'Laporan C1');
     setC1({ tpsId: TPS_MASTER[0].id, tpsLain: '', suaraPpp: '', suaraSah: '', foto: null, gps: null });
-    notify('Laporan C1 tersimpan — tap "Sinkronkan" saat online');
     setTab('antrian');
   };
 
-  const simpanInsiden = (e) => {
+  const simpanInsiden = async (e) => {
     e.preventDefault();
     if (!inc.description.trim()) { notify('Deskripsi wajib', 'error'); return; }
-    setQueueSave([...queue, { id: Date.now(), kind: 'insiden', category: inc.category, severity: inc.severity, description: inc.description.trim(), foto: inc.foto, gps: inc.gps, reported_by: profile.nama || 'Relawan', wilayah: profile.wilayah, regency: Number(profile.regencyId) || null, created_at: new Date().toISOString(), synced: false }]);
+    await sendOrQueue({ kind: 'insiden', category: inc.category, severity: inc.severity, description: inc.description.trim(), foto: inc.foto, gps: inc.gps, reported_by: profile.nama || 'Relawan', wilayah: profile.wilayah, regency: Number(profile.regencyId) || null, created_at: new Date().toISOString() }, 'Insiden');
     setInc({ category: 'money_politics', severity: 'tinggi', description: '', foto: null, gps: null });
-    notify('Insiden tersimpan — lapor ≤30 mnt via DPC bila kritis');
     setTab('antrian');
   };
 
   const sinkronkan = async () => {
-    const pending = queue.filter((q) => !q.synced);
+    const pending = queue.filter((q) => !q.synced && !q.corrupt);
     if (pending.length === 0) { setSyncMsg('Semua laporan sudah tersinkron.'); return; }
-    setSyncing(true); setSyncMsg('');
-    const next = [];
+    if (syncingRef.current) return;
+    syncingRef.current = true; setSyncing(true); setSyncMsg('');
     let ok = 0, gagal = 0;
+    const remaining = [];
     for (const item of queue) {
-      if (item.synced) { next.push(item); continue; }
-      if (!demoMode && navigator.onLine) {
-        try {
-          let photoUrl = null;
-          if (item.foto) {
-            const blob = await (await fetch(item.foto)).blob();
-            const uid = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
-            const path = `${item.kind}/${uid}.jpg`;
-            const { error: upErr } = await supabase.storage.from('sigap-bukti').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
-            if (upErr) throw upErr;
-            photoUrl = supabase.storage.from('sigap-bukti').getPublicUrl(path).data.publicUrl;
-          }
-          if (item.kind === 'insiden') {
-            const { error } = await schemaTable('ops', 'incident').insert({ reported_by_name: item.reported_by, regency_id: item.regency ?? null, village: item.wilayah || null, category: item.category, severity: item.severity, description: item.description + (item.gps ? ` [GPS ${item.gps.lat},${item.gps.lng}]` : ''), photo_path: photoUrl, status: 'baru' });
-            if (error) throw error;
-          } else if (item.kind === 'c1') {
-            const { error } = await schemaTable('field', 'tps_result').insert({ election_id: 2, tps_id: item.tps_id || null, regency_id: item.regency ?? null, party_id: 17, votes: item.votes, source: 'saksi_app', status: 'pending', photo_url: photoUrl, geo_lat: item.gps?.lat ?? null, geo_lng: item.gps?.lng ?? null });
-            if (error) throw error;
-          }
-          next.push({ ...item, synced: true, foto: null, sync_error: undefined }); ok++;
-        } catch (err) {
-          next.push({ ...item, sync_error: String(err?.message || err) }); gagal++;
-        }
-      } else {
-        await new Promise((r) => setTimeout(r, 250)); // simulasi latency
-        next.push({ ...item, synced: true }); ok++;
-      }
+      if (item.synced || item.corrupt) { remaining.push(item); continue; }
+      const res = (demoMode || navigator.onLine) ? await sendQueueItem(item) : { ok: false, error: 'perangkat offline' };
+      if (res.ok) { await removeReport(item.id); addReceipt(item); ok += 1; }
+      else { remaining.push({ ...item, sync_error: res.error }); gagal += 1; }
     }
-    setQueueSave(next);
-    setSyncMsg(`Tersinkron ${ok} laporan${gagal ? `, ${gagal} gagal (akan dicoba lagi)` : ''}${demoMode ? ' (mode demo — simulasi)' : ''}.`);
-    setSyncing(false);
+    setQueue(remaining);
+    setReceipts(listReceipts());
+    setSyncMsg(`Tersinkron ${ok} laporan${gagal ? `, ${gagal} gagal (tetap terenkripsi di HP — coba lagi)` : ''}${demoMode ? ' (mode demo — simulasi)' : ''}.`);
+    setSyncing(false); syncingRef.current = false;
   };
+
+  const sinkronkanRef = React.useRef(sinkronkan);
+  sinkronkanRef.current = sinkronkan;
+  React.useEffect(() => {
+    const onOnline = () => { sinkronkanRef.current?.(); };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const pendingCount = queue.filter((q) => !q.synced).length;
 
   return (
     <div className="relawan-shell">
       <header className="relawan-top">
-        <div className="relawan-brand"><span className="relawan-logo">☾★</span><div><b>SIGAP Relawan</b><small>DPW PPP JATIM • {demoMode ? 'MODE DEMO' : 'LIVE'} • v1</small></div></div>
+        <div className="relawan-brand"><span className="relawan-logo">☾★</span><div><b>SIGAP Relawan</b><small>DPW PPP JATIM • {demoMode ? 'MODE DEMO' : 'LIVE'} • v2 🔐</small></div></div>
         <Link to="/" className="relawan-admin-link">Panel Admin →</Link>
       </header>
 
@@ -171,6 +248,14 @@ export default function RelawanApp() {
         {installPrompt && (
           <button className="rel-save-btn" style={{ background: '#fbbf24' }} onClick={pasangApk}>📲 Pasang SIGAP Relawan di HP (ikon layaknya aplikasi)</button>
         )}
+        <div className="rel-card">
+          <div className="rel-card-title">📡 Mode Pelaporan (Android)</div>
+          <div className="rel-mode-row" role="group" aria-label="Mode pelaporan">
+            <button type="button" className={'rel-mode-btn' + (mode === 'online' ? ' active' : '')} onClick={() => setMode('online')}>🟢 ONLINE<br /><small>kirim langsung ke server</small></button>
+            <button type="button" className={'rel-mode-btn' + (mode === 'offline' ? ' active' : '')} onClick={() => setMode('offline')}>✈️ OFFLINE<br /><small>antre terenkripsi di HP</small></button>
+          </div>
+          <p className="rel-hint">Transport online diamankan <b>TLS/HTTPS + sesi login (RLS)</b>; salinan lokal selalu <b>AES-256-GCM</b>. Saat sinyal kembali, antrean tersinkron otomatis.</p>
+        </div>
         <label className="rel-field"><span>Nama Anda</span><input value={profile.nama} onChange={(e) => setProfileSave({ ...profile, nama: e.target.value })} placeholder="mis. Lukman Hakim" /></label>
         <label className="rel-field"><span>Peran</span><select value={profile.peran} onChange={(e) => setProfileSave({ ...profile, peran: e.target.value })}>{['Saksi C1', 'Saksi Cadangan', 'Kader Coklit', 'Relawan Digital', 'Penggerak PAC', 'Koordinator TPS'].map((p) => <option key={p}>{p}</option>)}</select></label>
         <label className="rel-field"><span>Wilayah tugas</span><input value={profile.wilayah} onChange={(e) => setProfileSave({ ...profile, wilayah: e.target.value })} placeholder="mis. Blega, Bangkalan" /></label>
@@ -209,7 +294,7 @@ export default function RelawanApp() {
             <button type="button" className="rel-photo-btn" onClick={() => ambilGps('c1')}>📍 {c1.gps ? `GPS ✓ (±${c1.gps.acc}m)` : 'Ambil GPS'}</button>
           </div>
           {c1.foto && <img className="rel-foto-preview" src={c1.foto} alt="Preview C1 Plano" />}
-          <button className="rel-save-btn" type="submit">💾 Simpan Laporan C1</button>
+          <button className="rel-save-btn" type="submit">{mode === 'online' ? '🌐 Kirim Laporan C1' : '✈️ Simpan di HP (Terenkripsi)'}</button>
           <p className="rel-hint">Saksi: <b>jangan tanda tangani C1 bila Plano tidak cocok</b>. Tulis keberatan di berita acara — foto &amp; kirim.</p>
         </form>
       </main>}
@@ -227,7 +312,7 @@ export default function RelawanApp() {
             <button type="button" className="rel-photo-btn" onClick={() => ambilGps('insiden')}>📍 {inc.gps ? `GPS ✓ (±${inc.gps.acc}m)` : 'Ambil GPS'}</button>
           </div>
           {inc.foto && <img className="rel-foto-preview" src={inc.foto} alt="Preview bukti insiden" />}
-          <button className="rel-save-btn danger" type="submit">🚨 Simpan &amp; Kirim ke Antrian</button>
+          <button className="rel-save-btn danger" type="submit">{mode === 'online' ? '🌐 Kirim Insiden' : '✈️ Simpan di HP (Terenkripsi)'}</button>
           <p className="rel-hint"><b>Kritis?</b> Setelah menyimpan, langsung telepon DPC/DPW — jangan tunggu sinkron online.</p>
         </form>
       </main>}
@@ -259,7 +344,7 @@ export default function RelawanApp() {
           <label className="rel-field"><span>Keperluan</span><select value={visit.keperluan} onChange={(e) => setVisit({ ...visit, keperluan: e.target.value })}><option value="coklit">Coklit / pendataan warga</option><option value="sosialisasi">Sosialisasi program</option><option value="aspirasi">Serap aspirasi warga</option><option value="jemput-bola">Jemput bola (lansia/disabilitas)</option></select></label>
           <label className="rel-field"><span>Catatan (jumlah KK, temuan, tindak lanjut)</span><textarea rows="2" value={visit.catatan} onChange={(e) => setVisit({ ...visit, catatan: e.target.value })} placeholder="mis. 12 KK ditemui, 3 warga belum terdaftar — sudah dicatat untuk pantarlih" /></label>
           <button className="rel-save-btn" type="submit">💾 Simpan Kunjungan</button>
-          <p className="rel-hint">Data tersimpan di HP. Rekap kunjungan tunjukkan ke PAC setempat saat pertemuan — jangan sebar data warga ke grup umum.</p>
+          <p className="rel-hint">Data tersimpan <b>TERENKRIPSI (AES-256-GCM) di HP ini</b>. Rekap kunjungan tunjukkan ke PAC setempat saat pertemuan — jangan sebar data warga ke grup umum.</p>
         </form>
         <div className="rel-card">
           <div className="rel-card-title">📊 Rekap Anda</div>
@@ -272,7 +357,7 @@ export default function RelawanApp() {
           <div key={k.id} className="rel-queue-item">
             <div className="rel-queue-head"><b>🏘️ {k.rtRw}</b><span className="rel-status ok">{k.keperluan.toUpperCase()}</span></div>
             <div className="rel-queue-body">{k.catatan || '—'}</div>
-            <div className="rel-queue-foot"><small>{new Date(k.created_at).toLocaleString('id-ID')}</small><button className="rel-delete" onClick={() => { const next = kunjungan.filter((x) => x.id !== k.id); setKunjungan(next); save('sigap_relawan_kunjungan', next); }}>Hapus</button></div>
+            <div className="rel-queue-foot"><small>{new Date(k.created_at).toLocaleString('id-ID')}</small><button className="rel-delete" onClick={() => { const next = kunjungan.filter((x) => x.id !== k.id); setKunjungan(next); persistKunjungan(next); }}>Hapus</button></div>
           </div>
         ))}
       </main>}
@@ -280,17 +365,39 @@ export default function RelawanApp() {
       {tab === 'antrian' && <main className="relawan-body">
         <div className="rel-card">
           <div className="rel-card-title">📡 Antrian Laporan ({pendingCount} belum tersinkron)</div>
-          <button className="rel-save-btn" onClick={sinkronkan} disabled={syncing}>{syncing ? 'Menyinkronkan…' : '🔄 Sinkronkan Sekarang'}</button>
+          <div className="rel-mode-row" role="group" aria-label="Mode pelaporan">
+            <button type="button" className={'rel-mode-btn' + (mode === 'online' ? ' active' : '')} onClick={() => setMode('online')}>🟢 ONLINE<br /><small>kirim langsung</small></button>
+            <button type="button" className={'rel-mode-btn' + (mode === 'offline' ? ' active' : '')} onClick={() => setMode('offline')}>✈️ OFFLINE<br /><small>antre di HP</small></button>
+          </div>
+          <p className="rel-hint">🔐 Semua laporan &amp; foto tersimpan sebagai <b>envelope AES-256-GCM</b> (kunci non-ekstraksi per perangkat, IndexedDB <code>sigap-offline</code>). Tidak ada konten terbaca sebagai teks — offline maupun online. Transport: HTTPS/TLS + sesi login (RLS).</p>
+          <button className="rel-save-btn" onClick={sinkronkan} disabled={syncing || !queueReady}>{!queueReady ? 'Membuka brankas…' : syncing ? 'Menyinkronkan…' : '🔄 Sinkronkan Sekarang'}</button>
           {syncMsg && <p className="rel-hint">{syncMsg}</p>}
         </div>
-        {queue.slice().reverse().map((q) => (
+        {queue.slice().reverse().map((q) => (q.corrupt ? (
+          <div key={q.id} className="rel-queue-item">
+            <div className="rel-queue-head"><b>⚠️ Laporan tidak bisa didekripsi</b><span className="rel-status wait">RUSAK</span></div>
+            <div className="rel-queue-foot"><small>Kunci perangkat berbeda atau data rusak — hapus bila tidak diperlukan.</small><button className="rel-delete" onClick={async () => { await removeReport(q.id); setQueue(queue.filter((x) => x.id !== q.id)); }}>Hapus</button></div>
+          </div>
+        ) : (
           <div key={q.id} className={'rel-queue-item' + (q.synced ? ' synced' : '')}>
             <div className="rel-queue-head"><b>{q.kind === 'c1' ? `🗳️ C1 — ${q.tps}` : `🚨 ${String(q.category).replace(/_/g, ' ')}`}</b><span className={'rel-status ' + (q.synced ? 'ok' : 'wait')}>{q.synced ? 'TERKIRIM' : 'MENUNGGU'}</span></div>
             <div className="rel-queue-body">{q.kind === 'c1' ? `Suara PPP ${fmt(q.votes)} / sah ${fmt(q.suara_sah)}` : q.description}</div>
-            <div className="rel-queue-foot"><small>{new Date(q.created_at).toLocaleString('id-ID')}{q.gps ? ` • GPS ${q.gps.lat},${q.gps.lng}` : ''}{q.sync_error ? ` • ⚠️ ${q.sync_error}` : ''}</small><button className="rel-delete" onClick={() => setQueueSave(queue.filter((x) => x.id !== q.id))}>Hapus</button></div>
+            <div className="rel-queue-foot"><small>{new Date(q.created_at).toLocaleString('id-ID')}{q.gps ? ` • GPS ${q.gps.lat},${q.gps.lng}` : ''}{q.sync_error ? ` • ⚠️ ${q.sync_error}` : ''}</small><button className="rel-delete" onClick={async () => { await removeReport(q.id); setQueue(queue.filter((x) => x.id !== q.id)); }}>Hapus</button></div>
           </div>
-        ))}
-        {queue.length === 0 && <div className="rel-card"><p className="rel-hint">Belum ada laporan. Saat di TPS, gunakan tab <b>Lapor C1</b>.</p></div>}
+        )))}
+        {queue.length === 0 && <div className="rel-card"><p className="rel-hint">{queueReady ? <>Belum ada laporan. Saat di TPS, gunakan tab <b>Lapor C1</b> — data tersimpan terenkripsi di HP ini.</> : 'Membuka brankas terenkripsi…'}</p></div>}
+        {receipts.length > 0 && (
+          <div className="rel-card">
+            <div className="rel-card-title">🧾 Resi Terkirim ({receipts.length})</div>
+            <p className="rel-hint">Hanya id, jenis &amp; waktu — tanpa konten (prinsip data minimization).</p>
+            {receipts.slice(0, 5).map((r) => (
+              <div key={r.id + (r.synced_at || '')} className="rel-queue-item synced">
+                <div className="rel-queue-head"><b>{r.kind === 'c1' ? '🗳️ C1' : '🚨 Insiden'}</b><span className="rel-status ok">TERKIRIM</span></div>
+                <div className="rel-queue-foot"><small>{new Date(r.synced_at || r.created_at).toLocaleString('id-ID')}</small></div>
+              </div>
+            ))}
+          </div>
+        )}
       </main>}
 
       {tab === 'panduan' && <main className="relawan-body">

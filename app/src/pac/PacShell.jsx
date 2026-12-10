@@ -15,6 +15,7 @@ export const PAC_ITEMS = [
   { to: '/pac/program', ico: '🚀', label: 'Program & Kegiatan' },
   { to: '/pac/usulan', ico: '📝', label: 'Usulan & Aspirasi' },
   { to: '/pac/tps', ico: '🟢', label: 'TPS Real-Time' },
+  { to: '/pac/dps-dpt', ico: '🗳️', label: 'DPS & DPT' },
   { to: '/pac/insiden', ico: '🚨', label: 'Insiden & SOP' },
   { to: '/pac/organisasi', ico: '🏢', label: 'Organisasi & Peran' },
   { to: '/pac/laporan', ico: '📄', label: 'Laporan PAC' },
