@@ -4,273 +4,352 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bersama PPP — DPW PPP Jawa Timur | Gerakan Jawa Timur 2029</title>
-  <meta name="description" content="Situs publik DPW Partai Persatuan Pembangunan Jawa Timur: visi & misi, agenda kegiatan, video, berita nasional (kurasi tautan), dan pendaftaran relawan. Bersama membangun Jawa Timur." />
+  <meta name="description" content="Situs publik DPW Partai Persatuan Pembangunan Jawa Timur: visi & misi, agenda kegiatan, galeri, video, berita nasional (kurasi tautan resmi), dan pendaftaran relawan. Bersama membangun Jawa Timur." />
   <link rel="icon" href="./site-assets/img/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./site-assets/styles.css" />
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,800&family=Roboto+Slab:ital,400,700&display=swap" rel="stylesheet" />
+  <link href="./site-assets/vendor/agency/css/styles.css" rel="stylesheet" />
+  <link href="./site-assets/sigap.css" rel="stylesheet" />
 </head>
-<body>
+<body id="page-top">
+<!-- Situs publik — BUKAN situs resmi KPU. Konten [CONTOH]/[ILUSTRASI] akan diganti materi resmi DPW PPP Jatim. Tanpa tautan ke aplikasi internal. -->
 
-<!-- Situs publik — BUKAN situs resmi KPU. Konten bertanda [CONTOH]/[ILUSTRASI] adalah ilustrasi & akan diganti materi resmi DPW PPP Jatim. Desain asli, bukan template pihak ketiga. -->
-
-<div class="topbar">
-  <div class="wrap">
-    <span>DPW PPP Jawa Timur — Situs Publik</span>
-    <span>Bukan situs resmi KPU</span>
-  </div>
-</div>
-
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#beranda" aria-label="Bersama PPP — Beranda">
-      <span class="brand-serif">Bersama<em>PPP</em></span>
-      <small>Jawa Timur</small>
-    </a>
-    <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#visi-misi">Visi &amp; Misi</a>
-      <a href="#agenda">Agenda</a>
-      <a href="#video">Video</a>
-      <a href="#berita">Berita</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <button class="btn btn-primary btn-sm" data-open-modal>Jadi Relawan</button>
-    <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">☰</button>
-  </div>
-  <div class="nav-mobile" id="navMobile" hidden>
-    <a href="#visi-misi">Visi &amp; Misi</a>
-    <a href="#agenda">Agenda</a>
-    <a href="#video">Video</a>
-    <a href="#galeri">Galeri</a>
-    <a href="#berita">Berita Nasional</a>
-    <a href="#faq">FAQ</a>
-    <button class="btn btn-primary" data-open-modal>Jadi Relawan</button>
-  </div>
-</header>
-
-<main id="beranda">
-
-  <!-- HERO -->
-  <section class="hero" aria-label="Beranda">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="kicker">Gerakan Jawa Timur 2029 <span class="tag">[CONTOH]</span></p>
-        <h1>Suara rakyat<br />Jawa Timur,<br /><em>untuk Jawa Timur.</em></h1>
-        <p class="hero-sub">Kami sedang membangun gerakan relawan terbesar di Jawa Timur — dari kota sampai desa, dari warung kopi sampai TPS. Ikut serta: suaramu menentukan.</p>
-        <div class="hero-ctas">
-          <button class="btn btn-primary btn-lg" data-open-modal>✊ Saya Mau Jadi Relawan</button>
-          <a class="btn btn-outline btn-lg" href="#visi-misi">Visi &amp; Misi ↓</a>
-        </div>
-        <dl class="hero-stats" aria-label="Sekilas gerakan">
-          <div><dt>38</dt><dd>Kab/Kota</dd></div>
-          <div><dt>±31,4 jt</dt><dd>DPT Jatim*</dd></div>
-          <div><dt>6</dt><dd>Lapisan</dd></div>
-          <div><dt>10</dt><dd>Peran</dd></div>
-        </dl>
-        <p class="hero-note">*ESTIMASI — menunggu KPU menerbitkan DPT Pemilu 2029. Acuan: PKPU No. 3/2022, 15/2023, 18/2023.</p>
+  <!-- Navigasi -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#page-top"><span class="brand-star">★</span>BERSAMA PPP <small class="d-none d-lg-inline" style="color:#ffc800;letter-spacing:.2em">&nbsp;JAWA TIMUR</small></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Buka menu">
+        Menu <span aria-hidden="true">≡</span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#pilar">Visi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="#linimasa">Linimasa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontak">Jadi Relawan</a></li>
+        </ul>
       </div>
-      <figure class="hero-figure">
-        <img src="./site-assets/img/hero.jpg" alt="Ilustrasi: kerumunan relawan mengibarkan bendera hijau di lapangan terbuka pada sore hari" />
-        <figcaption>Ilustrasi — konsolidasi relawan</figcaption>
-      </figure>
     </div>
-  </section>
+  </nav>
 
-  <!-- STATEMENT -->
-  <section class="statement" aria-label="Pernyataan gerakan">
-    <div class="wrap">
-      <blockquote>“Kerja nyata untuk rakyat — bukan sekadar janji.”<cite>Gerakan Bersama PPP — [CONTOH narasi]</cite></blockquote>
+  <!-- Masthead / Hero -->
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-kicker">✦ Gerakan Jawa Timur 2029 — [CONTOH]</div>
+      <div class="masthead-heading text-uppercase">Suara Rakyat<br />Jawa Timur,<br /><span style="color:#ffc800">Untuk Jawa Timur</span></div>
+      <p class="masthead-sub">Kami sedang membangun gerakan relawan terbesar di Jawa Timur — dari kota sampai desa, dari warung kopi sampai TPS. Ikut serta, suaramu menentukan.</p>
+      <a class="btn btn-primary btn-xl text-uppercase mt-4" href="#kontak">Saya Mau Jadi Relawan</a>
+      <p class="masthead-note">*Angka DPT 2029 adalah ESTIMASI — menunggu KPU. Acuan: PKPU No. 3/2022, 15/2023, 18/2023 · 38 Kab/Kota · 6 lapisan wilayah · ±31,4 jt DPT (ESTIMASI)</p>
     </div>
-  </section>
+  </header>
 
-  <!-- VISI & MISI -->
-  <section id="visi-misi" class="section">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Visi &amp; Misi<br /><span class="muted" style="font-size:.55em;font-family:var(--sans);letter-spacing:.05em">KERANGKA GERAKAN [CONTOH]</span></h2>
-        <span class="sec-num">No. 01</span>
+  <!-- Pilar / Visi-Misi -->
+  <section class="page-section" id="pilar">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-heading text-uppercase">Pilar Gerakan</h2>
+        <h3 class="section-subheading text-muted">Komitmen kami untuk Jawa Timur — kerangka kerja, bukan slogan. [CONTOH]</h3>
       </div>
-      <div class="vm-list">
-        <article class="vm-item"><div class="vm-num">i.</div><div><h3>Ekonomi Rakyat di Garis Depan</h3><p>Keberpihakan nyata pada petani, nelayan, pedagang kecil, dan UMKM — akses modal, pasar, dan pelatihan.</p></div></article>
-        <article class="vm-item"><div class="vm-num">ii.</div><div><h3>Desa &amp; Kampung Lebih Maju</h3><p>Layanan dasar yang merata dari pesisir Madura hingga tapal kuda — infrastruktur, kesehatan, pendidikan.</p></div></article>
-        <article class="vm-item"><div class="vm-num">iii.</div><div><h3>Religius &amp; Berkeadaban</h3><p>Karakter religius dan toleransi sebagai identitas Jawa Timur — santri, petani, dan saudagar bersatu.</p></div></article>
-        <article class="vm-item"><div class="vm-num">iv.</div><div><h3>Relawan yang Profesional</h3><p>Kaderisasi transparan berbasis data — setiap relawan paham perannya dan dihargai kontribusinya.</p></div></article>
-      </div>
-      <p class="muted small" style="margin-top:1rem">Kerangka kerja gerakan — detail kebijakan final menunggu keputusan resmi DPW.</p>
-    </div>
-  </section>
-
-  <!-- AGENDA -->
-  <section id="agenda" class="section">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Agenda Kegiatan <span class="tag">[CONTOH]</span></h2>
-        <span class="sec-num">No. 02</span>
-      </div>
-      <div class="agenda-list">
-        <article class="agenda-item">
-          <div class="agenda-date"><b>21</b><span>Des ’26</span></div>
-          <div><h3>Konsolidasi Relawan se-Jawa Timur</h3><p>Surabaya — pemaparan roadmap &amp; pengarahan koordinator wilayah. <em>[CONTOH]</em></p></div>
-          <button class="agenda-arrow" data-open-modal aria-label="Ikut kegiatan ini">→</button>
-        </article>
-        <article class="agenda-item">
-          <div class="agenda-date"><b>10</b><span>Jan ’27</span></div>
-          <div><h3>Bakti Sosial &amp; Cek Kesehatan Gratis</h3><p>Madiun — layanan kesehatan keliling &amp; sembako untuk warga. <em>[CONTOH]</em></p></div>
-          <button class="agenda-arrow" data-open-modal aria-label="Ikut kegiatan ini">→</button>
-        </article>
-        <article class="agenda-item">
-          <div class="agenda-date"><b>01</b><span>Feb ’27</span></div>
-          <div><h3>Dialog Rakyat: Aspirasi Pesisir Madura</h3><p>Bangkalan — mendengar langsung petani &amp; nelayan pesisir. <em>[CONTOH]</em></p></div>
-          <button class="agenda-arrow" data-open-modal aria-label="Ikut kegiatan ini">→</button>
-        </article>
-      </div>
-      <p class="muted small" style="margin-top:.8rem">Seluruh jadwal ilustratif. Agenda resmi diumumkan di kanal resmi DPW PPP Jawa Timur.</p>
-    </div>
-  </section>
-
-  <!-- VIDEO -->
-  <section id="video" class="section">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Video Kegiatan <span class="tag">[CONTOH]</span></h2>
-        <span class="sec-num">No. 03</span>
-      </div>
-      <div class="video-grid">
-        <div class="video-card" role="note">
-          <div class="video-thumb">
-            <img src="./site-assets/img/bakti-sosial.jpg" alt="Ilustrasi bakti sosial relawan membagikan paket sembako" />
-            <span class="play-badge" aria-hidden="true">▶</span>
+      <div class="row text-center">
+        <div class="col-md-6 col-lg-3">
+          <div class="pilar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-4h4v4"/></svg>
           </div>
-          <div class="video-meta"><b>Bakti Sosial: Sembako untuk Warga</b><small>[CONTOH] Kanal resmi DPW PPP Jatim — tautan video menyusul</small></div>
+          <h4 class="my-3">Ekonomi Rakyat</h4>
+          <p class="text-muted">Keberpihakan nyata pada petani, nelayan, pedagang kecil &amp; UMKM — modal, pasar, pelatihan.</p>
         </div>
-        <div class="video-placeholder" role="note">
-          <div class="vp-ico">📺</div>
-          <b>Video resmi DPW PPP Jatim</b>
-          <p class="muted small">Menunggu tautan kanal resmi. Kirim tautan video kegiatan ke pengurus untuk ditayangkan di sini.</p>
+        <div class="col-md-6 col-lg-3">
+          <div class="pilar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3c-2.5 3.5-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5.5-4-9Z"/><path d="M7 21h10"/><path d="M12 16v5"/></svg>
+          </div>
+          <h4 class="my-3">Desa &amp; Kampung</h4>
+          <p class="text-muted">Layanan dasar merata dari pesisir Madura hingga tapal kuda — infrastruktur, kesehatan, pendidikan.</p>
         </div>
-        <div class="video-placeholder" role="note">
-          <div class="vp-ico">🎬</div>
-          <b>Kisah Relawan</b>
-          <p class="muted small">Profil singkat para relawan di 38 kab/kota — segera hadir. <em>[CONTOH]</em></p>
+        <div class="col-md-6 col-lg-3">
+          <div class="pilar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20v-8a6 6 0 0 1 12 0v8"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/><path d="M12 2v2"/></svg>
+          </div>
+          <h4 class="my-3">Religius &amp; Toleran</h4>
+          <p class="text-muted">Karakter religius dan toleransi sebagai identitas Jawa Timur — santri, petani, dan saudagar bersatu.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="pilar-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 20a4.6 4.6 0 0 1 5-4.4"/></svg>
+          </div>
+          <h4 class="my-3">Relawan Profesional</h4>
+          <p class="text-muted">Kaderisasi transparan berbasis data — setiap relawan paham perannya dan dihargai kontribusinya.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BERITA (kurasi tautan manual) -->
-  <section id="berita" class="section">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Berita Nasional &amp; Daerah</h2>
-        <span class="sec-num">No. 04</span>
+  <!-- Galeri (portfolio) -->
+  <section class="page-section bg-light" id="galeri">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-heading text-uppercase">Galeri <span class="tag-illustrasi">[ILUSTRASI]</span></h2>
+        <h3 class="section-subheading text-muted">Wajah-wajah gerakan — foto dokumentasi resmi menyusul.</h3>
       </div>
-      <p class="muted small" style="margin:-.6rem 0 1rem">Indeks tautan ke media kredibel — dibuka di situs media masing-masing. Situs ini tidak mengarang ulang konten berita.</p>
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="portfolio-item">
+            <a class="portfolio-link" data-bs-toggle="modal" href="#galeriModal1" aria-label="Perbesar: Konsolidasi relawan">
+              <div class="portfolio-hover"><div class="portfolio-hover-content" style="color:#ffc800;font-size:2rem">+</div></div>
+              <img class="img-fluid" src="./site-assets/img/hero.jpg" alt="Ilustrasi konsolidasi relawan di lapangan" loading="lazy" />
+            </a>
+            <div class="portfolio-caption"><div class="portfolio-caption-heading">Konsolidasi</div><div class="portfolio-caption-subheading text-muted">[ILUSTRASI]</div></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="portfolio-item">
+            <a class="portfolio-link" data-bs-toggle="modal" href="#galeriModal2" aria-label="Perbesar: Bakti sosial">
+              <div class="portfolio-hover"><div class="portfolio-hover-content" style="color:#ffc800;font-size:2rem">+</div></div>
+              <img class="img-fluid" src="./site-assets/img/bakti-sosial.jpg" alt="Ilustrasi bakti sosial pembagian sembako" loading="lazy" />
+            </a>
+            <div class="portfolio-caption"><div class="portfolio-caption-heading">Bakti Sosial</div><div class="portfolio-caption-subheading text-muted">[ILUSTRASI]</div></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="portfolio-item">
+            <a class="portfolio-link" data-bs-toggle="modal" href="#galeriModal3" aria-label="Perbesar: Dialog warga">
+              <div class="portfolio-hover"><div class="portfolio-hover-content" style="color:#ffc800;font-size:2rem">+</div></div>
+              <img class="img-fluid" src="./site-assets/img/dialog-warga.jpg" alt="Ilustrasi musyawarah warga di balai desa" loading="lazy" />
+            </a>
+            <div class="portfolio-caption"><div class="portfolio-caption-heading">Dialog Warga</div><div class="portfolio-caption-subheading text-muted">[ILUSTRASI]</div></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="portfolio-item">
+            <a class="portfolio-link" data-bs-toggle="modal" href="#galeriModal4" aria-label="Perbesar: Kunjungan coklit">
+              <div class="portfolio-hover"><div class="portfolio-hover-content" style="color:#ffc800;font-size:2rem">+</div></div>
+              <img class="img-fluid" src="./site-assets/img/kunjungan-coklit.jpg" alt="Ilustrasi relawan door-to-door coklit di kampung" loading="lazy" />
+            </a>
+            <div class="portfolio-caption"><div class="portfolio-caption-heading">Kunjungan Coklit</div><div class="portfolio-caption-subheading text-muted">[ILUSTRASI]</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Linimasa -->
+  <section class="page-section" id="linimasa">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-heading text-uppercase">Linimasa Gerakan <span class="tag-illustrasi">[CONTOH]</span></h2>
+        <h3 class="section-subheading text-muted">Jalan kita menuju 2029 — disusun bersama kader.</h3>
+      </div>
+      <ul class="timeline">
+        <li>
+          <div class="timeline-image">DES<br />’26</div>
+          <div class="timeline-panel">
+            <div class="timeline-heading"><h4>Desember 2026</h4><h4 class="subheading">Konsolidasi se-Jawa Timur</h4></div>
+            <div class="timeline-body"><p class="text-muted">Pelantikan koordinator 38 kab/kota &amp; pemaparan roadmap gerakan. <em>[CONTOH]</em></p></div>
+          </div>
+        </li>
+        <li class="timeline-inverted">
+          <div class="timeline-image">JAN<br />’27</div>
+          <div class="timeline-panel">
+            <div class="timeline-heading"><h4>Januari 2027</h4><h4 class="subheading">Bakti Sosial Madiun</h4></div>
+            <div class="timeline-body"><p class="text-muted">Layanan kesehatan keliling &amp; sembako — relawan turun ke kampung-kampung. <em>[CONTOH]</em></p></div>
+          </div>
+        </li>
+        <li>
+          <div class="timeline-image">FEB<br />’27</div>
+          <div class="timeline-panel">
+            <div class="timeline-heading"><h4>Februari 2027</h4><h4 class="subheading">Dialog Pesisir Madura</h4></div>
+            <div class="timeline-body"><p class="text-muted">Musyawarah langsung dengan petani &amp; nelayan Bangkalan–Sampang–Pamekasan–Sumenep. <em>[CONTOH]</em></p></div>
+          </div>
+        </li>
+        <li class="timeline-inverted">
+          <div class="timeline-image">2028</div>
+          <div class="timeline-panel">
+            <div class="timeline-heading"><h4>Sepanjang 2028</h4><h4 class="subheading">Coklit &amp; Kaderisasi</h4></div>
+            <div class="timeline-body"><p class="text-muted">Verifikasi data pemilih, pelatihan saksi TPS, dan penguatan struktur hingga desa/kelurahan. <em>[CONTOH]</em></p></div>
+          </div>
+        </li>
+        <li>
+          <div class="timeline-image">2029</div>
+          <div class="timeline-panel">
+            <div class="timeline-heading"><h4>Februari 2029</h4><h4 class="subheading">Hari-H: Saksi di Setiap TPS</h4></div>
+            <div class="timeline-body"><p class="text-muted">Saksi terlatih di setiap TPS se-Jawa Timur — pengawalan suara rakyat. <em>[CONTOH]</em></p></div>
+          </div>
+        </li>
+        <li class="timeline-inverted">
+          <div class="timeline-image" style="font-size:.78rem;line-height:1.35;padding-top:14px">KAMU<br />DI SINI</div>
+          <div class="timeline-panel">
+            <div class="timeline-heading"><h4>Hari Ini</h4><h4 class="subheading">Jadilah Bagian Cerita Ini</h4></div>
+            <div class="timeline-body"><p class="text-muted"><a href="#kontak">Isi formulir relawan</a> — tim kami hubungi lewat WhatsApp.</p></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Video Kegiatan -->
+  <section class="page-section bg-light" id="video">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-heading text-uppercase">Video Kegiatan <span class="tag-illustrasi">[CONTOH]</span></h2>
+        <h3 class="section-subheading text-muted">Lihat gerakannya — dokumentasi resmi akan ditayangkan di sini.</h3>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="video-tile" role="note">
+            <div class="video-thumb">
+              <img src="./site-assets/img/bakti-sosial.jpg" alt="Ilustrasi bakti sosial relawan" loading="lazy" />
+              <span class="play-badge" aria-hidden="true">▶</span>
+            </div>
+            <div class="video-meta"><b>Bakti Sosial: Sembako untuk Warga</b><small>[CONTOH] Kanal resmi DPW PPP Jatim — tautan menyusul</small></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="video-placeholder" role="note">
+            <div class="vp-ico">📺</div>
+            <b>Video Resmi DPW PPP Jatim</b>
+            <p class="text-muted small mb-0">Menunggu tautan kanal resmi. Kirim tautan video kegiatan ke pengurus untuk ditayangkan.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="video-placeholder" role="note">
+            <div class="vp-ico">🎬</div>
+            <b>Kisah Relawan</b>
+            <p class="text-muted small mb-0">Profil singkat para relawan di 38 kab/kota — segera hadir. <em>[CONTOH]</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Berita nasional (kurasi tautan) -->
+  <section class="page-section" id="berita">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-heading text-uppercase">Berita Nasional</h2>
+        <h3 class="section-subheading text-muted">Kurasi tautan ke media kredibel — dibuka di situs media masing-masing; bukan konten karangan situs ini.</h3>
+      </div>
       <nav class="news-index" aria-label="Tautan media">
-        <a href="https://www.kompas.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>Kompas.com</b><small>Kabar Jawa Timur</small></span>↗</a>
-        <a href="https://www.detik.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>Detik.com</b><small>Tag: Jawa Timur</small></span>↗</a>
-        <a href="https://www.cnnindonesia.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>CNN Indonesia</b><small>Tag: Jawa Timur</small></span>↗</a>
-        <a href="https://www.antaranews.com/topik/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>ANTARA News</b><small>Topik: Jawa Timur</small></span>↗</a>
-        <a href="https://surabaya.tribunnews.com/" target="_blank" rel="noopener noreferrer"><span><b>TribunJatim.com</b><small>Berita daerah Jawa Timur</small></span>↗</a>
-        <a href="https://www.kpu.go.id/" target="_blank" rel="noopener noreferrer"><span><b>KPU RI</b><small>Informasi Pemilu resmi</small></span>↗</a>
+        <a href="https://www.kompas.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>Kompas.com</b><small>Kabar Jawa Timur</small></span>→</a>
+        <a href="https://www.detik.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>Detik.com</b><small>Tag: Jawa Timur</small></span>→</a>
+        <a href="https://www.cnnindonesia.com/tag/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>CNN Indonesia</b><small>Tag: Jawa Timur</small></span>→</a>
+        <a href="https://www.antaranews.com/topik/jawa-timur" target="_blank" rel="noopener noreferrer"><span><b>ANTARA News</b><small>Topik: Jawa Timur</small></span>→</a>
+        <a href="https://surabaya.tribunnews.com/" target="_blank" rel="noopener noreferrer"><span><b>TribunJatim.com</b><small>Berita daerah Jawa Timur</small></span>→</a>
+        <a href="https://www.kpu.go.id/" target="_blank" rel="noopener noreferrer"><span><b>KPU RI</b><small>Informasi Pemilu resmi</small></span>→</a>
       </nav>
-      <p class="muted small" style="margin-top:.7rem">Kurasi diperbarui berkala oleh pengurus situs. Situs ini bukan bagian dari media mana pun dan bukan situs resmi KPU.</p>
-    </div>
-  </section>
-
-  <!-- GALERI -->
-  <section id="galeri" class="section">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Galeri <span class="tag">[ILUSTRASI]</span></h2>
-        <span class="sec-num">No. 05</span>
-      </div>
-      <div class="gallery">
-        <figure><img src="./site-assets/img/hero.jpg" alt="Ilustrasi konsolidasi relawan" loading="lazy" /><figcaption>Ilustrasi — konsolidasi relawan</figcaption></figure>
-        <figure><img src="./site-assets/img/bakti-sosial.jpg" alt="Ilustrasi bakti sosial relawan" loading="lazy" /><figcaption>Ilustrasi — bakti sosial di kampung</figcaption></figure>
-      </div>
-      <p class="muted small" style="margin-top:.7rem">Foto dokumentasi resmi akan menggantikan ilustrasi setelah materi resmi tersedia.</p>
+      <p class="text-center text-muted small mt-3">Kurasi diperbarui berkala oleh pengurus situs · Situs ini bukan bagian dari media mana pun dan bukan situs resmi KPU.</p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="section">
-    <div class="wrap narrow">
-      <div class="sec-head">
-        <h2>Pertanyaan</h2>
-        <span class="sec-num">No. 06</span>
+  <section class="page-section bg-light" id="faq">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-heading text-uppercase">FAQ</h2>
+        <h3 class="section-subheading text-muted">Pertanyaan yang sering diajukan.</h3>
       </div>
-      <details class="faq-item"><summary>Apakah saya harus anggota PPP untuk jadi relawan?</summary><p>Tidak. Relawan terbuka untuk semua warga Jawa Timur yang mendukung cita-cita bersama. Keanggotaan partai adalah keputusan personal terpisah.</p></details>
-      <details class="faq-item"><summary>Apakah data saya aman?</summary><p>Nama &amp; nomor WhatsApp Anda hanya dipakai untuk koordinasi relawan oleh pengurus DPW PPP Jawa Timur — tidak dijual, tidak dibuka ke publik. Penghapusan data bisa diminta sewaktu-waktu lewat kontak resmi.</p></details>
-      <details class="faq-item"><summary>Berapa perkiraan DPT Jawa Timur?</summary><p><b>ESTIMASI ±31,4 juta jiwa</b> — angka final menunggu KPU menerbitkan DPT Pemilu 2029. Semua angka di situs ini proyeksi, bukan rekap resmi.</p></details>
-      <details class="faq-item"><summary>Apakah situs ini situs resmi KPU atau pemerintah?</summary><p><b>Bukan.</b> Ini situs publik relawan/pengurus DPW PPP Jawa Timur. Informasi pemilu resmi hanya dari kpu.go.id dan KPU daerah.</p></details>
-      <details class="faq-item"><summary>Bagaimana cara ikut agenda?</summary><p>Klik “Jadi Relawan”, isi formulir 30 detik — tim menghubungi Anda lewat WhatsApp untuk jadwal terdekat.</p></details>
+      <div class="accordion" id="accordionFaq">
+        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Apakah saya harus anggota PPP untuk jadi relawan?</button></h2><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#accordionFaq"><div class="accordion-body">Tidak. Relawan terbuka untuk semua warga Jawa Timur yang mendukung cita-cita bersama. Keanggotaan partai adalah keputusan personal terpisah.</div></div></div>
+        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Apakah data saya aman?</button></h2><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFaq"><div class="accordion-body">Nama &amp; nomor WhatsApp Anda hanya dipakai untuk koordinasi relawan oleh pengurus DPW PPP Jawa Timur — tidak dijual, tidak dibuka ke publik. Penghapusan data bisa diminta sewaktu-waktu lewat kontak resmi.</div></div></div>
+        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Berapa perkiraan DPT Jawa Timur?</button></h2><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordionFaq"><div class="accordion-body"><b>ESTIMASI ±31,4 juta jiwa</b> — angka final menunggu KPU menerbitkan DPT Pemilu 2029. Semua angka di situs ini adalah proyeksi, bukan rekap resmi.</div></div></div>
+        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Apakah situs ini situs resmi KPU atau pemerintah?</button></h2><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#accordionFaq"><div class="accordion-body"><b>Bukan.</b> Ini situs publik relawan/pengurus DPW PPP Jawa Timur. Informasi pemilu resmi hanya dari kpu.go.id dan KPU daerah.</div></div></div>
+        <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Bagaimana cara ikut agenda?</button></h2><div id="faq5" class="accordion-collapse collapse" data-bs-parent="#accordionFaq"><div class="accordion-body">Isi formulir <a href="#kontak">Jadi Relawan</a> (30 detik) — tim menghubungi Anda lewat WhatsApp untuk jadwal terdekat.</div></div></div>
+      </div>
     </div>
   </section>
 
-  <!-- CTA AKHIR -->
-  <section class="cta" aria-label="Ajakan bergabung">
-    <div class="wrap narrow center">
-      <h2>Satu langkah kecil untuk Jawa Timur.</h2>
-      <p>Isi formulir 30 detik — tim kami hubungi lewat WhatsApp.</p>
-      <button class="btn btn-light btn-lg" data-open-modal>✊ Saya Mau Jadi Relawan</button>
+  <!-- Kontak / Jadi Relawan -->
+  <section class="page-section" id="kontak">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-heading text-uppercase">Jadi Relawan</h2>
+        <h3 class="section-subheading text-muted">Satu langkah kecil untuk Jawa Timur — isi 30 detik.</h3>
+      </div>
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <div class="relawan-side">
+            <h3 class="h4 mb-3">Yang terjadi setelah Anda kirim</h3>
+            <ol class="text-muted">
+              <li class="mb-2">Data masuk ke basis pengurus (hanya nama &amp; WhatsApp — <b>bukan</b> data terbuka).</li>
+              <li class="mb-2">Tim wilayah (DPC/PAC setempat) menghubungi Anda via WhatsApp.</li>
+              <li class="mb-2">Anda memilih peran: relawan lapangan, media sosial, coklit, atau saksi TPS.</li>
+            </ol>
+            <hr />
+            <p class="text-muted small mb-1"><b>Kantor DPW (placeholder):</b></p>
+            <p class="text-muted small mb-0">[CONTOH] Jl. Gembong No. 00, Surabaya 60271 · (031) 000-0000 · humas@dpwjatim.ppp.id</p>
+            <p class="consent-note mt-3">Dengan mengirim formulir Anda menyetujui data dipakai untuk koordinasi relawan. Hapus data kapan pun lewat kontak resmi. Situs ini bukan situs resmi KPU.</p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <form id="formRelawan" class="relawan-card" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold" for="fNama">Nama lengkap *</label>
+                <input class="form-control" id="fNama" name="nama" type="text" required minlength="2" maxlength="120" autocomplete="name" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold" for="fWa">Nomor WhatsApp *</label>
+                <input class="form-control" id="fWa" name="wa" type="tel" required minlength="6" maxlength="32" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold" for="fKota">Kota/Kabupaten</label>
+                <input class="form-control" id="fKota" name="kota" type="text" maxlength="120" placeholder="mis. Mojokerto" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold" for="fMinat">Minat</label>
+                <select class="form-select" id="fMinat" name="minat">
+                  <option value="relawan">Relawan lapangan</option>
+                  <option value="medsos">Media sosial</option>
+                  <option value="coklit">Coklit / door-to-door</option>
+                  <option value="saksi">Saksi TPS</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-bold" for="fPesan">Pesan (opsional)</label>
+                <textarea class="form-control" id="fPesan" name="pesan" rows="2" maxlength="1000" placeholder="Ceritakan singkat minat & pengalaman Anda…"></textarea>
+              </div>
+            </div>
+            <div class="form-error-note mt-3 d-none" id="formError" role="alert"></div>
+            <div class="form-success-note mt-3 d-none" id="formSuccess" role="status">✅ <b>Terima kasih!</b> Pendaftaran Anda kami terima — tim wilayah menghubungi lewat WhatsApp.</div>
+            <div class="text-center mt-4">
+              <button class="btn btn-primary btn-xl text-uppercase" type="submit" id="btnKirim">Kirim Pendaftaran</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="footer-brand">Bersama<em>PPP</em></p>
-      <p style="margin-top:.4rem">DPW Partai Persatuan Pembangunan Jawa Timur — gerakan relawan yang bekerja untuk rakyat, transparan, dan berbasis data.</p>
+  <!-- Footer -->
+  <footer class="footer py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-lg-start small">
+          <b style="color:#fff">BERSAMA PPP — DPW Jawa Timur</b><br />
+          Situs publik gerakan relawan — bukan situs resmi KPU RI · DPT = ESTIMASI
+        </div>
+        <div class="col-lg-6 text-lg-end small mt-3 mt-lg-0">
+          Template: <a href="https://github.com/StartBootstrap/startbootstrap-agency" target="_blank" rel="noopener noreferrer">Start Bootstrap — Agency (MIT)</a> ·<br />
+          Ilustrasi: AI-generated · Kontak relawan: lihat formulir di atas
+        </div>
+      </div>
     </div>
-    <div>
-      <h4>Kontak</h4>
-      <ul class="footer-list">
-        <li>Kantor DPW: <em>[CONTOH] Jl. Gembong No. 00, Surabaya 60271</em></li>
-        <li>Email: <em>[CONTOH] humas@dpwjatim.ppp.id</em></li>
-        <li>Telepon/WA: <em>[CONTOH] (031) 000-0000</em></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <ul class="footer-list">
-        <li>Situs publik — <b>bukan</b> situs resmi KPU RI.</li>
-        <li>Angka DPT adalah <b>ESTIMASI</b>, bukan rekap KPU.</li>
-        <li>Konten <em>[CONTOH]</em>/<em>[ILUSTRASI]</em> akan diganti materi resmi.</li>
-        <li>Desain asli — tidak memakai aset/template pihak ketiga.</li>
-      </ul>
+  </footer>
+  <div class="copyright py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 text-lg-start">© <span id="tahun">2026</span> DPW PPP Jawa Timur. Seluruh hak cipta.</div>
+        <div class="col-lg-6 text-lg-end">Dibuat dengan jujur untuk rakyat Jawa Timur.</div>
+      </div>
     </div>
   </div>
-  <div class="wrap footer-bottom">
-    <span>© <span id="tahun">2026</span> DPW PPP Jawa Timur. Seluruh hak cipta.</span>
-    <span>Dibuat dengan jujur untuk rakyat Jawa Timur.</span>
-  </div>
-</footer>
 
-<!-- MODAL: FORM RELAWAN (struktur & id dipertahankan) -->
-<div class="modal" id="modalRelawan" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-  <div class="modal-backdrop" data-close-modal></div>
-  <div class="modal-card">
-    <button class="modal-close" data-close-modal aria-label="Tutup">×</button>
-    <h3 id="modalTitle">✊ Jadi Relawan</h3>
-    <p class="muted small">Isi data singkat — tim DPW PPP Jatim menghubungi Anda via WhatsApp. Dengan mengirim, Anda menyetujui data ini dipakai untuk koordinasi relawan (lihat FAQ).</p>
-    <form id="formRelawan" novalidate>
-      <label>Nama lengkap *<input type="text" name="nama" required minlength="2" maxlength="120" autocomplete="name" /></label>
-      <label>Nomor WhatsApp *<input type="tel" name="wa" required minlength="6" maxlength="32" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" /></label>
-      <label>Kota/Kabupaten<input type="text" name="kota" maxlength="120" placeholder="mis. Mojokerto" /></label>
-      <label>Pesan (opsional)<textarea name="pesan" maxlength="1000" rows="2" placeholder="Minat: relawan lapangan / media sosial / saksi TPS…"></textarea></label>
-      <p class="form-error" id="formError" role="alert" hidden></p>
-      <button type="submit" class="btn btn-primary btn-block" id="btnKirim">Kirim Pendaftaran</button>
-    </form>
-    <div class="form-success" id="formSuccess" hidden>
-      <div class="success-ico">✅</div>
-      <h4>Terima kasih, <span id="successNama"></span>!</h4>
-      <p>Pendaftaran relawan Anda kami terima. Tim akan menghubungi lewat WhatsApp.</p>
-      <button class="btn btn-outline" data-close-modal>Tutup</button>
-    </div>
-  </div>
-</div>
+  <!-- Modal galeri 1..4 -->
+  <div class="portfolio-modal modal fade" id="galeriModal1" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content bg-transparent border-0"><div class="modal-body text-center"><img class="img-fluid rounded shadow" src="./site-assets/img/hero.jpg" alt="Ilustrasi konsolidasi relawan" /><p class="text-white mt-3 mb-0">Konsolidasi se-Jawa Timur — <em>[ILUSTRASI]</em></p><button class="btn btn-outline-light btn-sm mt-3" data-bs-dismiss="modal">Tutup</button></div></div></div></div>
+  <div class="portfolio-modal modal fade" id="galeriModal2" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content bg-transparent border-0"><div class="modal-body text-center"><img class="img-fluid rounded shadow" src="./site-assets/img/bakti-sosial.jpg" alt="Ilustrasi bakti sosial" /><p class="text-white mt-3 mb-0">Bakti sosial di kampung — <em>[ILUSTRASI]</em></p><button class="btn btn-outline-light btn-sm mt-3" data-bs-dismiss="modal">Tutup</button></div></div></div></div>
+  <div class="portfolio-modal modal fade" id="galeriModal3" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content bg-transparent border-0"><div class="modal-body text-center"><img class="img-fluid rounded shadow" src="./site-assets/img/dialog-warga.jpg" alt="Ilustrasi dialog warga" /><p class="text-white mt-3 mb-0">Musyawarah warga di balai — <em>[ILUSTRASI]</em></p><button class="btn btn-outline-light btn-sm mt-3" data-bs-dismiss="modal">Tutup</button></div></div></div></div>
+  <div class="portfolio-modal modal fade" id="galeriModal4" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content bg-transparent border-0"><div class="modal-body text-center"><img class="img-fluid rounded shadow" src="./site-assets/img/kunjungan-coklit.jpg" alt="Ilustrasi kunjungan coklit" /><p class="text-white mt-3 mb-0">Kunjungan coklit door-to-door — <em>[ILUSTRASI]</em></p><button class="btn btn-outline-light btn-sm mt-3" data-bs-dismiss="modal">Tutup</button></div></div></div></div>
 
-<script src="./site-assets/script.js" defer></script>
+  <script src="./site-assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="./site-assets/vendor/agency/js/scripts.js" defer></script>
+  <script src="./site-assets/sigap.js" defer></script>
 </body>
 </html>
