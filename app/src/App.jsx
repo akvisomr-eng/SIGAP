@@ -4,6 +4,7 @@ import RequireAuth from './components/RequireAuth.jsx';
 import RequireRole from './components/RequireRole.jsx';
 import { PROVINCE_ROLES, DPC_ROLES, PAC_ROLES, RELAWAN_ROLES } from './lib/auth.jsx';
 import Layout from './components/Layout.jsx';
+import ProvinceGate from './components/ProvinceGate.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import MasterKabkota from './pages/MasterKabkota.jsx';
 import Dpt from './pages/Dpt.jsx';
@@ -84,7 +85,7 @@ export default function App() {
       <Route path="/relawan" element={<RequireAuth><RequireRole allow={RELAWAN_ROLES}><RelawanApp /></RequireRole></RequireAuth>} />
 
       {/* Aplikasi provinsi (super admin dashboard dkk.) */}
-      <Route element={<RequireAuth><RequireRole allow={PROVINCE_ROLES}><Layout /></RequireRole></RequireAuth>}>
+      <Route element={<RequireAuth><ProvinceGate /></RequireAuth>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/master-kabkota" element={<MasterKabkota />} />
         <Route path="/dpt" element={<Dpt />} />
