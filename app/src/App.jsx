@@ -34,6 +34,7 @@ import DpcKeuangan from './dpc/DpcKeuangan.jsx';
 import DpcUsulan from './dpc/DpcUsulan.jsx';
 import DpcTim from './dpc/DpcTim.jsx';
 import DpcTps from './dpc/DpcTps.jsx';
+import DpcDpsDpt from './dpc/DpcDpsDpt.jsx';
 import DpcAspirasi from './dpc/DpcAspirasi.jsx';
 import DpcInsiden from './dpc/DpcInsiden.jsx';
 import DpcOrganisasi from './dpc/DpcOrganisasi.jsx';
@@ -46,6 +47,7 @@ import PacPeta from './pac/PacPeta.jsx';
 import PacProgram from './pac/PacProgram.jsx';
 import PacUsulan from './pac/PacUsulan.jsx';
 import PacTps from './pac/PacTps.jsx';
+import PacDpsDpt from './pac/PacDpsDpt.jsx';
 import PacInsiden from './pac/PacInsiden.jsx';
 import PacOrganisasi from './pac/PacOrganisasi.jsx';
 import PacLaporan from './pac/PacLaporan.jsx';
@@ -65,6 +67,7 @@ export default function App() {
         <Route path="usulan" element={<DpcUsulan />} />
         <Route path="tim" element={<DpcTim />} />
         <Route path="tps" element={<DpcTps />} />
+        <Route path="dps-dpt" element={<DpcDpsDpt />} />
         <Route path="aspirasi" element={<DpcAspirasi />} />
         <Route path="insiden" element={<DpcInsiden />} />
         <Route path="organisasi" element={<DpcOrganisasi />} />
@@ -79,6 +82,7 @@ export default function App() {
         <Route path="program" element={<PacProgram />} />
         <Route path="usulan" element={<PacUsulan />} />
         <Route path="tps" element={<PacTps />} />
+        <Route path="dps-dpt" element={<PacDpsDpt />} />
         <Route path="insiden" element={<PacInsiden />} />
         <Route path="organisasi" element={<PacOrganisasi />} />
         <Route path="laporan" element={<PacLaporan />} />
