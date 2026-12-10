@@ -1,8 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { demoMode, supabase } from '../lib/supabase';
-import { useAuth } from '../lib/auth.jsx';
+import { useAuth, PROVINCE_ROLES, DPC_ROLES, PAC_ROLES, RELAWAN_ROLES } from '../lib/auth.jsx';
 import { Toaster } from './ui.jsx';
+
+const PROVINCE_ONLY = ['super_admin', 'national_admin'];
+// Item sidebar → peran yang boleh melihatnya (demo mode: semua tampil)
+const ITEM_ROLES = {
+  '/dpc': DPC_ROLES,
+  '/pac': PAC_ROLES,
+  '/relawan': RELAWAN_ROLES,
+  '/pengguna': PROVINCE_ONLY,
+};
 
 const GROUPS = [
   { label: 'Utama', items: [
@@ -67,9 +76,8 @@ const TITLES = {
   '/pengaturan': 'Pengaturan Aplikasi',
 };
 
-const ALL = GROUPS.flatMap((g) => g.items.map(([to, ico, label]) => ({ to, ico, label, group: g.label })));
-
-function CommandPalette({ open, onClose }) {
+function CommandPalette({ open, onClose, items }) {
+  const ALL = items;
   const navigate = useNavigate();
   const [q, setQ] = useState('');
   const [idx, setIdx] = useState(0);
@@ -117,6 +125,16 @@ export default function Layout() {
   const [palOpen, setPalOpen] = useState(false);
   const { user, role, signOut, demoMode: liveDemo } = useAuth();
   const sessionUser = liveDemo ? null : user;
+  const visibleGroups = useMemo(() => {
+    const can = (to) => {
+      const allow = ITEM_ROLES[to];
+      if (!allow || liveDemo) return true;
+      return role?.role && allow.includes(role.role);
+    };
+    return GROUPS
+      .map((g) => ({ ...g, items: g.items.filter(([to]) => can(to)) }))
+      .filter((g) => g.items.length > 0);
+  }, [role, liveDemo]);
 
   useEffect(() => {
     const h = (e) => {
@@ -127,6 +145,7 @@ export default function Layout() {
     return () => window.removeEventListener('keydown', h);
   }, []);
 
+  const allVisible = useMemo(() => visibleGroups.flatMap((g) => g.items.map(([to, ico, label]) => ({ to, ico, label, group: g.label }))), [visibleGroups]);
   const title = TITLES[pathname] || (pathname.startsWith('/laporan/') ? 'Pratinjau Laporan — Kop DPW PPP Jawa Timur' : 'SIGAP 2029');
 
   return (
@@ -142,7 +161,7 @@ export default function Layout() {
         <button className="nav-item" onClick={() => setPalOpen(true)} style={{ marginBottom: 4, border: '1px dashed var(--line)' }}>
           <span className="ico">🔎</span>Cari menu… <kbd style={{ marginLeft: 'auto' }}>Ctrl K</kbd>
         </button>
-        {GROUPS.map((g) => (
+        {visibleGroups.map((g) => (
           <div key={g.label}>
             <div className="nav-group">{g.label}</div>
             {g.items.map(([to, ico, label]) => (
@@ -170,7 +189,7 @@ export default function Layout() {
           <Outlet />
         </div>
       </div>
-      <CommandPalette open={palOpen} onClose={() => setPalOpen(false)} />
+      <CommandPalette open={palOpen} onClose={() => setPalOpen(false)} items={allVisible} />
       <Toaster />
     </>
   );

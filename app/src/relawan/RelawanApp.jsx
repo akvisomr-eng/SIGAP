@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { notify } from '../components/ui.jsx';
 import { demoMode, schemaTable, supabase } from '../lib/supabase.js';
+import { useAuth } from '../lib/auth.jsx';
 import { TPS_MASTER, KABKOTA, fmt } from '../lib/demoData.js';
 import { countdown, getGps, fileToScaledDataUrl, loadScope, saveScope } from '../lib/portal.js';
 
@@ -14,6 +15,9 @@ function TabBtn({ id, current, onClick, ico, label }) {
 }
 
 export default function RelawanApp() {
+  const { role } = useAuth();
+  // Saksi (page_worker) terkunci ke TPS tugasnya (dari role_assignment)
+  const lockedTps = !demoMode && role?.role === 'page_worker' && role?.tpsId ? Number(role.tpsId) : null;
   const [tab, setTab] = useState('beranda');
   const cd = useMemo(() => countdown(), []);
   const [profile, setProfile] = useState(() => load('sigap_relawan_profile', { nama: '', peran: 'Saksi C1', wilayah: 'Blega, Bangkalan', regencyId: 3526 }));
@@ -30,7 +34,7 @@ export default function RelawanApp() {
   const [syncing, setSyncing] = useState(false);
 
   // Form C1
-  const [c1, setC1] = useState({ tpsId: TPS_MASTER[0].id, tpsLain: '', suaraPpp: '', suaraSah: '', foto: null, gps: null });
+  const [c1, setC1] = useState({ tpsId: lockedTps ?? TPS_MASTER[0].id, tpsLain: '', suaraPpp: '', suaraSah: '', foto: null, gps: null });
   // Form insiden
   const [inc, setInc] = useState({ category: 'money_politics', severity: 'tinggi', description: '', foto: null, gps: null });
   // Checklist hari-H
@@ -154,7 +158,7 @@ export default function RelawanApp() {
         <form className="rel-card" onSubmit={simpanC1}>
           <div className="rel-card-title">🗳️ Lapor Hasil C1 (Saksi)</div>
           <label className="rel-field"><span>TPS Anda</span>
-            <select value={c1.tpsId} onChange={(e) => setC1({ ...c1, tpsId: e.target.value })}>
+            <select value={lockedTps ?? c1.tpsId} onChange={(e) => setC1({ ...c1, tpsId: e.target.value })} disabled={!!lockedTps} title={lockedTps ? 'Terkunci ke TPS tugas Anda' : 'TPS'} style={lockedTps ? { opacity: 0.75, cursor: 'not-allowed' } : undefined}>
               {tpsOptions.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
               <option value="lain">TPS lainnya (ketik di bawah)</option>
             </select>

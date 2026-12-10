@@ -1,6 +1,8 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import RequireAuth from './components/RequireAuth.jsx';
+import RequireRole from './components/RequireRole.jsx';
+import { PROVINCE_ROLES, DPC_ROLES, PAC_ROLES, RELAWAN_ROLES } from './lib/auth.jsx';
 import Layout from './components/Layout.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import MasterKabkota from './pages/MasterKabkota.jsx';
@@ -27,13 +29,18 @@ import DpcApp from './dpc/DpcApp.jsx';
 import PacApp from './pac/PacApp.jsx';
 import RelawanApp from './relawan/RelawanApp.jsx';
 
+const PROVINCE_ONLY = ['super_admin', 'national_admin'];
+
 export default function App() {
   return (
     <Routes>
-      <Route path="/dpc" element={<RequireAuth><DpcApp /></RequireAuth>} />
-      <Route path="/pac" element={<RequireAuth><PacApp /></RequireAuth>} />
-      <Route path="/relawan" element={<RequireAuth><RelawanApp /></RequireAuth>} />
-      <Route element={<RequireAuth><Layout /></RequireAuth>}>
+      {/* Portal lapisan bawah — masing-masing terkunci per peran */}
+      <Route path="/dpc" element={<RequireAuth><RequireRole allow={DPC_ROLES}><DpcApp /></RequireRole></RequireAuth>} />
+      <Route path="/pac" element={<RequireAuth><RequireRole allow={PAC_ROLES}><PacApp /></RequireRole></RequireAuth>} />
+      <Route path="/relawan" element={<RequireAuth><RequireRole allow={RELAWAN_ROLES}><RelawanApp /></RequireRole></RequireAuth>} />
+
+      {/* Aplikasi provinsi (super admin dashboard dkk.) */}
+      <Route element={<RequireAuth><RequireRole allow={PROVINCE_ROLES}><Layout /></RequireRole></RequireAuth>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/master-kabkota" element={<MasterKabkota />} />
         <Route path="/dpt" element={<Dpt />} />
@@ -41,7 +48,7 @@ export default function App() {
         <Route path="/peta-politik" element={<PetaPolitik />} />
         <Route path="/organisasi" element={<Organisasi />} />
         <Route path="/tim-sukses" element={<TimSukses />} />
-        <Route path="/pengguna" element={<Pengguna />} />
+        <Route path="/pengguna" element={<RequireRole allow={PROVINCE_ONLY}><Pengguna /></RequireRole>} />
         <Route path="/program" element={<Program />} />
         <Route path="/keuangan" element={<Keuangan />} />
         <Route path="/aspirasi" element={<Aspirasi />} />

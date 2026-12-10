@@ -4,6 +4,12 @@ import { supabase, demoMode } from './supabase.js';
 const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
 
+// Peran yang boleh membuka aplikasi provinsi (super admin dashboard dkk.)
+export const PROVINCE_ROLES = ['super_admin', 'national_admin', 'province_coordinator', 'analyst', 'finance_officer', 'auditor'];
+export const DPC_ROLES = [...PROVINCE_ROLES, 'district_coordinator'];
+export const PAC_ROLES = [...PROVINCE_ROLES, 'subdistrict_coordinator', 'village_coordinator'];
+export const RELAWAN_ROLES = [...PROVINCE_ROLES, 'district_coordinator', 'subdistrict_coordinator', 'village_coordinator', 'page_worker'];
+
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [role, setRole] = useState(null);
@@ -12,9 +18,19 @@ export function AuthProvider({ children }) {
   const loadRole = useCallback(async (userId) => {
     if (!userId) { setRole(null); return; }
     try {
-      const { data } = await supabase.schema('core').from('role_assignment').select('role, scope_level').eq('user_id', userId).is('revoked_at', null).limit(1);
+      const { data } = await supabase.schema('core').from('role_assignment')
+        .select('role, scope_level, province_id, regency_id, subdistrict_id, village_id, tps_id')
+        .eq('user_id', userId).is('revoked_at', null).limit(1);
       const r = (data && data[0]) || null;
-      setRole(r ? { role: r.role, scope: r.scope_level } : { role: 'tanpa_peran', scope: '—' });
+      setRole(r ? {
+        role: r.role,
+        scope: r.scope_level,
+        provinceId: r.province_id ?? null,
+        regencyId: r.regency_id ?? null,
+        subdistrictId: r.subdistrict_id ?? null,
+        villageId: r.village_id ?? null,
+        tpsId: r.tps_id ?? null,
+      } : { role: 'tanpa_peran', scope: null });
     } catch {
       setRole(null); // RLS: user tanpa role_assignment tidak bisa membaca — tampilkan "tanpa peran"
     }
@@ -36,10 +52,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   const signIn = (email, password) => supabase.auth.signInWithPassword({ email, password });
+  const signUp = (email, password, fullName) =>
+    supabase.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
   const signOut = () => supabase.auth.signOut();
 
   return (
-    <AuthCtx.Provider value={{ session, user: session?.user ?? null, role, loading, demoMode, signIn, signOut }}>
+    <AuthCtx.Provider value={{ session, user: session?.user ?? null, role, loading, demoMode, signIn, signUp, signOut }}>
       {children}
     </AuthCtx.Provider>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from '../lib/auth.jsx';
-import Login from '../pages/Login.jsx';
+import Landing from '../pages/Landing.jsx';
 
 // MODE DEMO: lolos langsung (tanpa kredensial). MODE LIVE: wajib sesi Supabase.
 export default function RequireAuth({ children }) {
@@ -13,6 +13,6 @@ export default function RequireAuth({ children }) {
       </div>
     );
   }
-  if (!session) return <Login />;
+  if (!session) return <Landing />;
   return children;
 }

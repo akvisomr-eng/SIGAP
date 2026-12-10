@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Kpi, Table, StatusBadge, ProgressBar, Modal, Field, notify, downloadCSV } from '../components/ui.jsx';
 import { useTable } from '../lib/useTable.js';
 import { demoMode } from '../lib/supabase.js';
+import { useAuth, PROVINCE_ROLES } from '../lib/auth.jsx';
 import { KABKOTA, TPS_RESULTS, ASPIRASI, PROPOSALS, INCIDENTS, PROGRAMS, TIM_SUKSES, fmt, miliarShort } from '../lib/demoData.js';
 import { dapilToRegency, loadScope, saveScope, estTpsFromDpt } from '../lib/portal.js';
 const TABS = [
@@ -14,12 +15,16 @@ const TABS = [
 ];
 
 export default function DpcApp() {
-  const [scope, setScope] = useState(() => loadScope('sigap_dpc_scope', { regencyId: 3526 }));
+  const { role } = useAuth();
+  // Kordinator DPC terkunci ke kabupaten/kota tugasnya (dari role_assignment); admin provinsi bebas memilih
+  const lockedRegency = !demoMode && role?.role === 'district_coordinator' && role?.regencyId ? Number(role.regencyId) : null;
+  const [scope, setScope] = useState(() => loadScope('sigap_dpc_scope', { regencyId: lockedRegency || 3526 }));
   const [tab, setTab] = useState('ringkasan');
   const [showAjukan, setShowAjukan] = useState(false);
   const [ajukan, setAjukan] = useState({ title: '', category: 'ekonomi', beneficiary_est: 5000, budget_proposed: 300000000, proposed_by_name: '', proposed_by_unit: '' });
 
-  const kab = KABKOTA.find((k) => k.id === Number(scope.regencyId)) || KABKOTA[26];
+  const effRegency = lockedRegency || Number(scope.regencyId);
+  const kab = KABKOTA.find((k) => k.id === effRegency) || KABKOTA[26];
   const pick = (id) => { const next = { regencyId: Number(id) }; setScope(next); saveScope('sigap_dpc_scope', next); };
 
   const { rows: tpsAll, update: updateTps, error: tpsError } = useTable('tps_result', TPS_RESULTS, { schema: 'field', limit: 1000 });
@@ -58,11 +63,11 @@ export default function DpcApp() {
         <div className="portal-brand"><div className="logo small-logo">PPP</div><div><b>SIGAP DPC — Konsol Kabupaten/Kota</b><div className="mut small">Admin DPC: kelola wilayah Anda, lapor ke DPW</div></div></div>
         <div className="portal-scope">
           <label className="small mut" htmlFor="dpc-scope">Wilayah tugas</label>
-          <select id="dpc-scope" value={kab.id} onChange={(e) => pick(e.target.value)}>
+          <select id="dpc-scope" value={kab.id} onChange={(e) => pick(e.target.value)} disabled={!!lockedRegency} title={lockedRegency ? 'Terkunci ke wilayah tugas Anda' : 'Pilih wilayah'} style={lockedRegency ? { opacity: 0.75, cursor: 'not-allowed' } : undefined}>
             {KABKOTA.map((k) => <option key={k.id} value={k.id}>{k.name}{k.dpc === 'Belum' ? ' (DPC belum terbentuk)' : ''}</option>)}
           </select>
           <span className={'mode-badge' + (demoMode ? '' : ' live')}>{demoMode ? 'DEMO' : 'LIVE'}</span>
-          <Link className="btn secondary small" to="/">← Provinsi</Link>
+          {(demoMode || (role?.role && PROVINCE_ROLES.includes(role.role))) && <Link className="btn secondary small" to="/">← Provinsi</Link>}
         </div>
       </header>
 

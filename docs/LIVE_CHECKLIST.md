@@ -10,12 +10,16 @@ Tanggal: 10 Desember 2026 · Status: **LIVE di https://akvisomr-eng.github.io/SI
 - [x] Bucket Storage **`sigap-bukti`** (public-read nama acak; upload hanya user terdaftar; delete hanya Provinsi) — migrasi `live_hardening_storage` terapan.
 - [x] API key **publishable** `sigap_web_app` dibuat (9 Des 2026? — 10 Des 2026, d876d424-…); aman dibundel di frontend. **Bukan secret key.**
 - [x] `app/.env` (gitignored) berisi URL + publishable key → `npm run build` OK; preview dev server sekarang **LIVE + halaman login**.
-- [x] Auth nyata: `lib/auth.jsx` (AuthProvider), `RequireAuth` membungkus semua rute (Super Admin, DPC, PAC, Relawan), `pages/Login.jsx` (kop DPW, email+password), chip peran + tombol **Keluar** di topbar.
+- [x] Auth nyata: `lib/auth.jsx` (AuthProvider + `signUp`), `RequireAuth` membungkus semua rute (Super Admin, DPC, PAC, Relawan), `pages/Landing.jsx` (landing publik: hero, fitur, tabel peran, kartu Masuk/Daftar dengan pratinjau kata sandi), chip peran + tombol **Keluar** di topbar.
+- [x] **RBAC (10 Des 2026)**: `RequireRole` + `PROVINCE_ROLES` (`super_admin`, `national_admin`, `province_coordinator`, `analyst`, `finance_officer`, `auditor`), `DPC_ROLES` (+`district_coordinator`), `PAC_ROLES` (+`subdistrict_coordinator`, `village_coordinator`), `RELAWAN_ROLES` (+`page_worker`). Rute: `/` & aplikasi provinsi → PROVINCE_ROLES; `/pengguna` → super_admin/national_admin saja; `/dpc` → DPC_ROLES; `/pac` → PAC_ROLES; `/relawan` → RELAWAN_ROLES. Akses langsung via URL ditolak + halaman "Belum Ada Akses / menunggu penetapan peran". Sidebar & palet Ctrl-K disembunyikan sesuai peran. DPC/PAC/Relawan terkunci ke wilayah tugas dari `core.role_assignment` (regency_id/tps_id) untuk peran terkunci.
+- [x] Pendaftaran mandiri dibuka kembali (`disable_signup=false`, autoconfirm ON karena SMTP belum ada) — akun baru **tanpa peran** sampai Admin Provinsi menetapkan di Pengguna & Peran.
+- [x] Migrasi 0011: `field.tps_result` insert dibatasi provinsi/wilayah sendiri/TPS sendiri (`core.my_tps_ids()`); baca ikut dibatasi; `service.program_proposal` tidak bisa menitipkan usulan untuk wilayah orang lain.
+- [x] 4 akun demo dibuat (superadmin/DPC/PAC/saksi) dengan peran + scope; kredensial dikirim ke admin lewat chat (TIDAK ditulis di repo). Ganti password sebelum pemakaian produksi.
 - [x] Relawan live-sync: upload foto C1/insiden ke `sigap-bukti` → `photo_url`/`photo_path` tersimpan; `election_id=2` (2029), `party_id=17` (PPP); FK ke `ref.tps` — dropdown C1 mode live memuat TPS asli dari DB; `regency_id` dipilih relawan (38 kab/kota).
 - [x] Verifikasi migrasi 0010 via `pg_policies`: tidak ada policy `public` tersisa pada tabel lapangan; grants anon dicabut.
 
 ## Langkah manual terakhir (10 menit, oleh admin)
-1. **Buat akun tim** — Supabase Dashboard → Authentication → Users → *Add user …* (email + password). Pendaftaran publik sudah ditutup (`disable_signup=true`). Minimal: 1 akun untuk Anda (super admin), 1 untuk koordinator DPC, 1 untuk komandan PAC.
+1. **Buat akun tim** — Supabase Dashboard → Authentication → Users → *Add user …* (email + password) — atau biarkan tim daftar sendiri di landing (akun tanpa peran) lalu tetapkan peran lewat SQL di bawah. Minimal: 1 akun untuk Anda (super admin), 1 untuk koordinator DPC, 1 untuk komandan PAC.
 2. **Isi peran** — SQL Editor:
    ```sql
    -- Super Admin Provinsi (Anda)

@@ -4,6 +4,7 @@ import { Kpi, Table, StatusBadge, ProgressBar, Modal, Field, notify, downloadCSV
 import { demoMode } from '../lib/supabase.js';
 import { KABKOTA, INCIDENTS, fmt } from '../lib/demoData.js';
 import { loadScope, saveScope } from '../lib/portal.js';
+import { useAuth } from '../lib/auth.jsx';
 
 // Contoh daftar kecamatan (untuk demo; live mode mengambil dari ref.district)
 const CONTOH_KECAMATAN = {
@@ -19,16 +20,22 @@ const loadKec = (regencyId) => loadScope('sigap_pac_desa_' + regencyId, null);
 const saveKec = (regencyId, rows) => saveScope('sigap_pac_desa_' + regencyId, rows);
 
 export default function PacApp() {
-  const [scope, setScope] = useState(() => loadScope('sigap_pac_scope', { regencyId: 3526, kecamatan: 'Blega' }));
+  const { role } = useAuth();
+  // Kordinator PAC/desa terkunci ke kab/kota tugasnya (dari role_assignment); admin provinsi bebas memilih
+  const lockedRegency = !demoMode && role && ['subdistrict_coordinator', 'village_coordinator'].includes(role.role) && role.regencyId ? Number(role.regencyId) : null;
+  const defaultKec = lockedRegency ? (CONTOH_KECAMATAN[lockedRegency] || ['—'])[0] : 'Blega';
+  const [scope, setScope] = useState(() => loadScope('sigap_pac_scope', { regencyId: lockedRegency || 3526, kecamatan: defaultKec }));
   const [tab, setTab] = useState('coklit');
   const [form, setForm] = useState({ desa: '', dpt: 300, tercoklit: 0 });
   const [absForm, setAbsForm] = useState({ nama: '', hadir: true });
   const [incidentForm, setIncidentForm] = useState({ category: 'money_politics', severity: 'sedang', description: '' });
   const [incidentMsg, setIncidentMsg] = useState('');
 
-  const kab = KABKOTA.find((k) => k.id === Number(scope.regencyId)) || KABKOTA[26];
+  const effRegency = lockedRegency || Number(scope.regencyId);
+  const kab = KABKOTA.find((k) => k.id === effRegency) || KABKOTA[26];
   const kecamatanList = CONTOH_KECAMATAN[kab.id] || [];
-  const pickKab = (id) => { const next = { regencyId: Number(id), kecamatan: (CONTOH_KECAMATAN[Number(id)] || ['—'])[0] }; setScope(next); saveScope('sigap_pac_scope', next); setTab('coklit'); };
+  const effKecamatan = lockedRegency && !CONTOH_KECAMATAN[lockedRegency]?.includes(scope.kecamatan) ? (CONTOH_KECAMATAN[lockedRegency] || ['—'])[0] : scope.kecamatan;
+  const pickKab = (id) => { if (lockedRegency) return; const next = { regencyId: Number(id), kecamatan: (CONTOH_KECAMATAN[Number(id)] || ['—'])[0] }; setScope(next); saveScope('sigap_pac_scope', next); setTab('coklit'); };
   const pickKec = (kec) => { const next = { ...scope, kecamatan: kec }; setScope(next); saveScope('sigap_pac_scope', next); };
 
   const [desaRows, setDesaRows] = useState(() => loadKec(kab.id) || [
@@ -37,15 +44,15 @@ export default function PacApp() {
     { id: 3, desa: 'Klatakan', dpt: 1540, tercoklit: 460 },
     { id: 4, desa: 'Aenganyar', dpt: 2210, tercoklit: 2210 },
   ]);
-  const [kader, setKader] = useState(() => loadScope('sigap_pac_kader_' + kab.id + '_' + scope.kecamatan, [
+  const [kader, setKader] = useState(() => loadScope('sigap_pac_kader_' + kab.id + '_' + effKecamatan, [
     { id: 1, nama: 'H. Zaini', peran: 'Ketua PAC', hadir: true },
     { id: 2, nama: 'Siti Rahmah', peran: 'Sekretaris PAC', hadir: true },
     { id: 3, nama: 'Moh. Toha', peran: 'Saksi TPS', hadir: false },
     { id: 4, nama: 'Dewi', peran: 'Relawan coklit', hadir: true },
   ]));
-  React.useEffect(() => { setDesaRows(loadKec(kab.id) || []); setKader(loadScope('sigap_pac_kader_' + kab.id + '_' + scope.kecamatan, [])); }, [kab.id, scope.kecamatan]);
+  React.useEffect(() => { setDesaRows(loadKec(kab.id) || []); setKader(loadScope('sigap_pac_kader_' + kab.id + '_' + effKecamatan, [])); }, [kab.id, effKecamatan]);
   React.useEffect(() => { saveKec(kab.id, desaRows); }, [desaRows, kab.id]);
-  React.useEffect(() => { saveScope('sigap_pac_kader_' + kab.id + '_' + scope.kecamatan, kader); }, [kader, kab.id, scope.kecamatan]);
+  React.useEffect(() => { saveScope('sigap_pac_kader_' + kab.id + '_' + effKecamatan, kader); }, [kader, kab.id, effKecamatan]);
 
   const totalDpt = desaRows.reduce((a, r) => a + (Number(r.dpt) || 0), 0);
   const totalCoklit = desaRows.reduce((a, r) => a + (Number(r.tercoklit) || 0), 0);
@@ -69,9 +76,9 @@ export default function PacApp() {
     e.preventDefault();
     if (!incidentForm.description.trim()) return;
     const queue = loadScope('sigap_relawan_queue', []);
-    queue.push({ id: Date.now(), kind: 'insiden', kecamatan: scope.kecamatan, regency: kab.id, ...incidentForm, created_at: new Date().toISOString(), synced: false });
+    queue.push({ id: Date.now(), kind: 'insiden', kecamatan: effKecamatan, regency: kab.id, ...incidentForm, created_at: new Date().toISOString(), synced: false });
     saveScope('sigap_relawan_queue', queue);
-    setIncidentMsg(`Terkirim ke antrian insiden DPC/DPW (${scope.kecamatan}). SOP: lapor ≤30 mnt, tindak awal ≤2 jam.`);
+    setIncidentMsg(`Terkirim ke antrian insiden DPC/DPW (${effKecamatan}). SOP: lapor ≤30 mnt, tindak awal ≤2 jam.`);
     setIncidentForm({ category: 'money_politics', severity: 'sedang', description: '' });
     notify('Insiden tersimpan ke antrian sinkron');
   };
@@ -83,12 +90,12 @@ export default function PacApp() {
       <header className="portal-top no-print">
         <div className="portal-brand"><div className="logo small-logo">PPP</div><div><b>SIGAP PAC — Konsol Kecamatan</b><div className="mut small">Admin PAC: coklit, kader &amp; saksi tingkat desa/kelurahan</div></div></div>
         <div className="portal-scope">
-          <select value={kab.id} onChange={(e) => pickKab(e.target.value)} aria-label="Kabupaten/Kota">
+          <select value={kab.id} onChange={(e) => pickKab(e.target.value)} aria-label="Kabupaten/Kota" disabled={!!lockedRegency} title={lockedRegency ? 'Terkunci ke wilayah tugas Anda' : 'Kabupaten/Kota'} style={lockedRegency ? { opacity: 0.75, cursor: 'not-allowed' } : undefined}>
             {KABKOTA.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
           </select>
-          <select value={scope.kecamatan} onChange={(e) => pickKec(e.target.value)} aria-label="Kecamatan">
+          <select value={effKecamatan} onChange={(e) => pickKec(e.target.value)} aria-label="Kecamatan">
             {kecamatanList.map((k) => <option key={k}>{k}</option>)}
-            {kecamatanList.length === 0 && <option>{scope.kecamatan}</option>}
+            {kecamatanList.length === 0 && <option>{effKecamatan}</option>}
           </select>
           <span className={'mode-badge' + (demoMode ? '' : ' live')}>{demoMode ? 'DEMO' : 'LIVE'}</span>
           <Link className="btn secondary small" to="/dpc">Konsol DPC →</Link>
@@ -98,7 +105,7 @@ export default function PacApp() {
       <main className="portal-main">
         <div className="portal-hero">
           <div>
-            <h1>Kecamatan {scope.kecamatan}</h1>
+            <h1>Kecamatan {effKecamatan}</h1>
             <p className="mut">{kab.name} • target: coklit 100%, 100% TPS bersaksi, 0 pelanggaran tidak dilaporkan.</p>
           </div>
           <div className="portal-hero-badge"><span className="badge b-green">{pct.toFixed(0)}% TERCOKLIT</span></div>
@@ -118,7 +125,7 @@ export default function PacApp() {
           <div className="panel">
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
               <h2 style={{ margin: 0, border: 0, padding: 0 }}>Progress coklit per desa</h2>
-              <button className="btn secondary" onClick={() => downloadCSV(`coklit_${scope.kecamatan}.csv`, desaRows)}>⬇ CSV</button>
+              <button className="btn secondary" onClick={() => downloadCSV(`coklit_${effKecamatan}.csv`, desaRows)}>⬇ CSV</button>
             </div>
             <Table>
               <thead><tr><th>Desa/Kelurahan</th><th>Est. DPT</th><th>Tercoklit</th><th>Progress</th><th>Aksi</th></tr></thead>
@@ -148,7 +155,7 @@ export default function PacApp() {
 
         {tab === 'kader' && <>
           <div className="panel">
-            <h2>Absensi &amp; tugas kader PAC {scope.kecamatan}</h2>
+            <h2>Absensi &amp; tugas kader PAC {effKecamatan}</h2>
             <form className="form-grid" onSubmit={submitAbsen}>
               <Field label="Nama kader"><input value={absForm.nama} onChange={(e) => setAbsForm({ ...absForm, nama: e.target.value })} placeholder="mis. H. Zaini" /></Field>
               <Field label="Hadir rapat/tugas?"><select value={absForm.hadir ? 'ya' : 'tidak'} onChange={(e) => setAbsForm({ ...absForm, hadir: e.target.value === 'ya' })}><option value="ya">Hadir</option><option value="tidak">Tidak hadir</option></select></Field>
