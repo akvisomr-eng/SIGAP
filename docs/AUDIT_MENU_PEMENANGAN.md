@@ -76,7 +76,7 @@ Kriteria: (1) kredibilitas hukum (UU 7/2017, PKPU), (2) langsung memengaruhi sua
 - Antrean relawan: **AES-256-GCM**, IV 12-byte acak per enkripsi, kunci 256-bit non-ekstraktabel (IndexedDB `sigap-vault`). Tidak ada fallback plaintext; legacy `sigap_relawan_queue` dienkripsi otomatis lalu dihapus.
 - Sinkron: online → HTTPS/TLS + JWT sesi + RLS (`p_tps_insert`, `p_incident_insert`); setelah sukses salinan lokal dihapus; tersisa **resi tanpa konten** (id/jenis/waktu).
 - Kunjungan warga: envelope terenkripsi `sigap_relawan_kunjungan_enc` (migrasi otomatis dari plaintext).
-- `ref.dps_tps`: RLS pola `dpt_tps` (read = terdaftar; write = provinsi/kab pemilik wilayah via join; delete = provinsi). Belum dieksekusi ke DB hidup — **menunggu persetujuan Anda** (file migrasi siap di PR).
+- `ref.dps_tps`: RLS pola `dpt_tps` (read = terdaftar; write = provinsi/kab pemilik wilayah via join; delete = provinsi). **Sudah diterapkan ke DB live 2026-12-10 (dengan persetujuan eksplisit)** via migrasi `dps_dpt_realtime` — publication `supabase_realtime` mencakup `ref.dps_tps` & `ref.dpt_tps` (REPLICA IDENTITY FULL).
 - Realtime publication `supabase_realtime` + `REPLICA IDENTITY FULL` hanya utk `ref.dps_tps` & `ref.dpt_tps`.
 
 ## 7. Jawaban atas “menu apa saja yang perlu ada”

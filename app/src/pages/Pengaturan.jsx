@@ -41,10 +41,10 @@ export default function Pengaturan() {
             <li>RLS tertutup per wilayah (migrasi 0010): publik tidak bisa membaca/menulis apa pun; data hanya untuk akun yang punya peran; DPC hanya melihat wilayahnya; hanya Provinsi yang bisa menghapus &amp; memverifikasi lintas wilayah.</li>
             <li>Foto C1 &amp; insiden: bucket Storage <code>sigap-bukti</code> (public-read dengan nama acak; upload hanya user terdaftar).</li>
             <li>Pelaporan relawan v2: 2 mode (🟢 Online kirim langsung lewat TLS/HTTPS + sesi login; ✈️ Offline antre di HP) — semua salinan lokal <b>terenkripsi AES-256-GCM</b> (kunci non-ekstraksi per perangkat, IndexedDB <code>sigap-offline</code>); sinkron otomatis saat online; resi tanpa konten.</li>
-            <li>DPS &amp; DPT per TPS tersedia di menu <b>DPC → DPS &amp; DPT</b> dan <b>PAC → DPS &amp; DPT</b>, tersinkron <b>realtime</b> dari <code>ref.dps_tps</code>/<code>ref.dpt_tps</code> (migrasi 20261210130000 — jalankan sebelum dipakai di produksi).</li>
+            <li>DPS &amp; DPT per TPS tersedia di menu <b>DPC → DPS &amp; DPT</b> dan <b>PAC → DPS &amp; DPT</b>, tersinkron <b>realtime</b> dari <code>ref.dps_tps</code>/<code>ref.dpt_tps</code> (migrasi 20261210130000 — sudah diterapkan di DB live 2026-12-10).</li>
           </ol>
         ) : (
-          <p className="small">Terhubung ke <code>tigjhztpyemihxqawatj.supabase.co</code>. Migrasi 0001–0010 (0010 = hardening: RLS tertutup + Storage bukti) + 20261210130000 (DPS &amp; DPT per TPS + publication realtime — <b>jalankan migrasi ini untuk mengaktifkan menu DPS &amp; DPT dan sinkron realtime</b>). Anda masuk sebagai akun terdaftar — akses dibatasi peran di <code>core.role_assignment</code>. Menu <b>DPC/PAC → DPS &amp; DPT</b> menampilkan <code>ref.dps_tps</code>/<code>ref.dpt_tps</code> dan ter-refresh realtime (<code>postgres_changes</code>).</p>
+          <p className="small">Terhubung ke <code>tigjhztpyemihxqawatj.supabase.co</code>. Migrasi 0001–0010 (0010 = hardening: RLS tertutup + Storage bukti) + 20261210130000 (DPS &amp; DPT per TPS + publication realtime — <b>sudah diterapkan 2026-12-10</b>). Anda masuk sebagai akun terdaftar — akses dibatasi peran di <code>core.role_assignment</code>. Menu <b>DPC/PAC → DPS &amp; DPT</b> menampilkan <code>ref.dps_tps</code>/<code>ref.dpt_tps</code> dan ter-refresh realtime (<code>postgres_changes</code>).</p>
         )}
       </div>
 
