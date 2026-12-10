@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -43,6 +43,19 @@ jobs:
           # Publishable key (publik by design) — default di bawah; bisa di-override via repo Variable
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_ZXJuWNSkyHQ2iTdQNu_5ug_bX4IG7s2' }}
         run: npm run build
+      - name: Mirror built app to repo root (legacy Pages stopgap)
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          git config user.name "sigap-pages-bot"
+          git config user.email "sigap-pages-bot@users.noreply.github.com"
+          cp -f app/dist/index.html app/dist/manifest.webmanifest app/dist/sw.js .
+          rm -rf assets icons && cp -r app/dist/assets . && cp -r app/dist/icons .
+          touch .nojekyll
+          git add index.html assets icons manifest.webmanifest sw.js .nojekyll
+          git diff --cached --quiet && echo "mirror sudah sinkron" && exit 0
+          git commit -m "chore: mirror app/dist ke root untuk legacy Pages [skip ci]"
+          git push origin HEAD:main
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
