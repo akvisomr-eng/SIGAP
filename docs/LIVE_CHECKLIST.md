@@ -26,7 +26,13 @@ Tanggal: 10 Desember 2026 · Status: **SIAP LIVE (perlu 2 langkah manual terakhi
    select id, 'district_coordinator', 'district', 3526 from auth.users where email = 'DPC@contoh.id';
    ```
    (`role_assignment` id auto-increment; kolom wajib: user_id, role, scope_level.)
-3. **Deploy** — Vercel (free tier): import repo → Root Directory `app/` → Build `npm run build` → Output `dist` → Env vars `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (publishable). Domain sudah disiapkan di auth: `https://sigap.pppmojokerto.id` (site_url + uri_allow_list; arahkan DNS A/CNAME ke Vercel; lalu tambahkan domain di Vercel).
+3. **Deploy** — Proyek Vercel `sigap` (team `akvisio-autohost`): buka project → Settings → General:
+   - **Root Directory** = `app/` (bukan repo root)
+   - Framework: **Vite** (auto-detect via `app/vercel.json`: build `npm run build`, output `dist`, header keamanan sudah diatur)
+   - Env vars: `VITE_SUPABASE_URL=https://tigjhztpyemihxqawatj.supabase.co`, `VITE_SUPABASE_ANON_KEY=<publishable key sigap_web_app>` (bukan secret!)
+   - Save → Redeploy. Domain `sigap.pppmojokerto.id` sudah diizinkan di auth (site_url); arahkan CNAME → `cname.vercel-dns.com` di DNS domain, lalu tambahkan domain di Vercel → Settings → Domains.
+   - **Catatan repo**: Vercel GitHub integration belum tercatat ada deployment (GitHub Deployments API hanya menunjukkan `github-pages` dari 10 Des 03:38). Pushes ke branch `arena/883957f9-sigap` TIDAK otomatis deploy jika project belum tersambung — sambungkan repo di Vercel → Git atau gunakan `npx vercel` manual.
+   - SPA memakai HashRouter (`/#/…`) → tidak perlu rewrite rules; `app/vercel.json` cukup.
 4. **Uji lapangan**: login akun DPC → buka TPS Real-Time → verifikasi C1; login akun Relawan → Lapor C1 (foto+GPS) → Sinkronkan → login DPC/Provinsi → data muncul & bisa diverifikasi. Jalankan `./scripts/live_check.sh` dari mesin Anda (sandbox repo ini tidak punya akses keluar ke Supabase).
 
 ## Catatan & batasan yang disengaja
