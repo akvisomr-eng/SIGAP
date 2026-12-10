@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Bangun web/index.html dari web/template.html + data/targets_2029.json."""
+"""Bangun web/index.html dari web/template.html + data targets (Mojokerto & DPRD Provinsi)."""
 import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-data = json.loads((root / "data/targets_2029.json").read_text())
+mojo = json.loads((root / "data/targets_2029.json").read_text())
+prov = json.loads((root / "data/targets_dprd_provinsi_2029.json").read_text())
 tpl = (root / "web/template.html").read_text()
-marker = "/*__DATA__*/null"
-assert marker in tpl, "marker not found in template"
-out = tpl.replace(marker, json.dumps(data, ensure_ascii=False))
-(root / "web/index.html").write_text(out)
-print(f"web/index.html written ({len(out)} bytes, {len(data['dapil'])} dapil)")
+tpl = tpl.replace("/*__MOJO__*/null", json.dumps(mojo, ensure_ascii=False))
+tpl = tpl.replace("/*__PROV__*/null", json.dumps(prov, ensure_ascii=False))
+assert "/*__" not in tpl, "unreplaced marker in template"
+(root / "web/index.html").write_text(tpl)
+print(f"web/index.html written ({len(tpl)} bytes)")

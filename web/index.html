@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIGAP 2029 — Dashboard Pemenangan PPP Mojokerto</title>
+<title>SIGAP 2029 — Pemenangan PPP Se-Jawa Timur</title>
 <style>
   :root{--green:#0b6b3a;--green2:#128a4c;--gold:#c9a227;--bg:#f4f6f4;--card:#fff;--ink:#17211b;--mut:#5c6b61;--line:#dfe6df;
-    --rebut:#b42318;--rebut-bg:#fef3f2;--naik:#175cd3;--naik-bg:#eff4ff;--tahan:#b54708;--tahan-bg:#fffaeb;--aman:#067647;--aman-bg:#ecfdf3;}
+    --rebut:#b42318;--rebut-bg:#fef3f2;--naik:#175cd3;--naik-bg:#eff4ff;--tahan:#b54708;--tahan-bg:#fffaeb;--aman:#067647;--aman-bg:#ecfdf3;--pan:#667085;--pan-bg:#f2f4f7;}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
   header{background:linear-gradient(135deg,#0b6b3a,#0a4d2a);color:#fff;padding:22px 20px}
   header h1{margin:0;font-size:22px} header p{margin:6px 0 0;opacity:.9;font-size:14px}
   .wrap{max-width:1180px;margin:0 auto;padding:18px}
   .banner{background:#fff7e0;border:1px solid #f0dfa0;color:#6b5200;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+  .tabs{display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:800;font-size:15px}
+  .tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
   .kpi b{font-size:21px;display:block} .kpi span{color:var(--mut);font-size:13px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-  table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
   .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
   .REBUT{background:var(--rebut-bg);color:var(--rebut)} .NAIK{background:var(--naik-bg);color:var(--naik)}
   .PERTAHANKAN{background:var(--tahan-bg);color:var(--tahan)} .AMAN{background:var(--aman-bg);color:var(--aman)}
+  .PANTAU{background:var(--pan-bg);color:var(--pan)} .STRETCH{background:#f4eeff;color:#6938ef}
   .bar{height:10px;background:#e8eee8;border-radius:999px;overflow:hidden;min-width:110px}
   .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green2))}
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
@@ -30,113 +34,162 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:820px){.grid2{grid-template-columns:1fr}}
   .mut{color:var(--mut);font-size:13px} .small{font-size:13px}
   details{border-top:1px dashed var(--line);padding:10px 0} summary{cursor:pointer;font-weight:700}
-  canvas{width:100%;max-width:100%}
+  canvas{width:100%}
   footer{color:var(--mut);font-size:13px;padding:18px;text-align:center}
-  @media print{.filters,.noprint{display:none} body{background:#fff} .card{break-inside:avoid;border:1px solid #ccc}}
+  @media print{.tabs,.filters,.noprint{display:none} body{background:#fff} .card{break-inside:avoid;border:1px solid #ccc}}
 </style>
 </head>
 <body>
 <header>
-  <h1>SIGAP 2029 — Dashboard Pemenangan PPP Mojokerto</h1>
-  <p>Baseline Pemilu 2024 (Supabase SIGAP 2029) → Target 2029 Sainte-Laguë • Asumsi total suara sah +5%, margin aman +12%</p>
+  <h1>SIGAP 2029 — Pemenangan PPP Se-Jawa Timur</h1>
+  <p>DPR RI • DPRD Provinsi • DPRD Kab/Kota &nbsp;|&nbsp; Baseline Pemilu 2024 → Target 2029 Sainte-Laguë (total +5%, margin +12%)</p>
 </header>
 <div class="wrap">
-  <div class="banner"><b>Aturan main 2029 belum final.</b> Ambang batas parlemen 4% (Pasal 414 ayat 1 UU 7/2017) diputus MK konstitusional bersyarat dan <u>tidak boleh diberlakukan lagi untuk 2029 tanpa perubahan UU</u> (Putusan MK 116/PUU-XXI/2023). Sampai Sep–Okt 2026: koalisi pemerintah mengusulkan 5%, PPP mengusulkan 2,5%, belum ada keputusan. Untuk DPR RI (JTM8) target PPP 2024 harus disertai lolos PT; kursi DPRD tidak terikat PT.</div>
-  <div class="kpis" id="kpis"></div>
+  <div class="banner"><b>Aturan main 2029 belum final.</b> Ambang batas parlemen 4% diputus MK konstitusional bersyarat (Putusan 116/PUU-XXI/2023) dan tidak boleh diberlakukan lagi untuk 2029 tanpa revisi UU; koalisi pemerintah usul 5%, PPP usul 2,5%. Berlaku hanya untuk kursi DPR RI (JTRI8). Kursi DPRD kab/kota & provinsi tidak terikat PT.</div>
+  <div class="tabs">
+    <button id="tab-prov" class="on" onclick="setTab('prov')">🏛️ DPRD Provinsi Jatim (14 dapil)</button>
+    <button id="tab-mojo" onclick="setTab('mojo')">🏘️ Mojokerto kab/kota (pilot)</button>
+  </div>
+  <div id="sec-prov"></div>
+  <div id="sec-mojo" style="display:none"></div>
   <div class="card">
-    <h2 style="margin:0 0 6px">Visual: Suara 2024 vs Target 2029 per dapil</h2>
+    <h2 style="margin:0 0 6px">Visual: Suara 2024 vs Target 2029</h2>
     <canvas id="chart" height="230"></canvas>
   </div>
   <div class="card">
-    <h2 style="margin:0 0 6px">Target per dapil</h2>
-    <p class="mut">Estimasi TPS dihitung dari suara sah Kab (1.618 TPS) & Kota (394 TPS) Pemilu 2024 — TPS riil menunggu import DPT KPU. Breakdown per TPS: <code>scripts/allocate_tps_targets.py</code> + <code>docs/IMPORT_TPS.md</code>.</p>
-    <div class="filters" id="filters"></div>
-    <div style="overflow:auto"><table id="tbl"><thead><tr>
-      <th>Dapil</th><th>Kursi</th><th>2024</th><th>Target 2029</th><th>Gap</th><th>Est. TPS</th><th>Progress</th><th>Status</th>
-    </tr></thead><tbody></tbody></table></div>
-    <p class="noprint" style="margin-bottom:0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button> <button class="btn" onclick="window.print()">🖨 Cetak</button></p>
+    <h2 style="margin-top:0">Prioritas & status data se-Jatim</h2>
+    <div id="scope"></div>
   </div>
-  <div class="grid2">
-    <div class="card"><h2 style="margin-top:0">Prioritas</h2><div id="prio"></div></div>
-    <div class="card"><h2 style="margin-top:0">Struktur &amp; cakupan</h2><div id="org"></div></div>
-  </div>
-  <div class="card"><h2 style="margin-top:0">Detail dapil (Sainte-Laguë)</h2><div id="detail"></div></div>
 </div>
-<footer>SIGAP 2029 • PPP Mojokerto • Sumber: Supabase <code>tigjhztpyemihxqawatj</code> (ref.party_result, ref.area_total, field.dapil_target, core.party_unit) • JTM 10: Model D Hasil Provinsi Jatim • Estimasi TPS: Disway Mojokerto (Kab 1.618) & beritajatim.com (Kota 394)</footer>
+<footer>SIGAP 2029 • DPW PPP Jawa Timur • Sumber: Supabase <code>tigjhztpyemihxqawatj</code> + KPU (Model D). Mojokerto = contoh implementasi kab/kota; 37 kab/kota lain menunggu data D Hasil (<code>docs/JATIM_SCOPE.md</code>).</footer>
 <script>
-const DATA = {"generated": "2026-12-10", "method": "Sainte-Lague", "assumptions": {"growth_total_valid": 0.05, "safety_margin": 0.12}, "dapil": [{"code": "MJ1", "id": 1, "name": "Mojokerto 1", "body_level": "dprd_kabkota", "seats": 11, "total_valid_2024": 149314, "total_valid_2029_est": 156780, "ppp_votes_2024": 8526, "ppp_share_2024_pct": 5.71, "ppp_rank_2024": 9, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 8952, "target_votes_2029": 10026, "target_share_2029_pct": 6.39, "gap_votes": 1500, "defend_min_votes_2029": 8952, "next_quotient_2024": 2842.0, "last_seat_2024": {"party": "Demokrat", "seat_no": 2, "quotient": 7587.3}, "status": "PERTAHANKAN", "note": "", "est_tps": 344, "votes_2024": {"PKB": 24170, "Demokrat": 22762, "Golkar": 19794, "PKS": 16094, "NasDem": 15743, "Gerindra": 15699, "PDIP": 9935, "PAN": 8963, "PPP": 8526, "Hanura": 2675, "PSI": 1780, "Buruh": 1186, "Ummat": 688, "Gelora": 627, "Garuda": 198, "Perindo": 195, "PBB": 161, "PKN": 118}}, {"code": "MJ2", "id": 2, "name": "Mojokerto 2", "body_level": "dprd_kabkota", "seats": 8, "total_valid_2024": 112758, "total_valid_2029_est": 118396, "ppp_votes_2024": 10412, "ppp_share_2024_pct": 9.23, "ppp_rank_2024": 6, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 10933, "target_votes_2029": 12245, "target_share_2029_pct": 10.34, "gap_votes": 1833, "defend_min_votes_2029": 10933, "next_quotient_2024": 3470.7, "last_seat_2024": {"party": "NasDem", "seat_no": 2, "quotient": 7464.3}, "status": "PERTAHANKAN", "note": "", "est_tps": 260, "votes_2024": {"NasDem": 22393, "PKB": 16268, "Golkar": 14135, "PDIP": 13569, "Gerindra": 12627, "PPP": 10412, "Demokrat": 8512, "PKS": 6743, "PAN": 5810, "PSI": 620, "Hanura": 449, "Gelora": 319, "Buruh": 274, "Ummat": 248, "Perindo": 106, "PBB": 102, "Garuda": 97, "PKN": 74}}, {"code": "MJ3", "id": 3, "name": "Mojokerto 3", "body_level": "dprd_kabkota", "seats": 10, "total_valid_2024": 138142, "total_valid_2029_est": 145049, "ppp_votes_2024": 8934, "ppp_share_2024_pct": 6.47, "ppp_rank_2024": 7, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 9381, "target_votes_2029": 10507, "target_share_2029_pct": 7.24, "gap_votes": 1573, "defend_min_votes_2029": 9381, "next_quotient_2024": 2978.0, "last_seat_2024": {"party": "PKS", "seat_no": 1, "quotient": 7730.0}, "status": "PERTAHANKAN", "note": "", "est_tps": 318, "votes_2024": {"PKB": 25869, "NasDem": 18374, "Golkar": 15325, "Demokrat": 15249, "PDIP": 14272, "Gerindra": 13562, "PPP": 8934, "PAN": 8032, "PKS": 7730, "Hanura": 6307, "PSI": 2317, "Ummat": 712, "Gelora": 492, "Buruh": 425, "Perindo": 215, "Garuda": 143, "PBB": 94, "PKN": 90}}, {"code": "MJ4", "id": 4, "name": "Mojokerto 4", "body_level": "dprd_kabkota", "seats": 11, "total_valid_2024": 160802, "total_valid_2029_est": 168842, "ppp_votes_2024": 5684, "ppp_share_2024_pct": 3.53, "ppp_rank_2024": 10, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 7306, "target_votes_2029": 8183, "target_share_2029_pct": 4.85, "gap_votes": 2499, "defend_min_votes_2029": 0, "next_quotient_2024": 5684.0, "last_seat_2024": {"party": "NasDem", "seat_no": 3, "quotient": 6957.8}, "status": "REBUT", "note": "", "est_tps": 371, "votes_2024": {"PKB": 34975, "NasDem": 34789, "PDIP": 20142, "Gerindra": 12590, "Golkar": 12280, "PKS": 9273, "Perindo": 7706, "Demokrat": 6647, "PBB": 6364, "PPP": 5684, "PAN": 5580, "Hanura": 1305, "PSI": 1074, "Gelora": 694, "Garuda": 691, "Ummat": 513, "Buruh": 413, "PKN": 82}}, {"code": "MJ5", "id": 5, "name": "Mojokerto 5", "body_level": "dprd_kabkota", "seats": 10, "total_valid_2024": 141153, "total_valid_2029_est": 148211, "ppp_votes_2024": 13590, "ppp_share_2024_pct": 9.63, "ppp_rank_2024": 5, "ppp_seats_2024": 1, "target_seats_2029": 2, "min_votes_for_target_2029": 21388, "target_votes_2029": 23955, "target_share_2029_pct": 16.16, "gap_votes": 10365, "defend_min_votes_2029": 14270, "next_quotient_2024": 4530.0, "last_seat_2024": {"party": "PDIP", "seat_no": 2, "quotient": 6789.7}, "status": "NAIK", "note": "", "est_tps": 325, "votes_2024": {"PKB": 23224, "PDIP": 20369, "NasDem": 19498, "PAN": 15547, "PPP": 13590, "PKS": 13055, "Demokrat": 9197, "Golkar": 8165, "Hanura": 5956, "Gerindra": 5609, "Perindo": 3842, "PSI": 856, "Gelora": 772, "Ummat": 570, "Buruh": 556, "PBB": 168, "Garuda": 124, "PKN": 55}}, {"code": "KM1", "id": 6, "name": "Kota Mojokerto 1", "body_level": "dprd_kabkota", "seats": 11, "total_valid_2024": 37508, "total_valid_2029_est": 39383, "ppp_votes_2024": 1139, "ppp_share_2024_pct": 3.04, "ppp_rank_2024": 9, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 1905, "target_votes_2029": 2134, "target_share_2029_pct": 5.42, "gap_votes": 995, "defend_min_votes_2029": 0, "next_quotient_2024": 1139.0, "last_seat_2024": {"party": "PKB", "seat_no": 2, "quotient": 1814.0}, "status": "REBUT", "note": "", "est_tps": 168, "votes_2024": {"PDIP": 10399, "PKB": 5442, "Golkar": 4550, "NasDem": 3386, "PKS": 2918, "PAN": 2538, "Gerindra": 2364, "Demokrat": 2266, "PPP": 1139, "PSI": 906, "Perindo": 841, "Ummat": 440, "Buruh": 85, "Hanura": 66, "PKN": 65, "Gelora": 61, "Garuda": 27, "PBB": 15}}, {"code": "KM2", "id": 7, "name": "Kota Mojokerto 2", "body_level": "dprd_kabkota", "seats": 7, "total_valid_2024": 23768, "total_valid_2029_est": 24956, "ppp_votes_2024": 364, "ppp_share_2024_pct": 1.53, "ppp_rank_2024": 10, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 1824, "target_votes_2029": 2043, "target_share_2029_pct": 8.19, "gap_votes": 1679, "defend_min_votes_2029": 0, "next_quotient_2024": 364.0, "last_seat_2024": {"party": "PAN", "seat_no": 1, "quotient": 1736.0}, "status": "REBUT", "note": "", "est_tps": 107, "votes_2024": {"Golkar": 4294, "PKB": 3266, "Demokrat": 3220, "PDIP": 3106, "NasDem": 2870, "PKS": 1999, "PAN": 1736, "Gerindra": 1557, "PSI": 639, "PPP": 364, "Ummat": 300, "Gelora": 164, "Hanura": 89, "Perindo": 75, "Buruh": 39, "Garuda": 29, "PBB": 12, "PKN": 9}}, {"code": "KM3", "id": 8, "name": "Kota Mojokerto 3", "body_level": "dprd_kabkota", "seats": 7, "total_valid_2024": 26540, "total_valid_2029_est": 27867, "ppp_votes_2024": 4182, "ppp_share_2024_pct": 15.76, "ppp_rank_2024": 3, "ppp_seats_2024": 1, "target_seats_2029": 2, "min_votes_for_target_2029": 4884, "target_votes_2029": 5470, "target_share_2029_pct": 19.63, "gap_votes": 1288, "defend_min_votes_2029": 4391, "next_quotient_2024": 1394.0, "last_seat_2024": {"party": "PDIP", "seat_no": 1, "quotient": 1550.0}, "status": "NAIK", "note": "", "est_tps": 119, "votes_2024": {"Demokrat": 4455, "NasDem": 4372, "PPP": 4182, "PKB": 3937, "PKS": 2387, "Gerindra": 2057, "PDIP": 1550, "Golkar": 1508, "PAN": 1463, "PSI": 235, "Perindo": 101, "Ummat": 91, "Gelora": 66, "Buruh": 51, "Garuda": 34, "PKN": 21, "PBB": 16, "Hanura": 14}}, {"code": "JTM10", "id": 9, "name": "Jawa Timur 10", "body_level": "dprd_provinsi", "seats": 8, "total_valid_2024": 1469459, "total_valid_2029_est": 1542932, "ppp_votes_2024": 69901, "ppp_share_2024_pct": 4.76, "ppp_rank_2024": 9, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 89515, "target_votes_2029": 100257, "target_share_2029_pct": 6.5, "gap_votes": 30356, "defend_min_votes_2029": 0, "next_quotient_2024": 69901.0, "last_seat_2024": {"party": "Gerindra", "seat_no": 2, "quotient": 85251.7}, "status": "REBUT", "note": "Sumber: Wikipedia DPRD Jatim / Model D Hasil Provinsi Jatim. Wilayah: Kab. Mojokerto, Kab. Jombang, Kota Mojokerto.", "est_tps": null, "votes_2024": {"PKB": 277670, "Gerindra": 255755, "PDIP": 207216, "NasDem": 175445, "Demokrat": 147145, "Golkar": 99817, "PAN": 82737, "PKS": 80817, "PPP": 69901, "PSI": 26646, "Perindo": 10251, "Buruh": 7533, "Gelora": 7063, "Ummat": 6374, "Hanura": 5996, "PBB": 4054, "Garuda": 3164, "PKN": 1875}}, {"code": "JTM8", "id": 10, "name": "Jawa Timur VIII", "body_level": "dpr_ri", "seats": 10, "total_valid_2024": 2456014, "total_valid_2029_est": 2578815, "ppp_votes_2024": 116554, "ppp_share_2024_pct": 4.75, "ppp_rank_2024": 9, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 122382, "target_votes_2029": 137068, "target_share_2029_pct": 5.32, "gap_votes": 20514, "defend_min_votes_2029": 0, "next_quotient_2024": 116554.0, "last_seat_2024": {"party": "PPP", "seat_no": 1, "quotient": 116554.0}, "status": "REBUT", "note": "DB hanya memuat 9 partai; partai kecil lain tidak dihitung. Kursi PPP 2024 hangus karena gagal PT 4% nasional.", "est_tps": null, "votes_2024": {"PKB": 522993, "PDIP": 327921, "NasDem": 326578, "Golkar": 312571, "Gerindra": 298012, "PKS": 190067, "Demokrat": 183272, "PAN": 178046, "PPP": 116554}}], "totals": {"ppp_votes_2024": 239286, "ppp_seats_2024": 5, "target_votes_2029": 311888, "target_seats_2029": 12, "gap_votes": 72602}};
-const KEC = {MJ1:"Ngoro, Pungging, Mojosari",MJ2:"Jatirejo, Gondang, Pacet, Trawas",MJ3:"Puri, Trowulan, Sooko",
-MJ4:"Gedeg, Kemlagi, Jetis, Dawarblandong",MJ5:"Kutorejo, Dlanggu, Bangsal, Mojoanyar",
-KM1:"Magersari",KM2:"Kranggan",KM3:"Prajuritkulon",JTM10:"Kab. Mojokerto + Kab. Jombang + Kota Mojokerto",JTM8:"Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun"};
-const fmt=n=>n==null?'-':n.toLocaleString('id-ID');
+const PROV = {"generated": "2026-12-10", "method": "Sainte-Lague", "assumptions": {"growth_total_valid": 0.05, "safety_margin": 0.12}, "totals": {"ppp_votes_2024": 978008, "ppp_seats_2024": 4, "target_votes_2029": 1092348, "target_seats_2029": 8, "gap_votes": 218731}, "dapil": [{"code": "JTM1", "name": "Jawa Timur 1", "body_level": "dprd_provinsi", "seats": 8, "total_valid_2024": 1467949, "total_valid_2029_est": 1541346, "ppp_votes_2024": 27845, "ppp_share_2024_pct": 1.9, "ppp_seats_2024": 0, "target_seats_2029": 0, "min_votes_for_target_2029": null, "target_votes_2029": null, "gap_votes": null, "status": "PANTAU", "votes_2024": {"PKB": 193698, "Gerindra": 261974, "PDIP": 298050, "Golkar": 102527, "NasDem": 48056, "Buruh": 14824, "Gelora": 9431, "PKS": 136075, "PKN": 3102, "Hanura": 7948, "Garuda": 5379, "PAN": 73787, "PBB": 4006, "Demokrat": 99682, "PSI": 129465, "Perindo": 42231, "PPP": 27845, "Ummat": 9869}}, {"code": "JTM2", "name": "Jawa Timur 2", "body_level": "dprd_provinsi", "seats": 6, "total_valid_2024": 1050227, "total_valid_2029_est": 1102738, "ppp_votes_2024": 15636, "ppp_share_2024_pct": 1.49, "ppp_seats_2024": 0, "target_seats_2029": 0, "min_votes_for_target_2029": null, "target_votes_2029": null, "gap_votes": null, "status": "PANTAU", "votes_2024": {"PKB": 260879, "Gerindra": 203465, "PDIP": 114711, "Golkar": 93047, "NasDem": 30003, "Buruh": 12505, "Gelora": 7649, "PKS": 56378, "PKN": 1117, "Hanura": 3641, "Garuda": 3766, "PAN": 83676, "PBB": 2149, "Demokrat": 86088, "PSI": 56929, "Perindo": 9973, "PPP": 15636, "Ummat": 8615}}, {"code": "JTM3", "name": "Jawa Timur 3", "body_level": "dprd_provinsi", "seats": 9, "total_valid_2024": 1693577, "total_valid_2029_est": 1778256, "ppp_votes_2024": 82812, "ppp_share_2024_pct": 4.89, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 86953, "target_votes_2029": 97387, "gap_votes": 14575, "status": "PERTAHANKAN", "votes_2024": {"PKB": 391351, "Gerindra": 347278, "PDIP": 169062, "Golkar": 193594, "NasDem": 140422, "Buruh": 20604, "Gelora": 20298, "PKS": 82322, "PKN": 2115, "Hanura": 9209, "Garuda": 3650, "PAN": 66654, "PBB": 2980, "Demokrat": 120326, "PSI": 28748, "Perindo": 8149, "PPP": 82812, "Ummat": 4003}}, {"code": "JTM4", "name": "Jawa Timur 4", "body_level": "dprd_provinsi", "seats": 9, "total_valid_2024": 1705590, "total_valid_2029_est": 1790870, "ppp_votes_2024": 165646, "ppp_share_2024_pct": 9.71, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 173928, "target_votes_2029": 194799, "gap_votes": 29153, "status": "PERTAHANKAN", "votes_2024": {"PKB": 411859, "Gerindra": 329166, "PDIP": 235531, "Golkar": 180176, "NasDem": 67853, "Buruh": 6503, "Gelora": 20951, "PKS": 54612, "PKN": 2689, "Hanura": 10004, "Garuda": 4722, "PAN": 37104, "PBB": 5745, "Demokrat": 131493, "PSI": 27421, "Perindo": 7301, "PPP": 165646, "Ummat": 6814}}, {"code": "JTM5", "name": "Jawa Timur 5", "body_level": "dprd_provinsi", "seats": 11, "total_valid_2024": 1956478, "total_valid_2029_est": 2054302, "ppp_votes_2024": 124035, "ppp_share_2024_pct": 6.34, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 130237, "target_votes_2029": 145865, "gap_votes": 21830, "status": "PERTAHANKAN", "votes_2024": {"PKB": 340683, "Gerindra": 494479, "PDIP": 261104, "Golkar": 253481, "NasDem": 112802, "Buruh": 6621, "Gelora": 11437, "PKS": 162518, "PKN": 1414, "Hanura": 3549, "Garuda": 4415, "PAN": 49012, "PBB": 4284, "Demokrat": 60426, "PSI": 31264, "Perindo": 27713, "PPP": 124035, "Ummat": 7241}}, {"code": "JTM6", "name": "Jawa Timur 6", "body_level": "dprd_provinsi", "seats": 11, "total_valid_2024": 2068941, "total_valid_2029_est": 2172388, "ppp_votes_2024": 83903, "ppp_share_2024_pct": 4.06, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 97439, "target_votes_2029": 109132, "gap_votes": 25229, "status": "REBUT", "votes_2024": {"PKB": 373458, "Gerindra": 340405, "PDIP": 499481, "Golkar": 189837, "NasDem": 101415, "Buruh": 13128, "Gelora": 20929, "PKS": 181611, "PKN": 2862, "Hanura": 6972, "Garuda": 8667, "PAN": 51018, "PBB": 3187, "Demokrat": 92798, "PSI": 77460, "Perindo": 15851, "PPP": 83903, "Ummat": 5959}}, {"code": "JTM7", "name": "Jawa Timur 7", "body_level": "dprd_provinsi", "seats": 7, "total_valid_2024": 1346654, "total_valid_2029_est": 1413987, "ppp_votes_2024": 22899, "ppp_share_2024_pct": 1.7, "ppp_seats_2024": 0, "target_seats_2029": 0, "min_votes_for_target_2029": null, "target_votes_2029": null, "gap_votes": null, "status": "PANTAU", "votes_2024": {"PKB": 274079, "Gerindra": 212548, "PDIP": 314565, "Golkar": 140349, "NasDem": 72502, "Buruh": 5280, "Gelora": 10010, "PKS": 32597, "PKN": 27090, "Hanura": 5999, "Garuda": 3177, "PAN": 119166, "PBB": 2484, "Demokrat": 55110, "PSI": 41373, "Perindo": 5230, "PPP": 22899, "Ummat": 2196}}, {"code": "JTM8", "name": "Jawa Timur 8", "body_level": "dprd_provinsi", "seats": 6, "total_valid_2024": 1071310, "total_valid_2029_est": 1124876, "ppp_votes_2024": 9657, "ppp_share_2024_pct": 0.9, "ppp_seats_2024": 0, "target_seats_2029": 0, "min_votes_for_target_2029": null, "target_votes_2029": null, "gap_votes": null, "status": "PANTAU", "votes_2024": {"PKB": 148196, "Gerindra": 129175, "PDIP": 188762, "Golkar": 117251, "NasDem": 134137, "Buruh": 4270, "Gelora": 5213, "PKS": 24633, "PKN": 1644, "Hanura": 4024, "Garuda": 2050, "PAN": 194200, "PBB": 2037, "Demokrat": 70577, "PSI": 24431, "Perindo": 5534, "PPP": 9657, "Ummat": 5519}}, {"code": "JTM9", "name": "Jawa Timur 9", "body_level": "dprd_provinsi", "seats": 12, "total_valid_2024": 2138518, "total_valid_2029_est": 2245444, "ppp_votes_2024": 20627, "ppp_share_2024_pct": 0.96, "ppp_seats_2024": 0, "target_seats_2029": 0, "min_votes_for_target_2029": null, "target_votes_2029": null, "gap_votes": null, "status": "PANTAU", "votes_2024": {"PKB": 344915, "Gerindra": 269059, "PDIP": 413162, "Golkar": 183795, "NasDem": 157811, "Buruh": 7381, "Gelora": 37472, "PKS": 159163, "PKN": 1798, "Hanura": 14604, "Garuda": 4457, "PAN": 105148, "PBB": 3409, "Demokrat": 380910, "PSI": 24651, "Perindo": 6415, "PPP": 20627, "Ummat": 3741}}, {"code": "JTM10", "name": "Jawa Timur 10", "body_level": "dprd_provinsi", "seats": 8, "total_valid_2024": 1469459, "total_valid_2029_est": 1542932, "ppp_votes_2024": 69901, "ppp_share_2024_pct": 4.76, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 89515, "target_votes_2029": 100257, "gap_votes": 30356, "status": "REBUT", "votes_2024": {"PKB": 277670, "Gerindra": 255755, "PDIP": 207216, "Golkar": 99817, "NasDem": 175445, "Buruh": 7533, "Gelora": 7063, "PKS": 80817, "PKN": 1875, "Hanura": 5996, "Garuda": 3164, "PAN": 82737, "PBB": 4054, "Demokrat": 147145, "PSI": 26646, "Perindo": 10251, "PPP": 69901, "Ummat": 6374}}, {"code": "JTM11", "name": "Jawa Timur 11", "body_level": "dprd_provinsi", "seats": 6, "total_valid_2024": 1095979, "total_valid_2029_est": 1150778, "ppp_votes_2024": 7727, "ppp_share_2024_pct": 0.71, "ppp_seats_2024": 0, "target_seats_2029": 0, "min_votes_for_target_2029": null, "target_votes_2029": null, "gap_votes": null, "status": "PANTAU", "votes_2024": {"PKB": 226950, "Gerindra": 175892, "PDIP": 212434, "Golkar": 113577, "NasDem": 114938, "Buruh": 5642, "Gelora": 7941, "PKS": 39114, "PKN": 1693, "Hanura": 16958, "Garuda": 2269, "PAN": 41887, "PBB": 1325, "Demokrat": 73197, "PSI": 34225, "Perindo": 18363, "PPP": 7727, "Ummat": 1847}}, {"code": "JTM12", "name": "Jawa Timur 12", "body_level": "dprd_provinsi", "seats": 7, "total_valid_2024": 1386442, "total_valid_2029_est": 1455764, "ppp_votes_2024": 68568, "ppp_share_2024_pct": 4.95, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 100346, "target_votes_2029": 112388, "gap_votes": 43820, "status": "STRETCH", "votes_2024": {"PKB": 368040, "Gerindra": 179699, "PDIP": 109825, "Golkar": 286702, "NasDem": 34300, "Buruh": 6030, "Gelora": 9024, "PKS": 62215, "PKN": 3374, "Hanura": 6042, "Garuda": 4562, "PAN": 80394, "PBB": 9631, "Demokrat": 132757, "PSI": 17399, "Perindo": 4349, "PPP": 68568, "Ummat": 3531}}, {"code": "JTM13", "name": "Jawa Timur 13", "body_level": "dprd_provinsi", "seats": 8, "total_valid_2024": 1438218, "total_valid_2029_est": 1510129, "ppp_votes_2024": 80457, "ppp_share_2024_pct": 5.59, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 88683, "target_votes_2029": 99325, "gap_votes": 18868, "status": "REBUT", "votes_2024": {"PKB": 361472, "Gerindra": 205525, "PDIP": 219453, "Golkar": 131958, "NasDem": 95809, "Buruh": 10352, "Gelora": 5890, "PKS": 30624, "PKN": 916, "Hanura": 2732, "Garuda": 2305, "PAN": 155642, "PBB": 3543, "Demokrat": 84459, "PSI": 29324, "Perindo": 4978, "PPP": 80457, "Ummat": 12779}}, {"code": "JTM14", "name": "Jawa Timur 14", "body_level": "dprd_provinsi", "seats": 12, "total_valid_2024": 2976795, "total_valid_2029_est": 3125635, "ppp_votes_2024": 198295, "ppp_share_2024_pct": 6.66, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 208210, "target_votes_2029": 233195, "gap_votes": 34900, "status": "PERTAHANKAN", "votes_2024": {"PKB": 543978, "Gerindra": 184632, "PDIP": 492509, "Golkar": 228574, "NasDem": 534718, "Buruh": 1106, "Gelora": 2619, "PKS": 204978, "PKN": 255, "Hanura": 1530, "Garuda": 550, "PAN": 179138, "PBB": 42126, "Demokrat": 337385, "PSI": 1715, "Perindo": 21556, "PPP": 198295, "Ummat": 1131}}]};
+const MOJO = {"generated": "2026-12-10", "method": "Sainte-Lague", "assumptions": {"growth_total_valid": 0.05, "safety_margin": 0.12}, "dapil": [{"code": "MJ1", "id": 1, "name": "Mojokerto 1", "body_level": "dprd_kabkota", "seats": 11, "total_valid_2024": 149314, "total_valid_2029_est": 156780, "ppp_votes_2024": 8526, "ppp_share_2024_pct": 5.71, "ppp_rank_2024": 9, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 8952, "target_votes_2029": 10026, "target_share_2029_pct": 6.39, "gap_votes": 1500, "defend_min_votes_2029": 8952, "next_quotient_2024": 2842.0, "last_seat_2024": {"party": "Demokrat", "seat_no": 2, "quotient": 7587.3}, "status": "PERTAHANKAN", "note": "", "est_tps": 344, "votes_2024": {"PKB": 24170, "Demokrat": 22762, "Golkar": 19794, "PKS": 16094, "NasDem": 15743, "Gerindra": 15699, "PDIP": 9935, "PAN": 8963, "PPP": 8526, "Hanura": 2675, "PSI": 1780, "Buruh": 1186, "Ummat": 688, "Gelora": 627, "Garuda": 198, "Perindo": 195, "PBB": 161, "PKN": 118}}, {"code": "MJ2", "id": 2, "name": "Mojokerto 2", "body_level": "dprd_kabkota", "seats": 8, "total_valid_2024": 112758, "total_valid_2029_est": 118396, "ppp_votes_2024": 10412, "ppp_share_2024_pct": 9.23, "ppp_rank_2024": 6, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 10933, "target_votes_2029": 12245, "target_share_2029_pct": 10.34, "gap_votes": 1833, "defend_min_votes_2029": 10933, "next_quotient_2024": 3470.7, "last_seat_2024": {"party": "NasDem", "seat_no": 2, "quotient": 7464.3}, "status": "PERTAHANKAN", "note": "", "est_tps": 260, "votes_2024": {"NasDem": 22393, "PKB": 16268, "Golkar": 14135, "PDIP": 13569, "Gerindra": 12627, "PPP": 10412, "Demokrat": 8512, "PKS": 6743, "PAN": 5810, "PSI": 620, "Hanura": 449, "Gelora": 319, "Buruh": 274, "Ummat": 248, "Perindo": 106, "PBB": 102, "Garuda": 97, "PKN": 74}}, {"code": "MJ3", "id": 3, "name": "Mojokerto 3", "body_level": "dprd_kabkota", "seats": 10, "total_valid_2024": 138142, "total_valid_2029_est": 145049, "ppp_votes_2024": 8934, "ppp_share_2024_pct": 6.47, "ppp_rank_2024": 7, "ppp_seats_2024": 1, "target_seats_2029": 1, "min_votes_for_target_2029": 9381, "target_votes_2029": 10507, "target_share_2029_pct": 7.24, "gap_votes": 1573, "defend_min_votes_2029": 9381, "next_quotient_2024": 2978.0, "last_seat_2024": {"party": "PKS", "seat_no": 1, "quotient": 7730.0}, "status": "PERTAHANKAN", "note": "", "est_tps": 318, "votes_2024": {"PKB": 25869, "NasDem": 18374, "Golkar": 15325, "Demokrat": 15249, "PDIP": 14272, "Gerindra": 13562, "PPP": 8934, "PAN": 8032, "PKS": 7730, "Hanura": 6307, "PSI": 2317, "Ummat": 712, "Gelora": 492, "Buruh": 425, "Perindo": 215, "Garuda": 143, "PBB": 94, "PKN": 90}}, {"code": "MJ4", "id": 4, "name": "Mojokerto 4", "body_level": "dprd_kabkota", "seats": 11, "total_valid_2024": 160802, "total_valid_2029_est": 168842, "ppp_votes_2024": 5684, "ppp_share_2024_pct": 3.53, "ppp_rank_2024": 10, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 7306, "target_votes_2029": 8183, "target_share_2029_pct": 4.85, "gap_votes": 2499, "defend_min_votes_2029": 0, "next_quotient_2024": 5684.0, "last_seat_2024": {"party": "NasDem", "seat_no": 3, "quotient": 6957.8}, "status": "REBUT", "note": "", "est_tps": 371, "votes_2024": {"PKB": 34975, "NasDem": 34789, "PDIP": 20142, "Gerindra": 12590, "Golkar": 12280, "PKS": 9273, "Perindo": 7706, "Demokrat": 6647, "PBB": 6364, "PPP": 5684, "PAN": 5580, "Hanura": 1305, "PSI": 1074, "Gelora": 694, "Garuda": 691, "Ummat": 513, "Buruh": 413, "PKN": 82}}, {"code": "MJ5", "id": 5, "name": "Mojokerto 5", "body_level": "dprd_kabkota", "seats": 10, "total_valid_2024": 141153, "total_valid_2029_est": 148211, "ppp_votes_2024": 13590, "ppp_share_2024_pct": 9.63, "ppp_rank_2024": 5, "ppp_seats_2024": 1, "target_seats_2029": 2, "min_votes_for_target_2029": 21388, "target_votes_2029": 23955, "target_share_2029_pct": 16.16, "gap_votes": 10365, "defend_min_votes_2029": 14270, "next_quotient_2024": 4530.0, "last_seat_2024": {"party": "PDIP", "seat_no": 2, "quotient": 6789.7}, "status": "NAIK", "note": "", "est_tps": 325, "votes_2024": {"PKB": 23224, "PDIP": 20369, "NasDem": 19498, "PAN": 15547, "PPP": 13590, "PKS": 13055, "Demokrat": 9197, "Golkar": 8165, "Hanura": 5956, "Gerindra": 5609, "Perindo": 3842, "PSI": 856, "Gelora": 772, "Ummat": 570, "Buruh": 556, "PBB": 168, "Garuda": 124, "PKN": 55}}, {"code": "KM1", "id": 6, "name": "Kota Mojokerto 1", "body_level": "dprd_kabkota", "seats": 11, "total_valid_2024": 37508, "total_valid_2029_est": 39383, "ppp_votes_2024": 1139, "ppp_share_2024_pct": 3.04, "ppp_rank_2024": 9, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 1905, "target_votes_2029": 2134, "target_share_2029_pct": 5.42, "gap_votes": 995, "defend_min_votes_2029": 0, "next_quotient_2024": 1139.0, "last_seat_2024": {"party": "PKB", "seat_no": 2, "quotient": 1814.0}, "status": "REBUT", "note": "", "est_tps": 168, "votes_2024": {"PDIP": 10399, "PKB": 5442, "Golkar": 4550, "NasDem": 3386, "PKS": 2918, "PAN": 2538, "Gerindra": 2364, "Demokrat": 2266, "PPP": 1139, "PSI": 906, "Perindo": 841, "Ummat": 440, "Buruh": 85, "Hanura": 66, "PKN": 65, "Gelora": 61, "Garuda": 27, "PBB": 15}}, {"code": "KM2", "id": 7, "name": "Kota Mojokerto 2", "body_level": "dprd_kabkota", "seats": 7, "total_valid_2024": 23768, "total_valid_2029_est": 24956, "ppp_votes_2024": 364, "ppp_share_2024_pct": 1.53, "ppp_rank_2024": 10, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 1824, "target_votes_2029": 2043, "target_share_2029_pct": 8.19, "gap_votes": 1679, "defend_min_votes_2029": 0, "next_quotient_2024": 364.0, "last_seat_2024": {"party": "PAN", "seat_no": 1, "quotient": 1736.0}, "status": "REBUT", "note": "", "est_tps": 107, "votes_2024": {"Golkar": 4294, "PKB": 3266, "Demokrat": 3220, "PDIP": 3106, "NasDem": 2870, "PKS": 1999, "PAN": 1736, "Gerindra": 1557, "PSI": 639, "PPP": 364, "Ummat": 300, "Gelora": 164, "Hanura": 89, "Perindo": 75, "Buruh": 39, "Garuda": 29, "PBB": 12, "PKN": 9}}, {"code": "KM3", "id": 8, "name": "Kota Mojokerto 3", "body_level": "dprd_kabkota", "seats": 7, "total_valid_2024": 26540, "total_valid_2029_est": 27867, "ppp_votes_2024": 4182, "ppp_share_2024_pct": 15.76, "ppp_rank_2024": 3, "ppp_seats_2024": 1, "target_seats_2029": 2, "min_votes_for_target_2029": 4884, "target_votes_2029": 5470, "target_share_2029_pct": 19.63, "gap_votes": 1288, "defend_min_votes_2029": 4391, "next_quotient_2024": 1394.0, "last_seat_2024": {"party": "PDIP", "seat_no": 1, "quotient": 1550.0}, "status": "NAIK", "note": "", "est_tps": 119, "votes_2024": {"Demokrat": 4455, "NasDem": 4372, "PPP": 4182, "PKB": 3937, "PKS": 2387, "Gerindra": 2057, "PDIP": 1550, "Golkar": 1508, "PAN": 1463, "PSI": 235, "Perindo": 101, "Ummat": 91, "Gelora": 66, "Buruh": 51, "Garuda": 34, "PKN": 21, "PBB": 16, "Hanura": 14}}, {"code": "JTM10", "id": 9, "name": "Jawa Timur 10", "body_level": "dprd_provinsi", "seats": 8, "total_valid_2024": 1469459, "total_valid_2029_est": 1542932, "ppp_votes_2024": 69901, "ppp_share_2024_pct": 4.76, "ppp_rank_2024": 9, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 89515, "target_votes_2029": 100257, "target_share_2029_pct": 6.5, "gap_votes": 30356, "defend_min_votes_2029": 0, "next_quotient_2024": 69901.0, "last_seat_2024": {"party": "Gerindra", "seat_no": 2, "quotient": 85251.7}, "status": "REBUT", "note": "Sumber: Wikipedia DPRD Jatim / Model D Hasil Provinsi Jatim. Wilayah: Kab. Mojokerto, Kab. Jombang, Kota Mojokerto.", "est_tps": null, "votes_2024": {"PKB": 277670, "Gerindra": 255755, "PDIP": 207216, "NasDem": 175445, "Demokrat": 147145, "Golkar": 99817, "PAN": 82737, "PKS": 80817, "PPP": 69901, "PSI": 26646, "Perindo": 10251, "Buruh": 7533, "Gelora": 7063, "Ummat": 6374, "Hanura": 5996, "PBB": 4054, "Garuda": 3164, "PKN": 1875}}, {"code": "JTRI8", "id": 10, "name": "Jawa Timur VIII", "body_level": "dpr_ri", "seats": 10, "total_valid_2024": 2456014, "total_valid_2029_est": 2578815, "ppp_votes_2024": 116554, "ppp_share_2024_pct": 4.75, "ppp_rank_2024": 9, "ppp_seats_2024": 0, "target_seats_2029": 1, "min_votes_for_target_2029": 122382, "target_votes_2029": 137068, "target_share_2029_pct": 5.32, "gap_votes": 20514, "defend_min_votes_2029": 0, "next_quotient_2024": 116554.0, "last_seat_2024": {"party": "PPP", "seat_no": 1, "quotient": 116554.0}, "status": "REBUT", "note": "DB hanya memuat 9 partai; partai kecil lain tidak dihitung. Kursi PPP 2024 hangus karena gagal PT 4% nasional.", "est_tps": null, "votes_2024": {"PKB": 522993, "PDIP": 327921, "NasDem": 326578, "Golkar": 312571, "Gerindra": 298012, "PKS": 190067, "Demokrat": 183272, "PAN": 178046, "PPP": 116554}}], "totals": {"ppp_votes_2024": 239286, "ppp_seats_2024": 5, "target_votes_2029": 311888, "target_seats_2029": 12, "gap_votes": 72602}};
+const WIL = {JTM1:"Kota Surabaya",JTM2:"Kab. Sidoarjo",JTM3:"Probolinggo, Pasuruan (Kab/Kota)",JTM4:"Banyuwangi, Bondowoso, Situbondo",JTM5:"Jember, Lumajang",JTM6:"Malang, Kota Malang, Kota Batu",JTM7:"Blitar, Tulungagung",JTM8:"Kota Kediri, Kab. Kediri",JTM9:"Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi",JTM10:"Mojokerto, Jombang, Kota Mojokerto",JTM11:"Nganjuk, Madiun, Kota Madiun",JTM12:"Bojonegoro, Tuban",JTM13:"Lamongan, Gresik",JTM14:"Bangkalan, Pamekasan, Sampang, Sumenep",
+MJ1:"Ngoro, Pungging, Mojosari",MJ2:"Jatirejo, Gondang, Pacet, Trawas",MJ3:"Puri, Trowulan, Sooko",MJ4:"Gedeg, Kemlagi, Jetis, Dawarblandong",MJ5:"Kutorejo, Dlanggu, Bangsal, Mojoanyar",KM1:"Magersari",KM2:"Kranggan",KM3:"Prajuritkulon",JTRI8:"Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun (DPR RI)"};
+const fmt=n=>n==null?'—':n.toLocaleString('id-ID');
+let activeTab='prov';
 let filter='ALL';
-function render(){
-  const d=DATA.dapil, t=DATA.totals;
-  document.getElementById('kpis').innerHTML=[
-    ['Suara 2024',fmt(t.ppp_votes_2024)+' suara','5 kursi resmi'],
-    ['Target 2029',fmt(t.target_votes_2029)+' suara','12 kursi'],
-    ['Gap', '+'+fmt(t.gap_votes)+' suara','untuk 12 kursi'],
-    ['Dapil REBUT', d.filter(x=>x.status==='REBUT').map(x=>x.code).join(', '),'MJ4, KM1, KM2, JTM10, JTM8'],
-    ['Dapil NAIK', d.filter(x=>x.status==='NAIK').map(x=>x.code).join(', '),'MJ5 & KM3 kejar kursi ke-2'],
-  ].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
-  const fs=['ALL','REBUT','NAIK','PERTAHANKAN','AMAN'];
-  document.getElementById('filters').innerHTML=fs.map(f=>`<button class="${filter===f?'on':''}" onclick="filter='${f}';render()">${f}</button>`).join('');
-  const rows=d.filter(x=>filter==='ALL'||x.status===filter).map(x=>{
-    const pct=Math.min(100,Math.round(x.ppp_votes_2024/x.target_votes_2029*100));
-    const perTps=x.est_tps?Math.round(x.target_votes_2029/x.est_tps):null;
-    return `<tr><td><b>${x.code}</b> ${x.name}<div class="mut small">${KEC[x.code]||''}</div></td>
-    <td>${x.seats}</td>
-    <td>${fmt(x.ppp_votes_2024)}<div class="mut small">${x.ppp_share_2024_pct}% • ${x.ppp_seats_2024} kursi • rank ${x.ppp_rank_2024}</div></td>
-    <td><b>${fmt(x.target_votes_2029)}</b><div class="mut small">${x.target_share_2029_pct}% • ${x.target_seats_2029} kursi</div></td>
-    <td>+${fmt(x.gap_votes)}</td>
-    <td>${x.est_tps?('≈'+fmt(x.est_tps)+'<div class="mut small">≈'+perTps+' suara/TPS</div>'):'—'}</td>
-    <td><div class="bar"><i style="width:${pct}%"></i></div><div class="mut small">${pct}% dari target</div></td>
-    <td><span class="badge ${x.status}">${x.status}</span></td></tr>`;
+
+function dapilRows(d, opts){
+  return d.filter(x=>filter==='ALL'||x.status===filter).map(x=>{
+    const pct = x.target_votes_2029 ? Math.min(100, Math.round(x.ppp_votes_2024 / x.target_votes_2029 * 100)) : null;
+    const est = opts.tps && x.est_tps ? `≈${fmt(x.est_tps)}<div class="mut small">≈${Math.round(x.target_votes_2029/x.est_tps)} suara/TPS</div>` : '—';
+    const tgt = x.target_votes_2029 ? `<b>${fmt(x.target_votes_2029)}</b><div class="mut small">${x.target_share_2029_pct??((x.target_votes_2029/x.total_valid_2029_est*100).toFixed(2))}% • ${x.target_seats_2029} kursi</div>` : '<span class="mut">di luar target</span>';
+    const bar = pct!=null ? `<div class="bar"><i style="width:${pct}%"></i></div><div class="mut small">${pct}% dari target</div>` : '<span class="mut">—</span>';
+    return `<tr><td><b>${x.code}</b> ${opts.label(x)}<div class="mut small">${WIL[x.code]||x.name}</div></td>
+      <td>${x.seats}</td>
+      <td>${fmt(x.ppp_votes_2024)}<div class="mut small">${x.ppp_share_2024_pct}% • ${x.ppp_seats_2024} kursi</div></td>
+      <td>${tgt}</td><td>${x.gap_votes!=null?'+'+fmt(x.gap_votes):'—'}</td>
+      ${opts.tps?`<td>${est}</td>`:''}<td>${bar}</td><td><span class="badge ${x.status}">${x.status}</span></td></tr>`;
   }).join('');
-  document.querySelector('#tbl tbody').innerHTML=rows||'<tr><td colspan="8">Tidak ada dapil untuk filter ini.</td></tr>';
-  document.getElementById('prio').innerHTML=`
-    <p class="small"><b>Rebut kursi pertama (gap kecil):</b> KM1 +995 (≈13 suara/TPS), KM2 +1.679, MJ4 +2.499. Ini kursi termurah.</p>
-    <p class="small"><b>Naik:</b> KM3 +1.288 (≈46/TPS), MJ5 +10.365 (≈74/TPS, stretch).</p>
-    <p class="small"><b>Pertahankan:</b> MJ1 +1.500, MJ3 +1.573, MJ2 +1.833.</p>
-    <p class="small"><b>Provinsi &amp; DPR RI:</b> JTM10 +30.356, JTM8 +20.514. Kunci: aliansi Jombang + PT 2029.</p>`;
-  document.getElementById('org').innerHTML=`
-    <p class="small">Struktur di DB: <b>1 DPW + 2 DPC + 21 PAC</b> (18 Kab. Mojokerto + 3 Kota Mojokerto).</p>
-    <p class="small">TPS nyata: Kab 1.618 (845.926 pemilih), Kota 394 (105.313 pemilih). Ranting menunggu import master desa.</p>
-    <p class="small">Target dapil tersimpan di <code>field.dapil_target</code> (election_id=2). Breakdown TPS menyusul setelah import DPT.</p>`;
-  document.getElementById('detail').innerHTML=d.map(x=>`<details><summary>${x.code} ${x.name} — ${x.status} • gap +${fmt(x.gap_votes)}${x.est_tps?' • ≈'+fmt(x.est_tps)+' TPS':''}</summary>
-    <p class="small">Kecamatan: ${KEC[x.code]||'-'} • Total sah 2024: ${fmt(x.total_valid_2024)} → estimasi 2029: ${fmt(x.total_valid_2029_est)}<br>
-    Minimal Sainte-Laguë 2029: ${fmt(x.min_votes_for_target_2029)} suara untuk ${x.target_seats_2029} kursi • Target (margin 12%): ${fmt(x.target_votes_2029)}<br>
-    Kuotien kursi berikutnya (2024): ${fmt(Math.round(x.next_quotient_2024))} • Kursi terakhir 2024: ${x.last_seat_2024?x.last_seat_2024.party+' kuotien '+fmt(Math.round(x.last_seat_2024.quotient)):''}<br>
-    ${x.note?'<i>'+x.note+'</i>':''}</p></details>`).join('');
-  drawChart(d);
+}
+function tableHTML(d, opts){
+  const head = `<thead><tr><th>Dapil</th><th>Kursi</th><th>2024</th><th>Target 2029</th><th>Gap</th>${opts.tps?'<th>Est. TPS</th>':''}<th>Progress</th><th>Status</th></tr></thead>`;
+  return `<div style="overflow:auto"><table>${head}<tbody>${dapilRows(d, opts)}</tbody></table></div>`;
+}
+const optsProv = {label: x=>x.name.replace('Jawa Timur ','Provinsi '), labelName: x=>x.name, tps:false};
+const optsMojo = {label: x=>x.name, labelName: x=>x.name, tps:true};
+
+function renderProv(){
+  const d = PROV.dapil;
+  const core = d.filter(x=>['PERTAHANKAN','REBUT'].includes(x.status));
+  const cv = core.reduce((s,x)=>s+(x.target_votes_2029||0),0), cg = core.reduce((s,x)=>s+(x.gap_votes||0),0);
+  document.getElementById('sec-prov').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>PPP 2024</span><b>${fmt(PROV.totals.ppp_votes_2024)} suara</b><span>4 kursi (JTM3/4/5/14) • 4,28% suara sah</span></div>
+      <div class="kpi"><span>Target inti 2029</span><b>${fmt(cv)} suara</b><span>7 kursi • gap +${fmt(cg)}</span></div>
+      <div class="kpi"><span>Termasuk stretch</span><b>${fmt(PROV.totals.target_votes_2029)} suara</b><span>8 kursi (+ JTM12)</span></div>
+      <div class="kpi"><span>Rebut termurah</span><b>JTM13 +18.868</b><span>JTM6 +25.229 • JTM10 +30.356</span></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">DPRD Provinsi Jawa Timur — target per dapil</h2>
+      <p class="mut">Validasi: Sainte-Laguë recompute = 4 kursi PPP 2024 = hasil resmi KPU. PANTAU = di luar target (jangan alokasi besar).</p>
+      ${filtersHTML()}
+      ${tableHTML(d, optsProv)}
+      <p class="noprint" style="margin-bottom:0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button> <button class="btn" onclick="window.print()">🖨 Cetak</button></p>
+    </div>
+    <div class="card"><h2 style="margin-top:0">Detail dapil</h2>${detailHTMLProv(d)}</div>`;
+}
+function detailHTMLProv(d){
+  const o = {labelName:x=>x.name};
+  return d.map(x=>`<details><summary>${x.code} — ${x.status}${x.gap_votes!=null?' • gap +'+fmt(x.gap_votes):''}</summary>
+    <p class="small">Wilayah: ${WIL[x.code]} • Kursi: ${x.seats} • Suara sah 2024: ${fmt(x.total_valid_2024)} → est. 2029: ${fmt(x.total_valid_2029_est)}<br>
+    PPP 2024: ${fmt(x.ppp_votes_2024)} (${x.ppp_share_2024_pct}%) • kursi 2024: ${x.ppp_seats_2024} (Sainte-Laguë)<br>
+    Minimal kursi 2029: ${x.min_votes_for_target_2029!=null?fmt(x.min_votes_for_target_2029):'—'} • Target (margin 12%): ${x.target_votes_2029!=null?fmt(x.target_votes_2029):'di luar target'}${x.note?'<br><i>'+x.note+'</i>':''}</p></details>`).join('');
+}
+function renderMojo(){
+  const d = MOJO.dapil, t = MOJO.totals;
+  document.getElementById('sec-mojo').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>PPP 2024</span><b>${fmt(t.ppp_votes_2024)} suara</b><span>5 kursi resmi DPRD kab/kota</span></div>
+      <div class="kpi"><span>Target 2029</span><b>${fmt(t.target_votes_2029)} suara</b><span>12 kursi (5+MJ4/KM1/KM2+MJ5/KM3+JTRI8/JTM10)</span></div>
+      <div class="kpi"><span>Gap</span><b>+${fmt(t.gap_votes)}</b><span>untuk 12 kursi</span></div>
+      <div class="kpi"><span>REBUT termurah</span><b>KM1 +995</b><span>KM2 +1.679 • MJ4 +2.499</span></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Mojokerto kab/kota — target per dapil (pilot kab/kota)</h2>
+      <p class="mut">Contoh lengkap 1 kab/kota (8 dapil). 37 kab/kota lain menyusul setelah data D Hasil tersedia. Est. TPS dari Pemilu 2024 (Kab 1.618 TPS; Kota 394 TPS).</p>
+      ${filtersHTML()}
+      ${tableHTML(d, optsMojo)}
+      <p class="noprint" style="margin-bottom:0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button> <button class="btn" onclick="window.print()">🖨 Cetak</button></p>
+    </div>
+    <div class="card"><h2 style="margin-top:0">Detail dapil</h2>${detailHTMLMojo(d)}</div>`;
+}
+function detailHTMLMojo(d){
+  return d.map(x=>`<details><summary>${x.code} ${x.name} — ${x.status} • gap +${fmt(x.gap_votes)}</summary>
+    <p class="small">Wilayah: ${WIL[x.code]||x.name} • Suara sah 2024: ${fmt(x.total_valid_2024)} → est. 2029: ${fmt(x.total_valid_2029_est)}<br>
+    Minimal Sainte-Laguë 2029: ${fmt(x.min_votes_for_target_2029)} suara • Target (margin 12%): ${fmt(x.target_votes_2029)}${x.note?'<br><i>'+x.note+'</i>':''}</p></details>`).join('');
+}
+function filtersHTML(){
+  const fs=['ALL','REBUT','PERTAHANKAN','NAIK','PANTAU','STRETCH'];
+  return `<div class="filters">${fs.map(f=>`<button class="${filter===f?'on':''}" onclick="filter='${f}';renderAll()">${f}</button>`).join('')}</div>`;
 }
 function drawChart(d){
   const c=document.getElementById('chart'), ctx=c.getContext('2d');
   const dpr=window.devicePixelRatio||1, W=c.clientWidth, H=230;
   c.width=W*dpr; c.height=H*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,W,H);
-  const padL=54, padR=10, padT=14, padB=26, max=Math.max(...d.map(x=>x.target_votes_2029))*1.05;
-  const bw=(W-padL-padR)/d.length, bh=(H-padT-padB);
+  const padL=10, padR=10, padT=14, padB=26, max=Math.max(...d.map(x=>Math.max(x.ppp_votes_2024, x.target_votes_2029||0)))*1.05;
+  const bw=(W-padL-padR)/d.length, bh=H-padT-padB;
   ctx.font='11px system-ui';
   d.forEach((x,i)=>{
     const x0=padL+i*bw, w=bw*0.32;
-    const h1=x.ppp_votes_2024/max*bh, h2=x.target_votes_2029/max*bh;
+    const h1=x.ppp_votes_2024/max*bh, h2=(x.target_votes_2029||0)/max*bh;
     ctx.fillStyle='#9db8a4'; ctx.fillRect(x0+bw*0.12, padT+bh-h1, w, h1);
-    ctx.fillStyle='#0b6b3a'; ctx.fillRect(x0+bw*0.12+w+3, padT+bh-h2, w, h2);
+    if (x.target_votes_2029){ ctx.fillStyle='#0b6b3a'; ctx.fillRect(x0+bw*0.12+w+3, padT+bh-h2, w, h2); }
     ctx.fillStyle='#17211b'; ctx.textAlign='center'; ctx.fillText(x.code, x0+bw/2, H-8);
   });
-  // axis
-  ctx.strokeStyle='#dfe6df'; ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+bh); ctx.lineTo(W-padR,padT+bh); ctx.stroke();
-  ctx.fillStyle='#9db8a4'; ctx.fillRect(W-190,6,12,12); ctx.fillStyle='#17211b'; ctx.textAlign='left'; ctx.fillText('2024', W-174,16);
-  ctx.fillStyle='#0b6b3a'; ctx.fillRect(W-110,6,12,12); ctx.fillStyle='#17211b'; ctx.fillText('Target 2029', W-94,16);
+  ctx.fillStyle='#9db8a4'; ctx.fillRect(W-190,4,12,12); ctx.fillStyle='#17211b'; ctx.textAlign='left'; ctx.fillText('2024', W-174,14);
+  ctx.fillStyle='#0b6b3a'; ctx.fillRect(W-110,4,12,12); ctx.fillStyle='#17211b'; ctx.fillText('Target 2029', W-94,14);
 }
 function exportCSV(){
-  const head=['code','name','seats','votes_2024','share_2024_pct','seats_2024','target_seats','target_votes','target_share_pct','gap_votes','status','est_tps'];
-  const lines=[head.join(',')].concat(DATA.dapil.map(x=>[x.code,'"'+x.name+'"',x.seats,x.ppp_votes_2024,x.ppp_share_2024_pct,x.ppp_seats_2024,x.target_seats_2029,x.target_votes_2029,x.target_share_2029_pct,x.gap_votes,x.status,x.est_tps??''].join(',')));
+  const d = activeTab==='prov' ? PROV.dapil : MOJO.dapil;
+  const head=['code','name','seats','votes_2024','share_2024_pct','seats_2024','target_seats','target_votes','gap_votes','status'];
+  const lines=[head.join(',')].concat(d.map(x=>[x.code,'"'+(x.name||'')+'"',x.seats,x.ppp_votes_2024,x.ppp_share_2024_pct,x.ppp_seats_2024,x.target_seats_2029,x.target_votes_2029??'',x.gap_votes??'',x.status].join(',')));
   const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sigap_target_2029.csv'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sigap_'+activeTab+'_2029.csv'; a.click(); URL.revokeObjectURL(a.href);
 }
-render();
-window.addEventListener('resize',()=>drawChart(DATA.dapil));
+function renderScope(){
+  document.getElementById('scope').innerHTML=`<div class="grid2"><div>
+    <p class="small"><b>✅ DPRD Provinsi Jatim:</b> 14/14 dapil lengkap (data + Sainte-Laguë tervalidasi; 4 kursi PPP 2024). Target inti: 7 kursi, gap +174.911.</p>
+    <p class="small"><b>⚠️ DPR RI:</b> 1/11 dapil lengkap (JTRI8). JTRI3 (153 rb) & JTRI11 (408 rb) parsial. Sisanya menunggu Dokumen D Hasil KPU RI jatim.</p>
+    </div><div>
+    <p class="small"><b>⚠️ DPRD Kab/Kota:</b> 1/38 (Mojokerto pilot). Prioritas berikutnya: Bangkalan, Sampang, Pamekasan, Sumenep; Jember, Lumajang, Banyuwangi, Bondowoso, Situbondo; Kota Malang & Batu; Lamongan & Gresik.</p>
+    <p class="small"><b>Langkah:</b> impor Dokumen D Hasil kab/kota (lihat <code>docs/JATIM_SCOPE.md</code>). Tanpa itu, target per dapil kab/kota tidak bisa dihitung.</p>
+  </div></div>`;
+}
+function renderAll(){
+  document.getElementById('sec-prov').style.display = activeTab==='prov'?'block':'none';
+  document.getElementById('sec-mojo').style.display = activeTab==='mojo'?'block':'none';
+  document.getElementById('tab-prov').classList.toggle('on', activeTab==='prov');
+  document.getElementById('tab-mojo').classList.toggle('on', activeTab==='mojo');
+  if (activeTab==='prov') renderProv(); else renderMojo();
+  drawChart(activeTab==='prov' ? PROV.dapil : MOJO.dapil);
+  renderScope();
+}
+function setTab(t){ activeTab=t; filter='ALL'; renderAll(); }
+renderAll();
+window.addEventListener('resize',()=>drawChart(activeTab==='prov' ? PROV.dapil : MOJO.dapil));
 </script>
 </body>
 </html>

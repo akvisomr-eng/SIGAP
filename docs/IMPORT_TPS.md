@@ -22,7 +22,7 @@ tps_id,dapil_code,dpt,baseline_votes
 ```
 
 - `tps_id` = `ref.tps.id` setelah import.
-- `dapil_code` = MJ1..KM3 (JTM8/JTM10 dilewati script — lintas wilayah, pecah setelah data Jombang masuk).
+- `dapil_code` = MJ1..KM3 (JTRI8/JTM10 dilewati script — lintas wilayah, pecah setelah data Jombang masuk).
 - `baseline_votes` = suara PPP 2024 di TPS itu (0 jika belum ada).
 
 ## 4. Jalankan alokator

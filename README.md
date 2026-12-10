@@ -1,29 +1,38 @@
-# SIGAP 2029 — Strategi Pemenangan PPP Mojokerto
+# SIGAP 2029 — Pemenangan PPP Se-Jawa Timur
 
-Dashboard & data pemenangan PPP untuk Mojokerto (Kab./Kota) + JTM10 (DPRD Provinsi) + JTM VIII (DPR RI) 2029.
+Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR RI, DPRD Provinsi (14 dapil), dan DPRD Kab/Kota (pilot Kota/Kabupaten Mojokerto — 37 kab/kota lain menyusul).
 
 ## Isi repo
 
-- `web/index.html` — dashboard interaktif (dibangun dari `web/template.html` + `data/targets_2029.json` via `scripts/build_dashboard.py`): filter status dapil, grafik 2024 vs target, export CSV, estimasi TPS. Buka langsung di browser.
-- `data/targets_2029.json` — data target 2029 per dapil (dipakai dashboard).
-- `docs/TARGET_2029.md` — ringkasan target per dapil + estimasi TPS.
-- `docs/STRATEGI_PPP_MOJOKERTO_2029.md` — strategi detail per dapil, timeline, risiko.
-- `docs/PARLIAMENTARY_THRESHOLD_2029.md` — aturan PT 2029 (MK 116/PUU-XXI/2023) & implikasinya.
-- `docs/IMPORT_TPS.md` — cara import master TPS/DPT dan memecah target per TPS.
-- `scripts/calculate_targets.py` — Sainte-Laguë + estimasi TPS.
-- `scripts/allocate_tps_targets.py` — pecah target dapil → per TPS (dry-run/SQL).
-- `scripts/build_dashboard.py` — generate `web/index.html`.
-- `supabase/migrations/20261210000000_dapil_target.sql` — DDL field.dapil_target + seed target, JTM10 2024, struktur DPW/DPC/PAC.
+- `web/index.html` — dashboard (di-generate dari `web/template.html` + data targets): tab **DPRD Provinsi Jatim (14 dapil)** dan **Mojokerto kab/kota (pilot)**; filter status, grafik 2024 vs target, export CSV, estimasi TPS (Mojokerto).
+- `data/jatim/dprd_provinsi_2024.json` — suara per partai/dapil DPRD Provinsi 2024 (sumber KPU via Wikipedia) — Sainte-Laguë recompute = 4 kursi PPP 2024 = hasil resmi.
+- `data/targets_dprd_provinsi_2029.json` — target PPP 2029 provinsi (7 kursi inti, gap +174.911; stretch 8 kursi).
+- `docs/TARGET_DPRD_PROVINSI_2029.md` — target & prioritas dapil provinsi.
+- `docs/STRATEGI_DPW_JATIM_2029.md` — strategi eksekutif se-Jawa Timur.
+- `docs/JATIM_SCOPE.md` — tracker cakupan data (provinsi ✅, DPR RI 1/11 ⚠️, kab/kota 1/38 ⚠️).
+- `data/targets_2029.json`, `docs/TARGET_2029.md`, `docs/STRATEGI_PPP_MOJOKERTO_2029.md` — Mojokerto (pilot kab/kota).
+- `docs/PARLIAMENTARY_THRESHOLD_2029.md` — aturan PT 2029 (MK 116/PUU-XXI/2023; PPP usul 2,5%; berlaku hanya untuk DPR RI).
+- `docs/IMPORT_TPS.md`, `scripts/allocate_tps_targets.py` — pemecahan target dapil → per TPS.
+- `scripts/calculate_targets.py` (Mojokerto + JTRI8/JTM10), `scripts/calculate_targets_provinsi.py`, `scripts/build_provinsi_dataset.py`, `scripts/build_dashboard.py`.
+- `supabase/migrations/20261210000000_dapil_target.sql` (Mojokerto + JTRI8/JTM10 + struktur PAC), `20261210000001_provinsi_jatim.sql` (DPRD Provinsi 14 dapil + perbaikan tabrakan kode JTRI8).
 
-## Sumber data
+## Ringkasan target 2029 (inti)
 
-Supabase **SIGAP 2029** (`tigjhztpyemihxqawatj`, ap-northeast-1): schema `ref` (party, party_result, area_total, electoral_area), `field` (tps_target, dapil_target), `core` (party_unit).
+| Level | 2024 | Target inti 2029 | Status |
+|---|---|---|---|
+| DPR RI (Jawa Timur) | 0 kursi (PT hangus) | 1 kursi (JTRI8, 137.068 suara)* | ⚠️ butuh PT nasional |
+| DPRD Provinsi | 4 kursi (978.008 suara) | **7 kursi** (979.960 suara; 4 pertahankan + rebut JTM13/JTM6/JTM10) | ✅ data lengkap |
+| DPRD Kab/Kota Mojokerto | 5 kursi | **8 kursi kab/kota** (+KM1/KM2/MJ4 rebut; MJ5/KM3 naik) + JTM10 ikut upgrade | ✅ data lengkap (pilot) |
 
-Baseline Pemilu 2024 + hasil JTM10 dari Model D Hasil Provinsi Jatim.
+\* Hanya berarti jika PPP lolos ambang batas parlemen 2029 (belum final, lihat dokumen PT). Kursi DPRD tidak terikat PT.
 
-## Ringkasan
+## Cara pakai
 
-- 2024: 239.286 suara / 5 kursi resmi DPRD kab/kota Mojokerto (+ 0 kursi JTM8 karena gagal PT 4% nasional).
-- Target 2029: **311.888 suara / 12 kursi** (gap +72.602): 5 mempertahankan + rebut MJ4/KM1/KM2/JTM10/JTM8 + naik MJ5/KM3 kursi ke-2.
+```bash
+python3 scripts/calculate_targets.py          # Mojokerto + JTRI8/JTM10
+python3 scripts/calculate_targets_provinsi.py # DPRD Provinsi
+python3 scripts/build_dashboard.py            # web/index.html
+python3 -m http.server 8080 --directory web   # preview
+```
 
-Prioritas: KM1, KM3 (kursi ke-2), MJ4, KM2, MJ1, MJ3 — lalu JTM10 & JTM8 (butuh Jombang + PT 4% nasional).
+Supabase: SQL via Supabase `execute_query` (atau jalankan kedua migration berurutan).

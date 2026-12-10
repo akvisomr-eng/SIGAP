@@ -16,7 +16,7 @@ Asumsi 2029:
   - Target PPP = suara minimal untuk kursi target + margin aman 12%.
   - Kursi target: rebut 1 kursi pertama di MJ4/KM1/KM2, pertahankan 1 kursi di
     MJ1/MJ2/MJ3/MJ5/KM3, kejar kursi ke-2 di MJ5/KM3 (stretch), rebut 1 kursi
-    JTM10, dan kejar 1 kursi JTM8 (stretch, butuh PT 4% nasional).
+    JTM10, dan kejar 1 kursi JTRI8 (DPR RI, butuh lolos PT nasional).
 """
 import json
 from pathlib import Path
@@ -75,7 +75,7 @@ DAPIL = {
                       "PKN": 21, "PBB": 16, "Hanura": 14},
             "seats_won": {"Demokrat": 1, "NasDem": 1, "PPP": 1, "PKB": 1, "PKS": 1, "Gerindra": 1, "PDIP": 1}},
     # JTM8: total = jumlah party_result (9 partai lolos PT? sebenarnya 18 partai, tapi DB hanya 9)
-    "JTM8": {"id": 10, "name": "Jawa Timur VIII", "body_level": "dpr_ri", "seats": 10, "total_valid": 2456014,
+    "JTRI8": {"id": 10, "name": "Jawa Timur VIII", "body_level": "dpr_ri", "seats": 10, "total_valid": 2456014,
              "votes": {"PKB": 522993, "PDIP": 327921, "NasDem": 326578, "Golkar": 312571, "Gerindra": 298012,
                        "PKS": 190067, "Demokrat": 183272, "PAN": 178046, "PPP": 116554},
              "seats_won": {"PKB": 2, "PDIP": 2, "NasDem": 1, "Golkar": 1, "Gerindra": 1, "PKS": 1, "Demokrat": 1, "PAN": 1},
@@ -93,7 +93,7 @@ DAPIL = {
 # Kursi target 2029 (ambisi pemenangan)
 TARGET_SEATS = {
     "MJ1": 1, "MJ2": 1, "MJ3": 1, "MJ4": 1, "MJ5": 2,
-    "KM1": 1, "KM2": 1, "KM3": 2, "JTM8": 1, "JTM10": 1,
+    "KM1": 1, "KM2": 1, "KM3": 2, "JTRI8": 1, "JTM10": 1,
 }
 GROWTH = 0.05      # pertumbuhan total suara sah 2024->2029
 MARGIN = 0.12      # margin aman di atas suara minimal
@@ -112,7 +112,7 @@ def est_tps(code, total_valid):
         return round(total_valid / KAB_VALID_SUM * KAB_TOTAL_TPS)
     if code.startswith("KM"):
         return round(total_valid / KOTA_VALID_SUM * KOTA_TOTAL_TPS)
-    return None  # JTM8/JTM10 lintas kabupaten, tidak dipecah
+    return None  # JTRI8/JTM10 lintas kabupaten, tidak dipecah
 
 
 def sainte_lague(votes: dict, seats: int):
@@ -170,8 +170,8 @@ def main():
         seats = d["seats"]
         ppp2024 = votes.get("PPP", 0)
         won2024, quots = sainte_lague(votes, seats)
-        # Kursi resmi 2024 dari DB (JTM8 = 0 karena gagal PT 4% nasional, walau Sainte-Lague dapil = 1)
-        OFFICIAL_SEATS_2024 = {"JTM8": 0}
+        # Kursi resmi 2024 dari DB (JTRI8 = 0 karena gagal PT nasional, walau Sainte-Lague dapil = 1)
+        OFFICIAL_SEATS_2024 = {"JTRI8": 0}
         ppp_seats_2024 = OFFICIAL_SEATS_2024.get(code, won2024.get("PPP", 0))
         # validasi vs seats_won DB
         # proyeksi 2029: semua suara tumbuh GROWTH
@@ -225,7 +225,7 @@ def main():
         })
 
     # urutan: DPRD kab/kota dulu, lalu provinsi, lalu DPR RI
-    order = {"MJ1": 1, "MJ2": 2, "MJ3": 3, "MJ4": 4, "MJ5": 5, "KM1": 6, "KM2": 7, "KM3": 8, "JTM10": 9, "JTM8": 10}
+    order = {"MJ1": 1, "MJ2": 2, "MJ3": 3, "MJ4": 4, "MJ5": 5, "KM1": 6, "KM2": 7, "KM3": 8, "JTM10": 9, "JTRI8": 10}
     results.sort(key=lambda r: order[r["code"]])
 
     out = {

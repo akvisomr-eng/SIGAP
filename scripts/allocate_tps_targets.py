@@ -11,7 +11,7 @@ Aturan alokasi:
   - Target dapil (election_id=2) dibagi ke TPS secara proporsional terhadap DPT.
   - Dibatalkan rounding error: sisa suara dialokasikan ke TPS dengan DPT terbesar
     di dapil tersebut.
-  - JTM8/JTM10 (lintas wilayah) dilewati: pecah setelah data TPS Jombang masuk.
+  - JTRI8/JTM10 (lintas wilayah) dilewati: pecah setelah data TPS Jombang masuk.
   - baseline_votes & notes diisi per TPS untuk pelacakan 2024→2029.
 
 Contoh tps_master.csv:
