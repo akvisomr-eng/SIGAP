@@ -20,7 +20,8 @@ Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR 
 - `docs/PARLIAMENTARY_THRESHOLD_2029.md` — aturan PT 2029 (MK 116/PUU-XXI/2023; PPP usul 2,5%; berlaku hanya untuk DPR RI).
 - `docs/IMPORT_TPS.md`, `scripts/allocate_tps_targets.py` — pemecahan target dapil → per TPS.
 - `scripts/calculate_targets.py` (Mojokerto + JTRI8/JTM10), `scripts/calculate_targets_provinsi.py`, `scripts/build_provinsi_dataset.py`, `scripts/build_dashboard.py`.
-- `supabase/migrations/20261210000000_dapil_target.sql` (Mojokerto + JTRI8/JTM10 + struktur PAC), `20261210000001_provinsi_jatim.sql` (DPRD Provinsi 14 dapil + perbaikan tabrakan kode JTRI8), `20261210000002_dpr_ri_jatim.sql` (DPR RI 11 dapil, kursi resmi + `field.dapil_target`), `20261210000003_jember_2024.sql` (DPRD Kab. Jember 7 dapil, 50 kursi + `field.dapil_target` — ketiganya sudah diterapkan ke DB).
+- `supabase/migrations/20261210000000_dapil_target.sql` (Mojokerto + JTRI8/JTM10 + struktur PAC), `20261210000001_provinsi_jatim.sql` (DPRD Provinsi 14 dapil + perbaikan tabrakan kode JTRI8), `20261210000002_dpr_ri_jatim.sql` (DPR RI 11 dapil, kursi resmi + `field.dapil_target`), `20261210000003_jember_2024.sql` (DPRD Kab. Jember 7 dapil, 50 kursi + `field.dapil_target` — ketiganya sudah diterapkan ke DB), `20261210000007_sumenep_2024.sql` (Madura lengkap), `20261210000008_superadmin_provinsi.sql` (**Super Admin DPW Jatim**: 31 kab/kota baru di `ref.regency` (total 38), `field.tps_result` (real-time + foto C1 + GPS + verifikasi berjenjang), `service.program_proposal` (usulan PAC/DPC → DPW), view `report.v_forecast_2029` (51 dapil: DPR RI 3 + Provinsi 8 + Kab/Kota 40) — sudah diterapkan ke DB).
+- `app/` — **SIGAP 2029 Super Admin Provinsi (DPW Jatim)**: SPA React + Vite + Supabase (15 modul: Dashboard Provinsi, Master 38 Kab/Kota, DPT 2029 (backbone 2024, menunggu DPT KPU), Peta Politik, DPW/DPC/PAC, Tim Sukses & Saksi, Pengguna & RBAC, Program & Kegiatan, Keuangan & Serapan, Aspirasi per dapil, Usulan Program, Forecast 2029 (Sainte-Laguë), TPS Real-Time hari-H (form saksi + import CSV + roll-up), Laporan & ekspor, Pengaturan). Mode demo (localStorage) tanpa kredensial; isi `app/.env` (lihat `app/.env.example`) untuk mode live.
 
 ## Ringkasan target 2029 (inti)
 
@@ -46,6 +47,10 @@ python3 scripts/build_dpr_ri_dataset.py       # data/jatim/dpr_ri_2024.json (sum
 python3 scripts/build_kabkota_dataset.py      # data/targets_kabkota_2029.json (Madura 4/4 + Jember + Mojokerto)
 python3 scripts/build_dashboard.py            # web/index.html
 python3 -m http.server 8080 --directory web   # preview
+
+# Super Admin DPW Jatim (React SPA):
+cd app && npm install && npm run dev            # http://0.0.0.0:5173 (mode demo; isi .env untuk live)
+npm run build                                   # produksi → app/dist
 ```
 
 Catatan: `scripts/build_dpr_ri_dataset.py` mengandung tabel suara 2024 (transkripsi manual dari Wikipedia — jangan tulis ulang dari sumber lain tanpa verifikasi ke Dokumen D Hasil KPU RI). `scripts/build_kabkota_dataset.py` mengandung tabel Jember, Bangkalan, Sampang, Pamekasan & Sumenep dengan assertion Sainte-Laguë == infobox resmi.

@@ -1,0 +1,23 @@
+{
+  "name": "sigap-superadmin-jatim",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SIGAP 2029 — Super Admin Provinsi Jawa Timur (DPW PPP): master kab/kota, DPC/PAC, tim sukses, program & anggaran, aspirasi, TPS real-time, forecast 2029",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.46.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^2.13.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite": "^5.4.10"
+  }
+}
