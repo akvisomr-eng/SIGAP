@@ -26,3 +26,7 @@ create policy volunteer_signup_read_provincial on public.volunteer_signup
 revoke select, update, delete on public.volunteer_signup from anon;
 grant insert on public.volunteer_signup to anon, authenticated;
 grant select on public.volunteer_signup to authenticated;
+
+-- Cabut default-privilege bawaan platform yang tidak dipakai (TRUNCATE tidak dijaga RLS!)
+revoke truncate, references, trigger on public.volunteer_signup from anon, authenticated;
+revoke update, delete on public.volunteer_signup from authenticated;
