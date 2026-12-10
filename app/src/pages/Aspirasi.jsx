@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Kpi, Table, StatusBadge } from '../components/ui.jsx';
+import { Kpi, Table, StatusBadge, Modal, Field, notify } from '../components/ui.jsx';
 import { useTable } from '../lib/useTable.js';
 import { demoMode } from '../lib/supabase.js';
 import { ASPIRASI } from '../lib/demoData.js';
@@ -7,8 +7,10 @@ import { ASPIRASI } from '../lib/demoData.js';
 const KATEGORI = ['infrastruktur', 'kesehatan', 'ekonomi', 'pendidikan', 'sosial', 'keagamaan', 'lingkungan', 'lainnya'];
 
 export default function Aspirasi() {
-  const { rows, insert, update, error } = useTable('ticket', ASPIRASI, { schema: 'field', limit: 500 });
+  const { rows, insert, update, remove, error } = useTable('ticket', ASPIRASI, { schema: 'field', limit: 500 });
   const [form, setForm] = useState({ dapil: '', subject: '', category: 'infrastruktur' });
+  const [editing, setEditing] = useState(null);
+  const [confirmDel, setConfirmDel] = useState(null);
   const [formError, setFormError] = useState(null);
   const open = rows.filter((r) => r.status !== 'selesai').length;
   const selesai = rows.length - open;
@@ -28,6 +30,21 @@ export default function Aspirasi() {
     if (insErr) { setFormError(insErr.message || String(insErr)); return; }
     setFormError(null);
     setForm({ dapil: '', subject: '', category: 'infrastruktur' });
+    notify('Aspirasi tercatat');
+  };
+
+  const saveEdit = async () => {
+    const patch = { subject: editing.subject, category: editing.category, status: editing.status, ...(demoMode ? { dapil: editing.dapil } : {}) };
+    const { error: upErr } = await update(editing.id, patch);
+    if (upErr) { notify('Gagal update: ' + (upErr.message || upErr), 'error'); return; }
+    notify('Aspirasi diperbarui');
+    setEditing(null);
+  };
+
+  const doDelete = async () => {
+    const { error: delErr } = await remove(confirmDel.id);
+    if (delErr) notify('Gagal hapus: ' + (delErr.message || delErr), 'error'); else notify('Aspirasi dihapus', 'warn');
+    setConfirmDel(null);
   };
 
   const fmtDate = (s) => (s ? new Date(s).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
@@ -69,18 +86,31 @@ export default function Aspirasi() {
                 <td>{r.category}</td>
                 <td><StatusBadge status={r.status} /></td>
                 <td>{fmtDate(r.opened_at)}</td>
-                <td>
-                  <select value={r.status} onChange={(e) => update(r.id, { status: e.target.value })} style={{ padding: '4px 6px', fontSize: 12 }}>
-                    <option value="baru">baru</option>
-                    <option value="diproses">diproses</option>
-                    <option value="selesai">selesai</option>
-                  </select>
+                <td style={{ whiteSpace: 'nowrap' }}>
+                  <button className="btn secondary small" onClick={() => setEditing({ id: r.id, subject: r.subject || '', category: r.category || 'infrastruktur', status: r.status || 'baru', dapil: r.dapil || '' })}>Edit</button>{' '}
+                  <button className="btn danger small" onClick={() => setConfirmDel(r)}>Hapus</button>
                 </td>
               </tr>
             ))}
           </tbody>
         </Table>
       </div>
+
+      {editing && (
+        <Modal title="Edit aspirasi" onClose={() => setEditing(null)}
+          footer={<><button className="btn secondary" onClick={() => setEditing(null)}>Batal</button><button className="btn" onClick={saveEdit}>Simpan</button></>}>
+          <Field label="Dapil"><select value={editing.dapil} onChange={(e) => setEditing({ ...editing, dapil: e.target.value })}><option value="">—</option>{['JTRI-3', 'JTRI-8', 'JTRI-11', 'P-1', 'P-2', 'P-4', 'P-13', 'SM-1', 'SM-4', 'PM-3', 'SG-5', 'BK-2', 'Lainnya'].map((d) => <option key={d}>{d}</option>)}</select></Field>
+          <Field label="Kategori"><select value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })}>{KATEGORI.map((k) => <option key={k}>{k}</option>)}</select></Field>
+          <Field label="Isi aspirasi"><textarea rows="3" value={editing.subject} onChange={(e) => setEditing({ ...editing, subject: e.target.value })} /></Field>
+          <Field label="Status"><select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}><option value="baru">baru</option><option value="diproses">diproses</option><option value="selesai">selesai</option></select></Field>
+        </Modal>
+      )}
+      {confirmDel && (
+        <Modal title="Hapus aspirasi?" onClose={() => setConfirmDel(null)}
+          footer={<><button className="btn secondary" onClick={() => setConfirmDel(null)}>Batal</button><button className="btn danger" onClick={doDelete}>Hapus</button></>}>
+          <p>Hapus tiket <b>{confirmDel.ticket_no}</b> — “{confirmDel.subject}”?</p>
+        </Modal>
+      )}
     </>
   );
 }

@@ -8,12 +8,14 @@ const PPP_PARTY_ID = 17;
 const ELECTION_2029 = 2;
 
 export default function TPSRealtime() {
-  const { rows, insert, update, error } = useTable('tps_result', TPS_RESULTS, { schema: 'field', limit: 500 });
+  const { rows, insert, update, remove, error } = useTable('tps_result', TPS_RESULTS, { schema: 'field', limit: 500 });
   const [tpsOptions, setTpsOptions] = useState(TPS_MASTER);
   const [form, setForm] = useState({ tps_id: '', votes: '', photo: null, geo: null, note: '' });
   const [formMsg, setFormMsg] = useState(null);
   const [importText, setImportText] = useState('');
   const [importMsg, setImportMsg] = useState(null);
+  const [editingTps, setEditingTps] = useState(null);
+  const [confirmDel, setConfirmDel] = useState(null);
 
   useEffect(() => {
     if (demoMode) return;
@@ -154,15 +156,30 @@ export default function TPSRealtime() {
                 <td>{r.source === 'saksi_app' ? 'Saksi' : r.source === 'import_excel' ? 'Import' : r.source}</td>
                 <td>{r.entered_at ? new Date(r.entered_at).toLocaleString('id-ID') : '—'}</td>
                 <td><StatusBadge status={r.status} /></td>
-                <td>
-                  {r.status === 'pending' && <button className="btn small" onClick={() => update(r.id, { status: 'verified' })}>Verifikasi</button>}
+                <td style={{ whiteSpace: 'nowrap' }}>
+                  {r.status === 'pending' && <><button className="btn small" onClick={() => update(r.id, { status: 'verified' })}>Verifikasi</button>{' '}<button className="btn danger small" onClick={() => update(r.id, { status: 'rejected' })}>Tolak</button>{' '}<button className="btn secondary small" onClick={() => setEditingTps({ id: r.id, votes: r.votes, note: r.note || '' })}>Edit</button>{' '}<button className="btn secondary small" onClick={() => setConfirmDel(r)}>Hapus</button></>}
                   {r.status === 'verified' && <button className="btn secondary small" onClick={() => update(r.id, { status: 'disputed' })}>Sengketakan</button>}
+                  {r.status === 'disputed' && <button className="btn small" onClick={() => update(r.id, { status: 'verified' })}>Verifikasi ulang</button>}
+                  {r.status === 'rejected' && <button className="btn secondary small" onClick={() => update(r.id, { status: 'pending' })}>Tinjau ulang</button>}
                 </td>
               </tr>
             ))}
           </tbody>
         </Table>
       </div>
+      {editingTps && (
+        <Modal title="Koreksi hasil TPS (pending)" onClose={() => setEditingTps(null)}
+          footer={<><button className="btn secondary" onClick={() => setEditingTps(null)}>Batal</button><button className="btn" onClick={async () => { const { error: upErr } = await update(editingTps.id, { votes: Math.max(0, Number(editingTps.votes) || 0), note: editingTps.note }); if (upErr) { notify('Gagal: ' + (upErr.message || upErr), 'error'); } else notify('Hasil TPS dikoreksi'); setEditingTps(null); }}>Simpan</button></>}>
+          <Field label="Suara PPP (C1)"><input type="number" min="0" autoFocus value={editingTps.votes} onChange={(e) => setEditingTps({ ...editingTps, votes: e.target.value })} /></Field>
+          <Field label="Catatan koreksi"><input value={editingTps.note} onChange={(e) => setEditingTps({ ...editingTps, note: e.target.value })} placeholder="mis. salah baca C1 Plano" /></Field>
+        </Modal>
+      )}
+      {confirmDel && (
+        <Modal title="Hapus hasil TPS?" onClose={() => setConfirmDel(null)}
+          footer={<><button className="btn secondary" onClick={() => setConfirmDel(null)}>Batal</button><button className="btn danger" onClick={async () => { const { error: delErr } = await remove(confirmDel.id); if (delErr) notify('Gagal hapus: ' + (delErr.message || delErr), 'error'); else notify('Hasil TPS dihapus', 'warn'); setConfirmDel(null); }}>Hapus</button></>}>
+          <p>Hapus suara <b>{confirmDel.tps || confirmDel.tps_id}</b> ({confirmDel.votes} suara)? Hanya boleh untuk status pending.</p>
+        </Modal>
+      )}
     </>
   );
 }

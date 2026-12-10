@@ -110,3 +110,38 @@ export const TIM_SUKSES = [
   { id: 5, nama: 'A. Wafa', peran: 'Koordinator Ranting', wilayah: 'Mojokerto', tps_count: 640, status: 'Aktif' },
   { id: 6, nama: 'Lukman Hakim', peran: 'Saksi C1', wilayah: 'Jember', tps_count: 1521, status: 'Aktif' },
 ];
+
+// DPT per TPS 2029 (CONTOH — menunggu DPT resmi KPU 2029; baseline 2024)
+export const DPT_TPS_2029 = [
+  { id: 1, tps_id: 1001, code: 'BK1-C001', name: 'TPS 001 Blega 1', regency: '3526', village: 'Blega', dpt_laki: 155, dpt_perempuan: 157, source: 'baseline_2024', note: 'Contoh — impor DPT KPU 2029' },
+  { id: 2, tps_id: 1002, code: 'PM3-C002', name: 'TPS 007 Pasean 2', regency: '3528', village: 'Pasean', dpt_laki: 143, dpt_perempuan: 144, source: 'baseline_2024', note: 'Contoh' },
+  { id: 3, tps_id: 1003, code: 'SM6-C003', name: 'TPS 003 Dungkek 1', regency: '3529', village: 'Dungkek', dpt_laki: 171, dpt_perempuan: 169, source: 'baseline_2024', note: 'Contoh' },
+  { id: 4, tps_id: 1004, code: 'MJ4-C004', name: 'TPS 011 Mojosari 4', regency: '3516', village: 'Mojosari', dpt_laki: 147, dpt_perempuan: 151, source: 'baseline_2024', note: 'Contoh' },
+  { id: 5, tps_id: 1005, code: 'JE5-C005', name: 'TPS 021 Kaliwates 2', regency: '3509', village: 'Kaliwates', dpt_laki: 161, dpt_perempuan: 164, source: 'baseline_2024', note: 'Contoh' },
+  { id: 6, tps_id: 1006, code: 'SG5-C006', name: 'TPS 004 Camplong 1', regency: '3527', village: 'Camplong', dpt_laki: 138, dpt_perempuan: 141, source: 'baseline_2024', note: 'Contoh' },
+  { id: 7, tps_id: 1007, code: 'PM2-C007', name: 'TPS 008 Galis 2', regency: '3528', village: 'Galis', dpt_laki: 152, dpt_perempuan: 148, source: 'baseline_2024', note: 'Contoh' },
+  { id: 8, tps_id: 1008, code: 'SM2-C008', name: 'TPS 012 Lenteng 1', regency: '3529', village: 'Lenteng', dpt_laki: 166, dpt_perempuan: 174, source: 'baseline_2024', note: 'Contoh' },
+];
+
+// Audiens kampanye (CONTOH; telepon disamarkan; hanya kontak opt-in)
+export const AUDIENCE = [
+  { id: 1, nama: 'KH. Ahmad Fauzi', phone: '+62 81••• ••21', email: '', desa: 'Blega', dapil: 'BK4', segmen: 'Santri & pesantren', consent: true, respons: 'tinggi' },
+  { id: 2, nama: 'Siti Aminah', phone: '+62 81••• ••33', email: 'aminah@example.com', desa: 'Pasean', dapil: 'PM3', segmen: 'UMKM & pedagang', consent: true, respons: 'sedang' },
+  { id: 3, nama: 'Moh. Hosen', phone: '+62 82••• ••87', email: '', desa: 'Dungkek', dapil: 'SM6', segmen: 'Nelayan', consent: true, respons: 'rendah' },
+  { id: 4, nama: 'Dewi Lestari', phone: '+62 85••• ••45', email: 'dewi@example.com', desa: 'Kaliwates', dapil: 'JE5', segmen: 'Ibu rumah tangga', consent: true, respons: 'tinggi' },
+  { id: 5, nama: 'Rizal Fauzi', phone: '+62 81••• ••09', email: '', desa: 'Mojosari', dapil: 'MJ4', segmen: 'Pemuda & mahasiswa', consent: true, respons: 'sedang' },
+  { id: 6, nama: 'H. Subaidi', phone: '+62 81••• ••17', email: '', desa: 'Camplong', dapil: 'SG5', segmen: 'Petani & peternak', consent: true, respons: 'tinggi' },
+  { id: 7, nama: 'Rina Wati', phone: '+62 83••• ••52', email: 'rina@example.com', desa: 'Galis', dapil: 'PM3', segmen: 'UMKM & pedagang', consent: true, respons: 'sedang' },
+  { id: 8, nama: 'Abdul Malik', phone: '+62 81••• ••76', email: '', desa: 'Lenteng', dapil: 'SM2', segmen: 'Santri & pesantren', consent: true, respons: 'tinggi' },
+  { id: 9, nama: 'Fitri Handayani', phone: '+62 85••• ••08', email: 'fitri@example.com', desa: 'Bluto', dapil: 'SM5', segmen: 'Pemuda & mahasiswa', consent: true, respons: 'rendah' },
+  { id: 10, nama: 'Slamet Riyadi', phone: '+62 82••• ••64', email: '', desa: 'Gapura', dapil: 'SM6', segmen: 'Nelayan', consent: true, respons: 'sedang' },
+  { id: 11, nama: 'Lutfia Zahra', phone: '+62 81••• ••90', email: 'lutfia@example.com', desa: 'Blega', dapil: 'BK4', segmen: 'Kader & saksi', consent: true, respons: 'tinggi' },
+  { id: 12, nama: 'Bagus Setiawan', phone: '+62 83••• ••12', email: '', desa: 'Sumberasih', dapil: 'PRB1', segmen: 'Buruh', consent: true, respons: 'sedang' },
+];
+
+// Insiden lapangan (CONTOH; ai_brief terisi oleh Analisator saat disimpan di demo/live)
+export const INCIDENTS = [
+  { id: 1, reported_by_name: 'Lukman Hakim', regency_id: 3527, village: 'Camplong', category: 'money_politics', severity: 'kritis', description: 'Pembagian amplop ±50 ribu + kaos PPP di sela pengajian dekat posko relawan lawan; dilaporkan warga & saksi kami lihat langsung.', status: 'eskalasi_bawaslu', created_at: '2026-12-08T10:15:00Z', ai_brief: 'Tatalaksana REG-001: amankan bukti, 2 saksi netral, lapor Bawaslu Sampang ≤2 jam, eskalasi DPW.' },
+  { id: 2, reported_by_name: 'Siti Aminah', regency_id: 3529, village: 'Dungkek', category: 'perusakan_apk', severity: 'sedang', description: '7 baliho PPP di depan warung dirusak malam 9 Desember; saksi melihat sepeda motor tanpa plat.', status: 'ditangani', created_at: '2026-12-09T06:40:00Z', ai_brief: 'REG-003/REG-016: foto + 2 saksi + lapor Polsek Dungkek + rekap kerugian ke pembukuan.' },
+  { id: 3, reported_by_name: 'A. Wafa', regency_id: 3516, village: 'Mojosari', category: 'dokumen_c1_tidak_cocok', severity: 'tinggi', description: 'Simulasi coklit: saksi menemukan 14 nama tidak cocok antara DPT desa dan data TPS (beda RT/RW).', status: 'baru', created_at: '2026-12-10T08:05:00Z', ai_brief: 'REG-006: A.DP/A.Tb ke Pantarlih→PPD→KPU Mojokerto; update DPT sebelum HM; koordinasi KPU+Bawaslu.' },
+];

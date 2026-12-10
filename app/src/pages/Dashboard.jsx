@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
 import { Kpi, ProgressBar, StatusBadge, Table } from '../components/ui.jsx';
 import { KABKOTA, PROGRAMS, TOTAL_BUDGET, TOTAL_SPENT, TPS_RESULTS, ASPIRASI, PROPOSALS, kabkotaTargets, fmt, miliarShort } from '../lib/demoData.js';
+import { runAllAgents, generateDailyBrief } from '../lib/ai/agents.js';
 
 export default function Dashboard() {
   const t = kabkotaTargets.totals;
@@ -14,6 +15,9 @@ export default function Dashboard() {
   const dpcVerified = KABKOTA.filter((k) => k.dpc === 'Terverifikasi').length;
   const pacTotal = KABKOTA.reduce((a, k) => a + k.pac, 0);
   const spentPct = (TOTAL_SPENT / TOTAL_BUDGET) * 100;
+  const allFindings = runAllAgents();
+  const critAi = allFindings.flatMap((x) => x.findings).filter((f) => f.severity === 'crit').length;
+  const topActions = generateDailyBrief(allFindings).slice(0, 3);
 
   const byRegion = useMemo(() => {
     const regions = {};
@@ -29,6 +33,18 @@ export default function Dashboard() {
     <>
       <div className="alert info">
         <b>Ruang perintah DPW PPP Jawa Timur 2029.</b> Super Admin = Provinsi; seluruh dashboard kab/kota <b>diturunkan &amp; terintegrasi real-time</b> dari sini (PR #1 belum di-merge per keputusan Anda).
+      </div>
+
+      <div className="panel" style={{ borderColor: '#7f1d1d' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <div>
+            <h2 style={{ margin: 0, border: 0, padding: 0 }}>🤖 War Room Analisator — {critAi} temuan kritis hari ini</h2>
+            <ol className="small" style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.7 }}>
+              {topActions.map((a, i) => <li key={i}><b>{a.severity === 'crit' ? '🔴' : '🟡'}</b> {a.title}</li>)}
+            </ol>
+          </div>
+          <Link className="btn" to="/ai">Buka War Room →</Link>
+        </div>
       </div>
 
       <div className="kpis">

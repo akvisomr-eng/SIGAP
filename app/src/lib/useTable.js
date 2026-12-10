@@ -57,5 +57,16 @@ export function useTable(name, demoData, opts = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, opts.schema]);
 
-  return { rows, loading, error, insert, update, demoMode };
+  const remove = useCallback(async (id) => {
+    if (demoMode) {
+      setRows((prev) => { const next = prev.filter((r) => r.id !== id); persistDemo(next); return next; });
+      return { error: null };
+    }
+    const target = opts.schema ? schemaTable(opts.schema, name) : supabase.from(name);
+    const { error } = await target.delete().eq('id', id);
+    return { error };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name, opts.schema]);
+
+  return { rows, loading, error, insert, update, remove, demoMode };
 }
