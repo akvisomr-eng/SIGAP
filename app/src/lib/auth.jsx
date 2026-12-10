@@ -38,16 +38,22 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (demoMode) { setLoading(false); return; }
+    let alive = true;
+    // Muat peran DULU, baru buka gerbang — mencegah layar "Belum Ada Akses"
+    // tampil sesaat (atau menetap) saat query role_assignment belum selesai.
+    const apply = async (userId) => {
+      setLoading(true);
+      try { await loadRole(userId); } finally { if (alive) setLoading(false); }
+    };
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
-      loadRole(data.session?.user?.id);
-      setLoading(false);
+      apply(data.session?.user?.id);
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession);
-      loadRole(newSession?.user?.id);
+      apply(newSession?.user?.id);
     });
-    return () => sub?.subscription?.unsubscribe();
+    return () => { alive = false; sub?.subscription?.unsubscribe(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
