@@ -98,6 +98,22 @@ TARGET_SEATS = {
 GROWTH = 0.05      # pertumbuhan total suara sah 2024->2029
 MARGIN = 0.12      # margin aman di atas suara minimal
 
+# Estimasi jumlah TPS per dapil (estimasi; TPS riil belum masuk DB).
+# Sumber: Disway Mojokerto 20 Sep 2024 (Kab 845.926 pemilih / 1.618 TPS),
+#         beritajatim.com 23 Nov 2024 (Kota 105.313 pemilih / 394 TPS, Pemilu 2024).
+KAB_TOTAL_TPS = 1618
+KOTA_TOTAL_TPS = 394
+KAB_VALID_SUM = 149314 + 112758 + 138142 + 160802 + 141153   # 702.169
+KOTA_VALID_SUM = 37508 + 23768 + 26540                       # 87.816
+
+
+def est_tps(code, total_valid):
+    if code.startswith("MJ"):
+        return round(total_valid / KAB_VALID_SUM * KAB_TOTAL_TPS)
+    if code.startswith("KM"):
+        return round(total_valid / KOTA_VALID_SUM * KOTA_TOTAL_TPS)
+    return None  # JTM8/JTM10 lintas kabupaten, tidak dipecah
+
 
 def sainte_lague(votes: dict, seats: int):
     """Alokasi Sainte-Lague. Return (seats_won dict, quotients list terurut)."""
@@ -204,6 +220,7 @@ def main():
             "last_seat_2024": {"party": last_seat[0], "seat_no": last_seat[1], "quotient": round(last_seat[2], 1)} if last_seat else None,
             "status": status,
             "note": d.get("note", ""),
+            "est_tps": est_tps(code, d["total_valid"]),
             "votes_2024": votes,
         })
 

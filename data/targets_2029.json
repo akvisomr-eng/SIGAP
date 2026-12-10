@@ -32,6 +32,7 @@
       },
       "status": "PERTAHANKAN",
       "note": "",
+      "est_tps": 344,
       "votes_2024": {
         "PKB": 24170,
         "Demokrat": 22762,
@@ -79,6 +80,7 @@
       },
       "status": "PERTAHANKAN",
       "note": "",
+      "est_tps": 260,
       "votes_2024": {
         "NasDem": 22393,
         "PKB": 16268,
@@ -126,6 +128,7 @@
       },
       "status": "PERTAHANKAN",
       "note": "",
+      "est_tps": 318,
       "votes_2024": {
         "PKB": 25869,
         "NasDem": 18374,
@@ -173,6 +176,7 @@
       },
       "status": "REBUT",
       "note": "",
+      "est_tps": 371,
       "votes_2024": {
         "PKB": 34975,
         "NasDem": 34789,
@@ -220,6 +224,7 @@
       },
       "status": "NAIK",
       "note": "",
+      "est_tps": 325,
       "votes_2024": {
         "PKB": 23224,
         "PDIP": 20369,
@@ -267,6 +272,7 @@
       },
       "status": "REBUT",
       "note": "",
+      "est_tps": 168,
       "votes_2024": {
         "PDIP": 10399,
         "PKB": 5442,
@@ -314,6 +320,7 @@
       },
       "status": "REBUT",
       "note": "",
+      "est_tps": 107,
       "votes_2024": {
         "Golkar": 4294,
         "PKB": 3266,
@@ -361,6 +368,7 @@
       },
       "status": "NAIK",
       "note": "",
+      "est_tps": 119,
       "votes_2024": {
         "Demokrat": 4455,
         "NasDem": 4372,
@@ -408,6 +416,7 @@
       },
       "status": "REBUT",
       "note": "Sumber: Wikipedia DPRD Jatim / Model D Hasil Provinsi Jatim. Wilayah: Kab. Mojokerto, Kab. Jombang, Kota Mojokerto.",
+      "est_tps": null,
       "votes_2024": {
         "PKB": 277670,
         "Gerindra": 255755,
@@ -455,6 +464,7 @@
       },
       "status": "REBUT",
       "note": "DB hanya memuat 9 partai; partai kecil lain tidak dihitung. Kursi PPP 2024 hangus karena gagal PT 4% nasional.",
+      "est_tps": null,
       "votes_2024": {
         "PKB": 522993,
         "PDIP": 327921,

@@ -28,3 +28,19 @@ Total: 239,286 suara (5 kursi) → target 311,888 suara (12 kursi), gap +72,602.
 - **KM3**: minimal 4,884 suara untuk 2 kursi (skenario 2029); kuotien kursi berikutnya 2024 = 1,394.0; kursi terakhir 2024: PDIP kuotien 1,550.0. 
 - **JTM10**: minimal 89,515 suara untuk 1 kursi (skenario 2029); kuotien kursi berikutnya 2024 = 69,901.0; kursi terakhir 2024: Gerindra kuotien 85,251.7. Sumber: Wikipedia DPRD Jatim / Model D Hasil Provinsi Jatim. Wilayah: Kab. Mojokerto, Kab. Jombang, Kota Mojokerto.
 - **JTM8**: minimal 122,382 suara untuk 1 kursi (skenario 2029); kuotien kursi berikutnya 2024 = 116,554.0; kursi terakhir 2024: PPP kuotien 116,554.0. DB hanya memuat 9 partai; partai kecil lain tidak dihitung. Kursi PPP 2024 hangus karena gagal PT 4% nasional.
+
+## Estimasi jumlah TPS per dapil (Pemilu 2024)
+Sumber: Kab. Mojokerto 1.618 TPS / 845.926 pemilih (Disway Mojokerto 20 Sep 2024); Kota Mojokerto 394 TPS / 105.313 pemilih (beritajatim.com 23 Nov 2024). Estimasi TPS per dapil = proporsional terhadap suara sah. TPS riil menunggu import DPT.
+
+| Dapil | Est. TPS | Target 2029 | Per TPS |
+|---|---|---|---|
+| MJ1 | ≈344 | 10,026 | ≈29 suara/TPS |
+| MJ2 | ≈260 | 12,245 | ≈47 suara/TPS |
+| MJ3 | ≈318 | 10,507 | ≈33 suara/TPS |
+| MJ4 | ≈371 | 8,183 | ≈22 suara/TPS |
+| MJ5 | ≈325 | 23,955 | ≈74 suara/TPS |
+| KM1 | ≈168 | 2,134 | ≈13 suara/TPS |
+| KM2 | ≈107 | 2,043 | ≈19 suara/TPS |
+| KM3 | ≈119 | 5,470 | ≈46 suara/TPS |
+| JTM10 | — | 100,257 | — (lintas wilayah) |
+| JTM8 | — | 137,068 | — (lintas wilayah) |

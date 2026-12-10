@@ -97,7 +97,7 @@
 
 ## Risiko & mitigasi
 
-- **PT 4% nasional gagal lagi** → JTM8 hangus. Mitigasi: target nasional, bukan hanya dapil.
+- **PT 2029 belum final** (MK 116/PUU-XXI/2023: 4% tidak boleh diberlakukan lagi tanpa revisi UU; koalisi usul 5%, PPP usul 2,5%; lihat `docs/PARLIAMENTARY_THRESHOLD_2029.md`) → JTM8 hangus jika gagal PT. Mitigasi: target nasional, bukan hanya dapil; advokasi publik PT lebih rendah. Catatan: PT **tidak** berlaku untuk DPRD kab/kota & provinsi.
 - **PKB & NasDem dominan di MJ4/MJ5** → jangan tabrak; rebut pemilih kecil, muda, dan pemilih kecewa.
 - **KM2 dari nol** → jangan sebar sumber daya; fokus 5–7 TPS basis.
-- **Data TPS belum ada** → target masih level dapil; pecah ke TPS setelah import DPT.
+- **Data TPS belum ada** → target masih level dapil; estimasi TPS di `docs/TARGET_2029.md`; pecah ke TPS via `scripts/allocate_tps_targets.py` setelah import DPT (`docs/IMPORT_TPS.md`).

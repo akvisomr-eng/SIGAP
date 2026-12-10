@@ -4,12 +4,16 @@ Dashboard & data pemenangan PPP untuk Mojokerto (Kab./Kota) + JTM10 (DPRD Provin
 
 ## Isi repo
 
-- `web/index.html` — dashboard interaktif (target per dapil, filter status, Sainte-Laguë detail). Buka langsung di browser.
+- `web/index.html` — dashboard interaktif (dibangun dari `web/template.html` + `data/targets_2029.json` via `scripts/build_dashboard.py`): filter status dapil, grafik 2024 vs target, export CSV, estimasi TPS. Buka langsung di browser.
 - `data/targets_2029.json` — data target 2029 per dapil (dipakai dashboard).
-- `docs/TARGET_2029.md` — ringkasan target per dapil.
+- `docs/TARGET_2029.md` — ringkasan target per dapil + estimasi TPS.
 - `docs/STRATEGI_PPP_MOJOKERTO_2029.md` — strategi detail per dapil, timeline, risiko.
-- `scripts/calculate_targets.py` — skrip Sainte-Laguë yang menghasilkan target 2029 dari baseline 2024.
-- `supabase/migrations/20261210000000_dapil_target.sql` — DDL + seed target dapil, hasil JTM10 2024, struktur DPW/DPC/PAC (21 PAC).
+- `docs/PARLIAMENTARY_THRESHOLD_2029.md` — aturan PT 2029 (MK 116/PUU-XXI/2023) & implikasinya.
+- `docs/IMPORT_TPS.md` — cara import master TPS/DPT dan memecah target per TPS.
+- `scripts/calculate_targets.py` — Sainte-Laguë + estimasi TPS.
+- `scripts/allocate_tps_targets.py` — pecah target dapil → per TPS (dry-run/SQL).
+- `scripts/build_dashboard.py` — generate `web/index.html`.
+- `supabase/migrations/20261210000000_dapil_target.sql` — DDL field.dapil_target + seed target, JTM10 2024, struktur DPW/DPC/PAC.
 
 ## Sumber data
 
