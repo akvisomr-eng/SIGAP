@@ -15,6 +15,7 @@ class ErrorBoundary extends React.Component {
           <h1 style={{ color: '#f87171' }}>Terjadi kesalahan pada aplikasi</h1>
           <pre style={{ whiteSpace: 'pre-wrap', background: '#141f36', padding: 16, borderRadius: 8 }}>{String(this.state.error)}</pre>
           <button style={{ background: '#0ea5e9', border: 0, borderRadius: 8, padding: '10px 16px', fontWeight: 700, cursor: 'pointer' }} onClick={() => { this.setState({ error: null }); window.location.hash = '#/'; window.location.reload(); }}>Muat ulang aplikasi</button>
+          <p style={{ color: '#4b5b7d', fontSize: 10, marginTop: 12 }}>build {typeof __APP_BUILD__ !== 'undefined' ? __APP_BUILD__ : 'dev'}</p>
         </div>
       );
     }

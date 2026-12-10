@@ -31,6 +31,7 @@ export default function RequireRole({ allow, children }) {
           Peran (super admin provinsi, kordinator DPC/PAC, saksi TPS, dll.) <b>hanya bisa diberikan oleh Admin Provinsi</b> melalui menu <i>Pengguna &amp; Peran</i> — tidak diberikan otomatis saat daftar. Hubungi Admin DPW PPP Jawa Timur untuk penetapan peran, lalu muat ulang halaman ini.
         </p>
         <button onClick={signOut} style={{ background: '#22c55e', color: '#04120c', border: 0, borderRadius: 12, padding: '12px 28px', fontSize: 14, fontWeight: 800, cursor: 'pointer' }}>Keluar</button>
+        <p style={{ color: '#4b5b7d', fontSize: 10, margin: '14px 0 0' }}>build {typeof __APP_BUILD__ !== 'undefined' ? __APP_BUILD__ : 'dev'}</p>
       </div>
     </div>
   );
