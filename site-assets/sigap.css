@@ -1,0 +1,99 @@
+/* Bersama PPP — DPW PPP Jawa Timur
+   Override & ekstensi di atas template "Agency" (Start Bootstrap, MIT).
+   Agency = vendor file (jangan diedit): site-assets/vendor/agency/css/styles.css
+   Berkas ini sendiri: karya asli DPW PPP Jawa Timur. */
+
+/* ——— Palet PPP (hijau + emas) ——— */
+:root{
+  --ppp-green:#0f7a3d;
+  --ppp-green-deep:#0b4a26;
+  --ppp-green-ink:#062a16;
+  --ppp-gold:#ffc800;
+  --ppp-paper:#ffffff;
+}
+
+/* ——— Hierarki hijau ——— */
+.btn-primary,
+.btn-primary:focus{
+  color:#fff !important;
+  background-color:var(--ppp-green) !important;
+  border-color:var(--ppp-green) !important;
+  box-shadow:0 4px 0 var(--ppp-green-deep) !important;
+}
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary.active,
+.btn-primary:not(:disabled):not(.disabled):active{
+  color:#fff !important;
+  background-color:#128a46 !important;
+  border-color:#128a46 !important;
+  box-shadow:0 2px 0 var(--ppp-green-deep) !important;
+  transform:translateY(2px);
+}
+.btn-outline-success{ color:var(--ppp-green-deep) !important; border:2px solid var(--ppp-green) !important; }
+.btn-outline-success:hover{ background:var(--ppp-green) !important; color:#fff !important; border-color:var(--ppp-green) !important; }
+.text-primary{ color:var(--ppp-green) !important; }
+a{ color:var(--ppp-green-deep); }
+
+/* ——— Masthead: foto + overlay hijau tua ——— */
+header.masthead{
+  background-image:linear-gradient(rgba(6,42,22,.82), rgba(6,42,22,.68)), url("../img/hero.jpg") !important;
+  background-position:center 30% !important;
+}
+.masthead-kicker{ font-family:"Roboto Slab",serif; font-style:italic; color:var(--ppp-gold); letter-spacing:.18em; text-transform:uppercase; font-size:.8rem; margin-bottom:1rem; }
+.masthead-sub{ color:#e8f3ec; margin-top:1.2rem; font-size:1.05rem; max-width:56ch; margin-left:auto; margin-right:auto; }
+.masthead-note{ color:#9fc7ae; font-size:.68rem; margin-top:1.4rem; }
+
+/* ——— Navbar: hijau saat scroll ——— */
+#mainNav.navbar-shrink{ background-color:var(--ppp-green-deep) !important; }
+#mainNav .navbar-brand{ color:#fff !important; font-weight:800; letter-spacing:.06em; font-family:"Montserrat",sans-serif; }
+#mainNav .navbar-brand .brand-star{ color:var(--ppp-gold); margin-right:.35rem; }
+
+/* ——— Pilar: ikon SVG dalam lingkaran hijau ——— */
+.pilar-ico{ width:88px;height:88px;border-radius:50%;background:var(--ppp-green);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;border:4px solid #e9ecef; }
+.pilar-ico svg{ width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+
+/* ——— Galeri: hover hijau + badge ilustrasi ——— */
+.portfolio-hover{ background:rgba(11,74,38,.82) !important; }
+.portfolio-caption-heading{ font-size:1rem !important; }
+.portfolio-caption-subheading{ font-size:.75rem !important; }
+.tag-illustrasi{ font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:#6c757d; }
+
+/* ——— Timeline: lencana tahun ——— */
+.timeline > li .timeline-image{ background-color:var(--ppp-green) !important; font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.05rem !important; line-height:80px; color:#fff !important; }
+.timeline > li:last-child .timeline-image{ background-color:var(--ppp-gold) !important; color:#212529 !important; }
+
+/* ——— Video kami ——— */
+.video-tile{ display:block; position:relative; border:1px solid #e0e4e0; background:#f8f9fa; text-decoration:none; color:inherit; transition:transform .2s ease, box-shadow .2s ease; height:100%; }
+.video-tile:hover{ transform:translateY(-4px); box-shadow:0 18px 44px rgba(6,42,22,.22); color:inherit; }
+.video-thumb{ position:relative; overflow:hidden; aspect-ratio:16/10; }
+.video-thumb img{ width:100%;height:100%;object-fit:cover;display:block; }
+.play-badge{ position:absolute; left:.75rem; bottom:.75rem; width:46px;height:46px;border-radius:50%;background:#ffc800;color:#212529;display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:3px solid #fff; }
+.video-meta{ padding:.75rem .85rem 1rem; }
+.video-meta b{ display:block; font-size:.92rem; }
+.video-meta small{ color:#6c757d; font-size:.7rem; }
+.video-placeholder{ border:2px dashed #b9c6bd; background:#f4faf5; padding:1.4rem 1.2rem; height:100%; display:flex;flex-direction:column;justify-content:center;gap:.35rem; color:#33473b; }
+.vp-ico{ font-size:1.4rem; }
+
+/* ——— Indeks berita ——— */
+.news-index{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid #dee2e6; }
+@media(max-width:767px){ .news-index{ grid-template-columns:1fr; } }
+.news-index a{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.85rem .2rem; border-bottom:1px solid #dee2e6; text-decoration:none; color:#212529; }
+.news-index a b{ font-family:"Montserrat",sans-serif; font-size:.95rem; }
+.news-index a small{ display:block; color:#6c757d; font-size:.7rem; }
+.news-index a span{ color:var(--ppp-green); }
+.news-index a:hover b{ color:var(--ppp-green-deep); }
+
+/* ——— Footer & bar bawah ——— */
+.footer{ background-color:var(--ppp-green-ink) !important; color:#b9cfc2 !important; }
+.footer a{ color:#e9f4ec; text-decoration:none; }
+.footer a:hover{ color:#ffc800; }
+.copyright{ background-color:#04180d !important; color:#8fb39f !important; font-size:.78rem; }
+.copyright a{ color:#cfe6d6; }
+
+/* ——— Form relawan ——— */
+.relawan-card{ background:#f8f9fa; border:1px solid #e9ecef; border-top:4px solid var(--ppp-green); padding:1.4rem; }
+.relawan-side h3{ font-family:"Montserrat",sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.02em; }
+.form-success-note{ background:#e8f6ee; border:1px solid #bfe3cd; color:#0b4a26; padding:1rem; }
+.form-error-note{ background:#fbe9e4; border:1px solid #ecc0b3; color:#8c2f1b; padding:.75rem; }
+.consent-note{ font-size:.72rem; color:#6c757d; }
