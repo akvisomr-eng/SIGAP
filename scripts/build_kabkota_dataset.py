@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Bangun data kab/kota se-Jawa Timur (pilot: Mojokerto + Jember).
+
+Sumber Jember: KPU via Wikipedia, 'Dewan Perwakilan Rakyat Daerah Kabupaten Jember'
+(tabel Hasil pemilihan umum 2024), akses 2026-12-10 — Sainte-Laguë recompute = 50 kursi = infobox resmi.
+Mojokerto: diambil dari data/targets_2029.json (MJ*/KM* saja; JTM10/JTRI8 tetap di level masing-masing).
+
+Output:
+  - data/jatim/jember_2024.json       (baseline 2024 per dapil, 18 partai)
+  - data/targets_kabkota_2029.json    (gabungan MJ*/KM*/JE*, dipakai dashboard tab kab/kota)
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GROWTH, MARGIN = 0.05, 0.12
+PARTIES = ["PKB","Gerindra","PDIP","Golkar","NasDem","Buruh","Gelora","PKS","PKN","Hanura","Garuda","PAN","PBB","Demokrat","PSI","Perindo","PPP","Ummat"]
+# code, wilayah, kursi, votes (18 partai, urutan PARTIES)
+JEMBER = {
+ "JE1": ("Ajung, Kaliwates, Sumbersari, Pakusari", 7, [29284,53663,29621,16004,12746,933,1389,13414,380,516,441,8678,302,12672,5445,3534,10263,1375,200660]),
+ "JE2": ("Rambipuji, Panti, Sukorambi, Patrang, Arjasa", 7, [30213,25217,36719,18644,23946,464,1585,10315,149,675,447,10062,367,3256,2459,4196,10975,764,180453]),
+ "JE3": ("Jelbuk, Kalisat, Ledokombo, Sukowono, Sumberjambe", 6, [32958,32870,24571,9795,15424,530,668,22084,96,455,246,3141,385,3877,2097,8639,14219,611,172666]),
+ "JE4": ("Tempurejo, Mumbulsari, Mayang, Silo", 6, [31175,28706,20889,18110,12435,911,618,17467,55,755,212,8307,353,5148,2023,4559,13711,459,165893]),
+ "JE5": ("Balung, Wuluhan, Ambulu, Jenggawah", 8, [42584,44289,28989,23312,17116,720,744,18918,155,1202,277,16488,578,11387,2996,3131,9166,1018,223070]),
+ "JE6": ("Jombang, Kencong, Gumukmas, Puger", 7, [28651,25520,23396,21489,34001,480,910,12642,59,289,286,3673,270,1843,2037,5268,13933,892,175639]),
+ "JE7": ("Sumberbaru, Umbulsari, Tanggul, Semboro, Bangsalsari", 9, [41260,50785,31784,19263,30493,539,1444,16400,552,510,551,11551,517,3849,2974,8827,22852,421,244572]),
+}
+JMBER_SEATS_INFOBOX = {"PKB": 8, "Gerindra": 10, "PDIP": 8, "Golkar": 6, "NasDem": 6, "PKS": 6, "PPP": 5, "PAN": 1}  # 50 kursi resmi
+
+def sl(votes, seats):
+    won = {p: 0 for p in votes}
+    for _ in range(seats):
+        bp, bq = None, -1
+        for p, v in votes.items():
+            q = v / (2*won[p] + 1)
+            if q > bq: bq, bp = q, p
+        won[bp] += 1
+    return won
+
+def min_votes(votes, seats, want, party="PPP"):
+    if sl(votes, seats).get(party, 0) >= want: return votes[party]
+    lo, hi = votes[party], votes[party] * 4 + 30000
+    while True:
+        t = dict(votes); t[party] = hi
+        if sl(t, seats).get(party, 0) >= want: break
+        hi = int(hi * 1.4) + 5000
+    while lo < hi:
+        mid = (lo + hi) // 2
+        t = dict(votes); t[party] = mid
+        if sl(t, seats).get(party, 0) >= want: hi = mid
+        else: lo = mid + 1
+    return lo
+
+# --- Jember baseline + validasi ---
+jember_rows, tot_sanity = [], {"total": 0}
+for code, (wilayah, seats, row) in JEMBER.items():
+    votes = dict(zip(PARTIES, row[:-1]))
+    s = sum(votes.values())
+    assert s == row[-1], f"{code}: {s} != {row[-1]}"
+    won = sl(votes, seats)
+    tot_sanity["total"] += s
+    jember_rows.append({"code": code, "wilayah": wilayah, "seats": seats, "total_valid": row[-1],
+                        "votes": votes, "seats_2024_recompute": won})
+assert tot_sanity["total"] == 1362953
+agg = {p: 0 for p in PARTIES}
+for r in jember_rows:
+    for p in PARTIES: agg[p] += r["seats_2024_recompute"][p] if isinstance(r["seats_2024_recompute"], dict) else r["seats_2024_recompute"].get(p, 0)
+# seats_2024_recompute already dict
+recomp = {p: 0 for p in PARTIES}
+for r in jember_rows:
+    for p, n in r["seats_2024_recompute"].items(): recomp[p] += n
+assert {p: n for p, n in recomp.items() if n} == JMBER_SEATS_INFOBOX, f"Sainte-Laguë != infobox: { {p:n for p,n in recomp.items() if n} }"
+print("validasi Sainte-Laguë Jember == infobox resmi (50 kursi) ✓")
+
+(ROOT / "data/jatim/jember_2024.json").write_text(json.dumps(
+    {"source": "KPU via Wikipedia (DPRD Kabupaten Jember, tabel Hasil pemilihan umum 2024; sumber SK KPU Kabupaten Jember 836/2024 & 914/2024), akses 2026-12-10",
+     "election_id": 1, "body_level": "dprd_kabkota", "regency": "Kabupaten Jember", "regency_id": 3509,
+     "dapil": [{**r, "name": f"Jember {r['code'][2:]}", "seats_2024_recompute": {p: n for p, n in r["seats_2024_recompute"].items() if n}} for r in jember_rows]},
+    indent=2, ensure_ascii=False))
+
+# --- Targets 2029 ---
+def target_row(code, name, regency, body_level, seats, total_valid, votes, ppp_seats_2024, target_seats=1, est_tps=None, extra=None):
+    v29 = {p: round(v * (1 + GROWTH)) for p, v in votes.items()}
+    total29 = round(total_valid * (1 + GROWTH))
+    mv = min_votes(v29, seats, target_seats)
+    tv = round(mv * (1 + MARGIN))
+    ppp2024 = votes["PPP"]
+    status = "PERTAHANKAN" if ppp_seats_2024 >= 1 and target_seats <= ppp_seats_2024 else ("NAIK" if ppp_seats_2024 >= 1 else "REBUT")
+    row = {"code": code, "name": name, "regency": regency, "body_level": body_level,
+           "seats": seats, "total_valid_2024": total_valid, "total_valid_2029_est": total29,
+           "ppp_votes_2024": ppp2024, "ppp_share_2024_pct": round(ppp2024 / total_valid * 100, 2),
+           "ppp_seats_2024": ppp_seats_2024, "target_seats_2029": target_seats,
+           "min_votes_for_target_2029": mv, "target_votes_2029": tv,
+           "target_share_2029_pct": round(tv / total29 * 100, 2),
+           "gap_votes": tv - ppp2024, "status": status,
+           "est_tps": est_tps, "votes_2024": votes}
+    if extra: row.update(extra)
+    return row
+
+combined = []
+mojo = json.loads((ROOT / "data/targets_2029.json").read_text())
+for r in mojo["dapil"]:
+    if r["code"].startswith("MJ"):
+        r = {**r, "regency": "Kab. Mojokerto"}; combined.append(r)
+    elif r["code"].startswith("KM"):
+        r = {**r, "regency": "Kota Mojokerto"}; combined.append(r)
+    # JTM10 & JTRI8 sengaja tidak digandakan — lihat tab Provinsi & DPR RI
+
+je_targets = []
+for r in jember_rows:
+    code = r["code"]; votes = r["votes"]
+    won = r["seats_2024_recompute"]
+    ppp_cur = won.get("PPP", 0)
+    je_targets.append(target_row(code, f"Jember {code[2:]}", "Kab. Jember", "dprd_kabkota", r["seats"],
+                                 r["total_valid"], votes, ppp_cur, 1, None,
+                                 {"wilayah": r["wilayah"]}))
+combined += je_targets
+
+tot = {
+ "ppp_votes_2024": sum(r["ppp_votes_2024"] for r in combined),
+ "ppp_seats_2024": sum(r["ppp_seats_2024"] for r in combined),
+ "target_votes_2029": sum(r["target_votes_2029"] for r in combined),
+ "target_seats_2029": sum(r["target_seats_2029"] for r in combined),
+ "gap_votes": sum(r["gap_votes"] for r in combined),
+}
+out = {"generated": "2026-12-10", "method": "Sainte-Lague (kab/kota: tanpa PT)",
+       "assumptions": {"growth_total_valid": GROWTH, "safety_margin": MARGIN},
+       "note": "Mojokerto (MJ*/KM*) dari data/targets_2029.json; Jember dari data/jatim/jember_2024.json. JTM10/JTRI8 tidak digandakan di sini.",
+       "totals": tot, "dapil": combined}
+(ROOT / "data/targets_kabkota_2029.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
+print(json.dumps(tot, indent=2))
+for r in combined:
+    print(f"{r['code']:4} {r['regency']:15} 2024 {r['ppp_votes_2024']:>7,} ({r['ppp_share_2024_pct']:>5.2f}%, {r['ppp_seats_2024']} kursi) -> target {r['target_votes_2029']:>7,} ({r['target_seats_2029']} k) [{r['status']}]")

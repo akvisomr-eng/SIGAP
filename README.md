@@ -4,12 +4,15 @@ Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR 
 
 ## Isi repo
 
-- `web/index.html` — dashboard (di-generate dari `web/template.html` + data targets): tab **DPR RI se-Jatim (11 dapil)**, **DPRD Provinsi Jatim (14 dapil)**, dan **Mojokerto kab/kota (pilot)**; filter status, grafik 2024 vs target, export CSV, estimasi TPS (Mojokerto).
+- `web/index.html` — dashboard (di-generate dari `web/template.html` + data targets): tab **DPR RI se-Jatim (11 dapil)**, **DPRD Provinsi Jatim (14 dapil)**, dan **DPRD Kab/Kota (Mojokerto + Jember, filter wilayah)**; filter status, grafik 2024 vs target, export CSV, estimasi TPS (Mojokerto).
 - `data/jatim/dprd_provinsi_2024.json` — suara per partai/dapil DPRD Provinsi 2024 (sumber KPU via Wikipedia) — Sainte-Laguë recompute = 4 kursi PPP 2024 = hasil resmi.
 - `data/targets_dprd_provinsi_2029.json` — target PPP 2029 provinsi (7 kursi inti, gap +174.911; stretch 8 kursi).
 - `docs/TARGET_DPRD_PROVINSI_2029.md` — target & prioritas dapil provinsi.
 - `docs/STRATEGI_DPW_JATIM_2029.md` — strategi eksekutif se-Jawa Timur.
-- `docs/JATIM_SCOPE.md` — tracker cakupan data (provinsi ✅, DPR RI ✅ 11/11, kab/kota 1/38 ⚠️).
+- `docs/JATIM_SCOPE.md` — tracker cakupan data (provinsi ✅, DPR RI ✅ 11/11, kab/kota 2/38 ⚠️ — Mojokerto pilot + Jember).
+- `data/jatim/jember_2024.json` — suara per partai/dapil DPRD Kab. Jember 2024 (sumber KPU via Wikipedia/SK KPU Jember 836/2024) — Sainte-Laguë recompute = 50 kursi = infobox resmi.
+- `data/targets_kabkota_2029.json` — target gabungan kab/kota (Mojokerto + Jember, 17 kursi; Σ gap +47.979).
+- `docs/TARGET_JEMBER_2029.md` — target & validasi Sainte-Laguë Jember.
 - `data/jatim/dpr_ri_2024.json` — suara per partai/dapil DPR RI 2024 (sumber KPU via Wikipedia) — Sainte-Laguë recompute = 3 kursi potensial PPP = persis 3 kursi hangus PT.
 - `data/targets_dpr_ri_2029.json` — target PPP 2029 DPR RI (3 kursi REBUT: JTRI3/JTRI8/JTRI11, gap +119.369; hanya bermakna jika PT lolos).
 - `docs/TARGET_DPR_RI_2029.md` — target & validasi Sainte-Laguë DPR RI se-Jawa Timur.
@@ -17,7 +20,7 @@ Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR 
 - `docs/PARLIAMENTARY_THRESHOLD_2029.md` — aturan PT 2029 (MK 116/PUU-XXI/2023; PPP usul 2,5%; berlaku hanya untuk DPR RI).
 - `docs/IMPORT_TPS.md`, `scripts/allocate_tps_targets.py` — pemecahan target dapil → per TPS.
 - `scripts/calculate_targets.py` (Mojokerto + JTRI8/JTM10), `scripts/calculate_targets_provinsi.py`, `scripts/build_provinsi_dataset.py`, `scripts/build_dashboard.py`.
-- `supabase/migrations/20261210000000_dapil_target.sql` (Mojokerto + JTRI8/JTM10 + struktur PAC), `20261210000001_provinsi_jatim.sql` (DPRD Provinsi 14 dapil + perbaikan tabrakan kode JTRI8), `20261210000002_dpr_ri_jatim.sql` (DPR RI 11 dapil, kursi resmi + `field.dapil_target` — sudah diterapkan ke DB).
+- `supabase/migrations/20261210000000_dapil_target.sql` (Mojokerto + JTRI8/JTM10 + struktur PAC), `20261210000001_provinsi_jatim.sql` (DPRD Provinsi 14 dapil + perbaikan tabrakan kode JTRI8), `20261210000002_dpr_ri_jatim.sql` (DPR RI 11 dapil, kursi resmi + `field.dapil_target`), `20261210000003_jember_2024.sql` (DPRD Kab. Jember 7 dapil, 50 kursi + `field.dapil_target` — ketiganya sudah diterapkan ke DB).
 
 ## Ringkasan target 2029 (inti)
 
@@ -25,7 +28,8 @@ Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR 
 |---|---|---|---|
 | DPR RI (Jawa Timur) | 0 kursi (1.203.974 suara; 3 kursi hangus PT) | **3 kursi REBUT** (JTRI3 180.235 + JTRI8 137.068 + JTRI11 480.293 = 797.596; gap +119.369)* | ✅ data lengkap; butuh PT nasional |
 | DPRD Provinsi | 4 kursi (978.008 suara) | **7 kursi** (979.960 suara; 4 pertahankan + rebut JTM13/JTM6/JTM10) | ✅ data lengkap |
-| DPRD Kab/Kota Mojokerto | 5 kursi | **8 kursi kab/kota** (+KM1/KM2/MJ4 rebut; MJ5/KM3 naik) + JTM10 ikut upgrade | ✅ data lengkap (pilot) |
+| DPRD Kab/Kota Mojokerto (pilot) | 5 kursi | **10 kursi kab/kota** (5 pertahankan + rebut MJ4/KM1/KM2 + naik MJ5/KM3) | ✅ data lengkap (pilot) |
+| DPRD Kab/Kota Jember | 5 kursi (95.119 suara) | **7 kursi** (5 pertahankan + rebut JE1/JE5; Σ 121.366 suara, gap +26.247) | ✅ data lengkap |
 
 \* Hanya berarti jika PPP lolos ambang batas parlemen 2029 (belum final, lihat dokumen PT). Kursi DPRD tidak terikat PT.
 
@@ -35,10 +39,11 @@ Dashboard, data, dan strategi untuk pemenangan **DPW PPP Jawa Timur** 2029: DPR 
 python3 scripts/calculate_targets.py          # Mojokerto + JTRI8/JTM10
 python3 scripts/calculate_targets_provinsi.py # DPRD Provinsi
 python3 scripts/build_dpr_ri_dataset.py       # data/jatim/dpr_ri_2024.json (sumber: Wikipedia/KPU)
+python3 scripts/build_kabkota_dataset.py      # data/targets_kabkota_2029.json (Mojokerto + Jember)
 python3 scripts/build_dashboard.py            # web/index.html
 python3 -m http.server 8080 --directory web   # preview
 ```
 
-Catatan: `scripts/build_dpr_ri_dataset.py` mengandung tabel suara 2024 (transkripsi manual dari Wikipedia — jangan tulis ulang dari sumber lain tanpa verifikasi ke Dokumen D Hasil KPU RI).
+Catatan: `scripts/build_dpr_ri_dataset.py` mengandung tabel suara 2024 (transkripsi manual dari Wikipedia — jangan tulis ulang dari sumber lain tanpa verifikasi ke Dokumen D Hasil KPU RI). `scripts/build_kabkota_dataset.py` mengandung tabel Jember dengan assertion Sainte-Laguë == infobox resmi.
 
 Supabase: SQL via Supabase `execute_query` (atau jalankan migration berurutan).
