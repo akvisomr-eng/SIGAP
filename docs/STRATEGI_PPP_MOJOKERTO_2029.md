@@ -16,9 +16,9 @@
 | KM2 | Kranggan | 364 (0) | 2.043 (1) | +1.679 | **REBUT** |
 | KM3 | Prajuritkulon | 4.182 (1) | 5.470 (2) | +1.288 | NAIK |
 | JTM10 | Mojokerto + Jombang + Kota Mojokerto | 69.901 (0) | 100.257 (1) | +30.356 | REBUT |
-| JTM8 | Mojokerto, Jombang, Nganjuk, Madiun | 116.554 (0*) | 137.068 (1) | +20.514 | REBUT |
+| JTRI8 | Mojokerto, Jombang, Nganjuk, Madiun | 116.554 (0*) | 137.068 (1) | +20.514 | REBUT |
 
-\* JTM8 2024 secara Sainte-Laguë dapil dapat 1 kursi, tapi hangus karena PPP gagal PT 4% nasional. Target 2029 wajib lolos PT.
+\* JTRI8 2024 secara Sainte-Laguë dapil dapat 1 kursi, tapi hangus karena PPP gagal PT 4% nasional. Target 2029 wajib lolos PT.
 
 ## Prinsip
 
@@ -26,8 +26,8 @@
 2. **Rebut MJ4 & KM2:** gap 1,7–2,5 ribu suara — bisa ditutup dengan 2–3 TPS basis per kecamatan.
 3. **Jaga 3 kursi lama:** MJ1, MJ2, MJ3 butuh tumbuh 17–18% hanya untuk bertahan (lawan ikut tumbuh).
 4. **MJ5 kursi ke-2 adalah stretch:** butuh +76%. Jangan korbankan dapil lain demi MJ5; kejar jika mesin sudah penuh.
-5. **JTM10 & JTM8 butuh Jombang:** Mojokerto saja tidak cukup. Bangun koalisi Jombang sejak 2026.
-6. **PT 4% nasional adalah nyawa DPR RI:** semua dapil JTM8 harus digerakkan untuk suara nasional, bukan hanya kursi dapil.
+5. **JTM10 & JTRI8 butuh Jombang:** Mojokerto saja tidak cukup. Bangun koalisi Jombang sejak 2026.
+6. **PT 4% nasional adalah nyawa DPR RI:** seluruh kader di JTRI8 harus digerakkan untuk suara nasional, bukan hanya kursi dapil.
 
 ## Strategi per dapil
 
@@ -77,7 +77,7 @@
 - Mojokerto (Kab+Kota) hanya sebagian dapil. Tanpa Jombang, kursi mustahil. Jombang adalah penentu.
 - Aksi: bangun struktur Jombang sejak 2026 (DPC Jombang, PAC per kecamatan). Caleg provinsi harus punya basis Jombang, bukan hanya Mojokerto. Target Mojokerto: 35–40rb, Jombang: 60–65rb.
 
-### JTM8 — REBUT (DPR RI) • target 137.068
+### JTRI8 — REBUT (DPR RI) • target 137.068
 - 2024: 116.554 (4,75%), kursi dapil hangus karena PT nasional. Minimal dapil 122.382 — hanya +5.828 di atas 2024.
 - Tantangan sebenarnya bukan dapil, tapi PT 4% nasional. PPP nasional 2024 gagal tipis (selisih 100–150rb suara menurut klaim internal).
 - Aksi: semua dapil Mojokerto digerakkan untuk suara DPR RI juga (coblos caleg DPR RI PPP). Bangun jaringan Jombang–Nganjuk–Madiun. Tanpa PT, semua kerja dapil sia-sia.
@@ -90,14 +90,14 @@
 
 ## Timeline
 
-- **2026:** Import desa & TPS; bangun ranting di MJ4/KM1/KM3; struktur Jombang untuk JTM10/JTM8; audit TPS 2024 per kecamatan.
+- **2026:** Import desa & TPS; bangun ranting di MJ4/KM1/KM3; struktur Jombang untuk JTM10/JTRI8; audit TPS 2024 per kecamatan.
 - **2027:** Kader TPS 1 per TPS di dapil prioritas; program basis (pesantren, UMKM Trowulan, petani Pacet/Trawas); survei internal kuartal.
 - **2028:** Pendaftaran caleg; saksi 100% TPS prioritas; simulasi Sainte-Laguë bulanan; kunci target per TPS.
 - **2029:** Kampanye, pengawalan suara, rekap per TPS real-time.
 
 ## Risiko & mitigasi
 
-- **PT 2029 belum final** (MK 116/PUU-XXI/2023: 4% tidak boleh diberlakukan lagi tanpa revisi UU; koalisi usul 5%, PPP usul 2,5%; lihat `docs/PARLIAMENTARY_THRESHOLD_2029.md`) → JTM8 hangus jika gagal PT. Mitigasi: target nasional, bukan hanya dapil; advokasi publik PT lebih rendah. Catatan: PT **tidak** berlaku untuk DPRD kab/kota & provinsi.
+- **PT 2029 belum final** (MK 116/PUU-XXI/2023: 4% tidak boleh diberlakukan lagi tanpa revisi UU; koalisi usul 5%, PPP usul 2,5%; lihat `docs/PARLIAMENTARY_THRESHOLD_2029.md`) → JTRI8 hangus jika gagal PT. Mitigasi: target nasional, bukan hanya dapil; advokasi publik PT lebih rendah. Catatan: PT **tidak** berlaku untuk DPRD kab/kota & provinsi.
 - **PKB & NasDem dominan di MJ4/MJ5** → jangan tabrak; rebut pemilih kecil, muda, dan pemilih kecewa.
 - **KM2 dari nol** → jangan sebar sumber daya; fokus 5–7 TPS basis.
 - **Data TPS belum ada** → target masih level dapil; estimasi TPS di `docs/TARGET_2029.md`; pecah ke TPS via `scripts/allocate_tps_targets.py` setelah import DPT (`docs/IMPORT_TPS.md`).

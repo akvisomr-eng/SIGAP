@@ -16,7 +16,7 @@ Asumsi 2029:
   - Target PPP = suara minimal untuk kursi target + margin aman 12%.
   - Kursi target: rebut 1 kursi pertama di MJ4/KM1/KM2, pertahankan 1 kursi di
     MJ1/MJ2/MJ3/MJ5/KM3, kejar kursi ke-2 di MJ5/KM3 (stretch), rebut 1 kursi
-    JTM10, dan kejar 1 kursi JTM8 (stretch, butuh PT 4% nasional).
+    JTM10, dan kejar 1 kursi JTRI8 (DPR RI, butuh lolos PT nasional).
 """
 import json
 from pathlib import Path
@@ -74,12 +74,14 @@ DAPIL = {
                       "Perindo": 101, "Ummat": 91, "Gelora": 66, "Buruh": 51, "Garuda": 34,
                       "PKN": 21, "PBB": 16, "Hanura": 14},
             "seats_won": {"Demokrat": 1, "NasDem": 1, "PPP": 1, "PKB": 1, "PKS": 1, "Gerindra": 1, "PDIP": 1}},
-    # JTM8: total = jumlah party_result (9 partai lolos PT? sebenarnya 18 partai, tapi DB hanya 9)
-    "JTM8": {"id": 10, "name": "Jawa Timur VIII", "body_level": "dpr_ri", "seats": 10, "total_valid": 2456014,
-             "votes": {"PKB": 522993, "PDIP": 327921, "NasDem": 326578, "Golkar": 312571, "Gerindra": 298012,
-                       "PKS": 190067, "Demokrat": 183272, "PAN": 178046, "PPP": 116554},
+    # JTRI8: data lengkap 18 partai (data/jatim/dpr_ri_2024.json). 2024 resmi: partai di bawah PT (termasuk PPP) dikecualikan.
+    "JTRI8": {"id": 10, "name": "Jawa Timur VIII", "body_level": "dpr_ri", "seats": 10, "total_valid": 2633103,
+             "votes": {"PKB": 522993, "Gerindra": 298012, "PDIP": 327921, "Golkar": 312571, "NasDem": 326578,
+                       "Buruh": 12061, "Gelora": 13749, "PKS": 190067, "PKN": 4522, "Hanura": 22762,
+                       "Garuda": 5625, "PAN": 178046, "PBB": 4126, "Demokrat": 183272, "PSI": 76788,
+                       "Perindo": 30441, "PPP": 116554, "Ummat": 7015},
              "seats_won": {"PKB": 2, "PDIP": 2, "NasDem": 1, "Golkar": 1, "Gerindra": 1, "PKS": 1, "Demokrat": 1, "PAN": 1},
-             "note": "DB hanya memuat 9 partai; partai kecil lain tidak dihitung. Kursi PPP 2024 hangus karena gagal PT 4% nasional."},
+             "note": "Sumber KPU via Wikipedia (hasil 2024). 2024 resmi: partai di bawah PT 4% (termasuk PPP) tidak dialokasikan kursi. Kursi PPP 2024 hangus karena gagal PT nasional."},
     # JTM10: dari Wikipedia/KPU Jatim (18 partai)
     "JTM10": {"id": 9, "name": "Jawa Timur 10", "body_level": "dprd_provinsi", "seats": 8, "total_valid": 1469459,
               "votes": {"PKB": 277670, "Gerindra": 255755, "PDIP": 207216, "NasDem": 175445, "Demokrat": 147145,
@@ -93,7 +95,7 @@ DAPIL = {
 # Kursi target 2029 (ambisi pemenangan)
 TARGET_SEATS = {
     "MJ1": 1, "MJ2": 1, "MJ3": 1, "MJ4": 1, "MJ5": 2,
-    "KM1": 1, "KM2": 1, "KM3": 2, "JTM8": 1, "JTM10": 1,
+    "KM1": 1, "KM2": 1, "KM3": 2, "JTRI8": 1, "JTM10": 1,
 }
 GROWTH = 0.05      # pertumbuhan total suara sah 2024->2029
 MARGIN = 0.12      # margin aman di atas suara minimal
@@ -106,13 +108,16 @@ KOTA_TOTAL_TPS = 394
 KAB_VALID_SUM = 149314 + 112758 + 138142 + 160802 + 141153   # 702.169
 KOTA_VALID_SUM = 37508 + 23768 + 26540                       # 87.816
 
+# Partai di bawah PT 4% nasional 2024 — untuk dapil dpr_ri kursi mereka (termasuk PPP) hangus di 2024.
+PT_SUB_2024 = {"PPP", "PSI", "Buruh", "Gelora", "PKN", "Hanura", "Garuda", "PBB", "Perindo", "Ummat"}
+
 
 def est_tps(code, total_valid):
     if code.startswith("MJ"):
         return round(total_valid / KAB_VALID_SUM * KAB_TOTAL_TPS)
     if code.startswith("KM"):
         return round(total_valid / KOTA_VALID_SUM * KOTA_TOTAL_TPS)
-    return None  # JTM8/JTM10 lintas kabupaten, tidak dipecah
+    return None  # JTRI8/JTM10 lintas kabupaten, tidak dipecah
 
 
 def sainte_lague(votes: dict, seats: int):
@@ -169,20 +174,22 @@ def main():
         votes = d["votes"]
         seats = d["seats"]
         ppp2024 = votes.get("PPP", 0)
-        won2024, quots = sainte_lague(votes, seats)
-        # Kursi resmi 2024 dari DB (JTM8 = 0 karena gagal PT 4% nasional, walau Sainte-Lague dapil = 1)
-        OFFICIAL_SEATS_2024 = {"JTM8": 0}
-        ppp_seats_2024 = OFFICIAL_SEATS_2024.get(code, won2024.get("PPP", 0))
-        # validasi vs seats_won DB
+        is_dpri = d["body_level"] == "dpr_ri"
+        # 2024 resmi: untuk DPR RI, partai di bawah PT (termasuk PPP) tidak dialokasikan kursi
+        alloc_votes_2024 = {p: v for p, v in votes.items() if p not in PT_SUB_2024} if is_dpri else votes
+        won2024, quots = sainte_lague(alloc_votes_2024, seats)
+        ppp_seats_2024 = won2024.get("PPP", 0)  # 0 untuk JTRI8 (PT gagal); dapil lain tidak terdampak
         # proyeksi 2029: semua suara tumbuh GROWTH
         votes29 = {p: round(v * (1 + GROWTH)) for p, v in votes.items()}
+        # Skenario 2029 = PT lolos: PPP ikut dialokasikan; partai sub-PT lain tetap dikecualikan
+        votes29_alloc = {p: v for p, v in votes29.items() if p not in PT_SUB_2024 or p == "PPP"} if is_dpri else votes29
         total29 = round(d["total_valid"] * (1 + GROWTH))
         target_seats = TARGET_SEATS[code]
         # suara minimal di skenario 2029 (partai lain tumbuh, PPP variabel)
-        min_votes = votes_needed_for_seats(votes29, seats, target_seats)
+        min_votes = votes_needed_for_seats(votes29_alloc, seats, target_seats)
         target_votes = round(min_votes * (1 + MARGIN))
         # suara minimal untuk mempertahankan kursi 2024 (jika target > kursi 2024, ini = min_votes)
-        defend_min = votes_needed_for_seats(votes29, seats, ppp_seats_2024) if ppp_seats_2024 > 0 else 0
+        defend_min = votes_needed_for_seats(votes29_alloc, seats, ppp_seats_2024) if ppp_seats_2024 > 0 else 0
         gap = target_votes - ppp2024
         # kuotien PPP kursi berikutnya (2024)
         next_div = 2 * ppp_seats_2024 + 1
@@ -225,7 +232,7 @@ def main():
         })
 
     # urutan: DPRD kab/kota dulu, lalu provinsi, lalu DPR RI
-    order = {"MJ1": 1, "MJ2": 2, "MJ3": 3, "MJ4": 4, "MJ5": 5, "KM1": 6, "KM2": 7, "KM3": 8, "JTM10": 9, "JTM8": 10}
+    order = {"MJ1": 1, "MJ2": 2, "MJ3": 3, "MJ4": 4, "MJ5": 5, "KM1": 6, "KM2": 7, "KM3": 8, "JTM10": 9, "JTRI8": 10}
     results.sort(key=lambda r: order[r["code"]])
 
     out = {

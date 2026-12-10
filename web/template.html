@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIGAP 2029 — Dashboard Pemenangan PPP Mojokerto</title>
+<title>SIGAP 2029 — Pemenangan PPP Se-Jawa Timur</title>
 <style>
   :root{--green:#0b6b3a;--green2:#128a4c;--gold:#c9a227;--bg:#f4f6f4;--card:#fff;--ink:#17211b;--mut:#5c6b61;--line:#dfe6df;
-    --rebut:#b42318;--rebut-bg:#fef3f2;--naik:#175cd3;--naik-bg:#eff4ff;--tahan:#b54708;--tahan-bg:#fffaeb;--aman:#067647;--aman-bg:#ecfdf3;}
+    --rebut:#b42318;--rebut-bg:#fef3f2;--naik:#175cd3;--naik-bg:#eff4ff;--tahan:#b54708;--tahan-bg:#fffaeb;--aman:#067647;--aman-bg:#ecfdf3;--pan:#667085;--pan-bg:#f2f4f7;}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
   header{background:linear-gradient(135deg,#0b6b3a,#0a4d2a);color:#fff;padding:22px 20px}
   header h1{margin:0;font-size:22px} header p{margin:6px 0 0;opacity:.9;font-size:14px}
   .wrap{max-width:1180px;margin:0 auto;padding:18px}
   .banner{background:#fff7e0;border:1px solid #f0dfa0;color:#6b5200;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+  .tabs{display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:800;font-size:15px}
+  .tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
   .kpi b{font-size:21px;display:block} .kpi span{color:var(--mut);font-size:13px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-  table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
   .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
   .REBUT{background:var(--rebut-bg);color:var(--rebut)} .NAIK{background:var(--naik-bg);color:var(--naik)}
   .PERTAHANKAN{background:var(--tahan-bg);color:var(--tahan)} .AMAN{background:var(--aman-bg);color:var(--aman)}
+  .PANTAU{background:var(--pan-bg);color:var(--pan)} .STRETCH{background:#f4eeff;color:#6938ef}
   .bar{height:10px;background:#e8eee8;border-radius:999px;overflow:hidden;min-width:110px}
   .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green2))}
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
@@ -30,113 +34,201 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:820px){.grid2{grid-template-columns:1fr}}
   .mut{color:var(--mut);font-size:13px} .small{font-size:13px}
   details{border-top:1px dashed var(--line);padding:10px 0} summary{cursor:pointer;font-weight:700}
-  canvas{width:100%;max-width:100%}
+  canvas{width:100%}
   footer{color:var(--mut);font-size:13px;padding:18px;text-align:center}
-  @media print{.filters,.noprint{display:none} body{background:#fff} .card{break-inside:avoid;border:1px solid #ccc}}
+  @media print{.tabs,.filters,.noprint{display:none} body{background:#fff} .card{break-inside:avoid;border:1px solid #ccc}}
 </style>
 </head>
 <body>
 <header>
-  <h1>SIGAP 2029 — Dashboard Pemenangan PPP Mojokerto</h1>
-  <p>Baseline Pemilu 2024 (Supabase SIGAP 2029) → Target 2029 Sainte-Laguë • Asumsi total suara sah +5%, margin aman +12%</p>
+  <h1>SIGAP 2029 — Pemenangan PPP Se-Jawa Timur</h1>
+  <p>DPR RI • DPRD Provinsi • DPRD Kab/Kota &nbsp;|&nbsp; Baseline Pemilu 2024 → Target 2029 Sainte-Laguë (total +5%, margin +12%)</p>
 </header>
 <div class="wrap">
-  <div class="banner"><b>Aturan main 2029 belum final.</b> Ambang batas parlemen 4% (Pasal 414 ayat 1 UU 7/2017) diputus MK konstitusional bersyarat dan <u>tidak boleh diberlakukan lagi untuk 2029 tanpa perubahan UU</u> (Putusan MK 116/PUU-XXI/2023). Sampai Sep–Okt 2026: koalisi pemerintah mengusulkan 5%, PPP mengusulkan 2,5%, belum ada keputusan. Untuk DPR RI (JTM8) target PPP 2024 harus disertai lolos PT; kursi DPRD tidak terikat PT.</div>
-  <div class="kpis" id="kpis"></div>
+  <div class="banner"><b>Aturan main 2029 belum final.</b> Ambang batas parlemen 4% diputus MK konstitusional bersyarat (Putusan 116/PUU-XXI/2023) dan tidak boleh diberlakukan lagi untuk 2029 tanpa revisi UU; koalisi pemerintah usul 5%, PPP usul 2,5%. Berlaku hanya untuk kursi DPR RI (JTRI3/JTRI8/JTRI11). Kursi DPRD kab/kota & provinsi tidak terikat PT.</div>
+  <div class="tabs">
+    <button id="tab-dpri" class="on" onclick="setTab('dpri')">🏛️ DPR RI se-Jatim (11 dapil)</button>
+    <button id="tab-prov" onclick="setTab('prov')">🏛️ DPRD Provinsi Jatim (14 dapil)</button>
+    <button id="tab-mojo" onclick="setTab('mojo')">🏘️ DPRD Kab/Kota (Madura 4/4 + Jember + Mojokerto, 6/38)</button>
+  </div>
+  <div id="sec-dpri"></div>
+  <div id="sec-prov" style="display:none"></div>
+  <div id="sec-mojo" style="display:none"></div>
   <div class="card">
-    <h2 style="margin:0 0 6px">Visual: Suara 2024 vs Target 2029 per dapil</h2>
+    <h2 style="margin:0 0 6px">Visual: Suara 2024 vs Target 2029</h2>
     <canvas id="chart" height="230"></canvas>
   </div>
   <div class="card">
-    <h2 style="margin:0 0 6px">Target per dapil</h2>
-    <p class="mut">Estimasi TPS dihitung dari suara sah Kab (1.618 TPS) & Kota (394 TPS) Pemilu 2024 — TPS riil menunggu import DPT KPU. Breakdown per TPS: <code>scripts/allocate_tps_targets.py</code> + <code>docs/IMPORT_TPS.md</code>.</p>
-    <div class="filters" id="filters"></div>
-    <div style="overflow:auto"><table id="tbl"><thead><tr>
-      <th>Dapil</th><th>Kursi</th><th>2024</th><th>Target 2029</th><th>Gap</th><th>Est. TPS</th><th>Progress</th><th>Status</th>
-    </tr></thead><tbody></tbody></table></div>
-    <p class="noprint" style="margin-bottom:0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button> <button class="btn" onclick="window.print()">🖨 Cetak</button></p>
+    <h2 style="margin-top:0">Prioritas & status data se-Jatim</h2>
+    <div id="scope"></div>
   </div>
-  <div class="grid2">
-    <div class="card"><h2 style="margin-top:0">Prioritas</h2><div id="prio"></div></div>
-    <div class="card"><h2 style="margin-top:0">Struktur &amp; cakupan</h2><div id="org"></div></div>
-  </div>
-  <div class="card"><h2 style="margin-top:0">Detail dapil (Sainte-Laguë)</h2><div id="detail"></div></div>
 </div>
-<footer>SIGAP 2029 • PPP Mojokerto • Sumber: Supabase <code>tigjhztpyemihxqawatj</code> (ref.party_result, ref.area_total, field.dapil_target, core.party_unit) • JTM 10: Model D Hasil Provinsi Jatim • Estimasi TPS: Disway Mojokerto (Kab 1.618) & beritajatim.com (Kota 394)</footer>
+<footer>SIGAP 2029 • DPW PPP Jawa Timur • Sumber: Supabase <code>tigjhztpyemihxqawatj</code> + KPU (Model D). Mojokerto = contoh implementasi kab/kota; 37 kab/kota lain menunggu data D Hasil (<code>docs/JATIM_SCOPE.md</code>).</footer>
 <script>
-const DATA = /*__DATA__*/null;
-const KEC = {MJ1:"Ngoro, Pungging, Mojosari",MJ2:"Jatirejo, Gondang, Pacet, Trawas",MJ3:"Puri, Trowulan, Sooko",
-MJ4:"Gedeg, Kemlagi, Jetis, Dawarblandong",MJ5:"Kutorejo, Dlanggu, Bangsal, Mojoanyar",
-KM1:"Magersari",KM2:"Kranggan",KM3:"Prajuritkulon",JTM10:"Kab. Mojokerto + Kab. Jombang + Kota Mojokerto",JTM8:"Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun"};
-const fmt=n=>n==null?'-':n.toLocaleString('id-ID');
+const PROV = /*__PROV__*/null;
+const KABKOTA = /*__KABKOTA__*/null;
+const DPRI = /*__DPRI__*/null;
+const WIL = {JTRI1:"Surabaya, Sidoarjo",JTRI2:"Kab/Kota Pasuruan, Kab/Kota Probolinggo",JTRI3:"Banyuwangi, Bondowoso, Situbondo",JTRI4:"Lumajang, Jember",JTRI5:"Kab. Malang, Kota Batu, Kota Malang",JTRI6:"Tulungagung, Kab/Kota Blitar, Kab/Kota Kediri",JTRI7:"Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi",JTRI9:"Bojonegoro, Tuban",JTRI10:"Lamongan, Gresik",JTRI11:"Bangkalan, Sampang, Pamekasan, Sumenep",JTM1:"Kota Surabaya",JTM2:"Kab. Sidoarjo",JTM3:"Probolinggo, Pasuruan (Kab/Kota)",JTM4:"Banyuwangi, Bondowoso, Situbondo",JTM5:"Jember, Lumajang",JTM6:"Malang, Kota Malang, Kota Batu",JTM7:"Blitar, Tulungagung",JTM8:"Kota Kediri, Kab. Kediri",JTM9:"Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi",JTM10:"Mojokerto, Jombang, Kota Mojokerto",JTM11:"Nganjuk, Madiun, Kota Madiun",JTM12:"Bojonegoro, Tuban",JTM13:"Lamongan, Gresik",JTM14:"Bangkalan, Pamekasan, Sampang, Sumenep",
+MJ1:"Ngoro, Pungging, Mojosari",MJ2:"Jatirejo, Gondang, Pacet, Trawas",MJ3:"Puri, Trowulan, Sooko",MJ4:"Gedeg, Kemlagi, Jetis, Dawarblandong",MJ5:"Kutorejo, Dlanggu, Bangsal, Mojoanyar",KM1:"Magersari",KM2:"Kranggan",KM3:"Prajuritkulon",JE1:"Ajung, Kaliwates, Sumbersari, Pakusari (Kab. Jember)",JE2:"Rambipuji, Panti, Sukorambi, Patrang, Arjasa (Kab. Jember)",JE3:"Jelbuk, Kalisat, Ledokombo, Sukowono, Sumberjambe (Kab. Jember)",JE4:"Tempurejo, Mumbulsari, Mayang, Silo (Kab. Jember)",JE5:"Balung, Wuluhan, Ambulu, Jenggawah (Kab. Jember)",JE6:"Jombang, Kencong, Gumukmas, Puger (Kab. Jember)",JE7:"Sumberbaru, Umbulsari, Tanggul, Semboro, Bangsalsari (Kab. Jember)",BK1:"Bangkalan, Socah, Arosbaya (Kab. Bangkalan)",BK2:"Geger, Klampis, Sepulu (Kab. Bangkalan)",BK3:"Tanjung Bumi, Kokop, Konang (Kab. Bangkalan)",BK4:"Blega, Modung, Galis (Kab. Bangkalan)",BK5:"Burneh, Tanah Merah (Kab. Bangkalan)",BK6:"Kamal, Kwanyar, Labang, Tragah (Kab. Bangkalan)",SG1:"Pangarengan, Sampang, Torjun (Kab. Sampang)",SG2:"Jrengik, Sreseh, Tambelangan (Kab. Sampang)",SG3:"Banyuates, Ketapang (Kab. Sampang)",SG4:"Sokobanah, Karang Penang (Kab. Sampang)",SG5:"Camplong, Omben (Kab. Sampang)",SG6:"Kedungdung, Robatal (Kab. Sampang)",PM1:"Pamekasan, Tlanakan (Kab. Pamekasan)",PM2:"Palengaan, Proppo (Kab. Pamekasan)",PM3:"Batu Marmar, Pasean, Waru (Kab. Pamekasan)",PM4:"Kadur, Pakong, Pegantenan (Kab. Pamekasan)",PM5:"Galis, Larangan, Pademawu (Kab. Pamekasan)",SM1:"Kota Sumenep, Kalianget, Talango, Batuan (Kab. Sumenep)",SM2:"Bluto, Saronggi, Lenteng, Giligenteng (Kab. Sumenep)",SM3:"Guluk-Guluk, Ganding, Pragaan (Kab. Sumenep)",SM4:"Ambunten, Pasongsongan, Rubaru (Kab. Sumenep)",SM5:"Manding, Dasuk, Batuputih (Kab. Sumenep)",SM6:"Batang Batang, Dungkek, Gapura (Kab. Sumenep)",SM7:"Gayam, Nonggunong, Raas, Masalembu (Kab. Sumenep)",SM8:"Arjasa, Sapeken, Kangayan (Kab. Sumenep)",JTRI8:"Kab/Kota Mojokerto, Jombang, Nganjuk, Kab/Kota Madiun"};
+const fmt=n=>n==null?'—':n.toLocaleString('id-ID');
+let activeTab='dpri';
 let filter='ALL';
-function render(){
-  const d=DATA.dapil, t=DATA.totals;
-  document.getElementById('kpis').innerHTML=[
-    ['Suara 2024',fmt(t.ppp_votes_2024)+' suara','5 kursi resmi'],
-    ['Target 2029',fmt(t.target_votes_2029)+' suara','12 kursi'],
-    ['Gap', '+'+fmt(t.gap_votes)+' suara','untuk 12 kursi'],
-    ['Dapil REBUT', d.filter(x=>x.status==='REBUT').map(x=>x.code).join(', '),'MJ4, KM1, KM2, JTM10, JTM8'],
-    ['Dapil NAIK', d.filter(x=>x.status==='NAIK').map(x=>x.code).join(', '),'MJ5 & KM3 kejar kursi ke-2'],
-  ].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
-  const fs=['ALL','REBUT','NAIK','PERTAHANKAN','AMAN'];
-  document.getElementById('filters').innerHTML=fs.map(f=>`<button class="${filter===f?'on':''}" onclick="filter='${f}';render()">${f}</button>`).join('');
-  const rows=d.filter(x=>filter==='ALL'||x.status===filter).map(x=>{
-    const pct=Math.min(100,Math.round(x.ppp_votes_2024/x.target_votes_2029*100));
-    const perTps=x.est_tps?Math.round(x.target_votes_2029/x.est_tps):null;
-    return `<tr><td><b>${x.code}</b> ${x.name}<div class="mut small">${KEC[x.code]||''}</div></td>
-    <td>${x.seats}</td>
-    <td>${fmt(x.ppp_votes_2024)}<div class="mut small">${x.ppp_share_2024_pct}% • ${x.ppp_seats_2024} kursi • rank ${x.ppp_rank_2024}</div></td>
-    <td><b>${fmt(x.target_votes_2029)}</b><div class="mut small">${x.target_share_2029_pct}% • ${x.target_seats_2029} kursi</div></td>
-    <td>+${fmt(x.gap_votes)}</td>
-    <td>${x.est_tps?('≈'+fmt(x.est_tps)+'<div class="mut small">≈'+perTps+' suara/TPS</div>'):'—'}</td>
-    <td><div class="bar"><i style="width:${pct}%"></i></div><div class="mut small">${pct}% dari target</div></td>
-    <td><span class="badge ${x.status}">${x.status}</span></td></tr>`;
+let region='ALL';
+
+function dapilRows(d, opts){
+  return d.filter(x=>filter==='ALL'||x.status===filter).map(x=>{
+    const pct = x.target_votes_2029 ? Math.min(100, Math.round(x.ppp_votes_2024 / x.target_votes_2029 * 100)) : null;
+    const est = opts.tps && x.est_tps ? `≈${fmt(x.est_tps)}<div class="mut small">≈${Math.round(x.target_votes_2029/x.est_tps)} suara/TPS</div>` : '—';
+    const tgt = x.target_votes_2029 ? `<b>${fmt(x.target_votes_2029)}</b><div class="mut small">${x.target_share_2029_pct??((x.target_votes_2029/x.total_valid_2029_est*100).toFixed(2))}% • ${x.target_seats_2029} kursi</div>` : '<span class="mut">di luar target</span>';
+    const bar = pct!=null ? `<div class="bar"><i style="width:${pct}%"></i></div><div class="mut small">${pct}% dari target</div>` : '<span class="mut">—</span>';
+    return `<tr><td><b>${x.code}</b> ${opts.label(x)}<div class="mut small">${WIL[x.code]||x.name}${x.regency?' • '+x.regency:''}</div></td>
+      <td>${x.seats}</td>
+      <td>${fmt(x.ppp_votes_2024)}<div class="mut small">${x.ppp_share_2024_pct}% • ${x.ppp_seats_2024} kursi</div></td>
+      <td>${tgt}</td><td>${x.gap_votes!=null?'+'+fmt(x.gap_votes):'—'}</td>
+      ${opts.tps?`<td>${est}</td>`:''}<td>${bar}</td><td><span class="badge ${x.status}">${x.status}</span></td></tr>`;
   }).join('');
-  document.querySelector('#tbl tbody').innerHTML=rows||'<tr><td colspan="8">Tidak ada dapil untuk filter ini.</td></tr>';
-  document.getElementById('prio').innerHTML=`
-    <p class="small"><b>Rebut kursi pertama (gap kecil):</b> KM1 +995 (≈13 suara/TPS), KM2 +1.679, MJ4 +2.499. Ini kursi termurah.</p>
-    <p class="small"><b>Naik:</b> KM3 +1.288 (≈46/TPS), MJ5 +10.365 (≈74/TPS, stretch).</p>
-    <p class="small"><b>Pertahankan:</b> MJ1 +1.500, MJ3 +1.573, MJ2 +1.833.</p>
-    <p class="small"><b>Provinsi &amp; DPR RI:</b> JTM10 +30.356, JTM8 +20.514. Kunci: aliansi Jombang + PT 2029.</p>`;
-  document.getElementById('org').innerHTML=`
-    <p class="small">Struktur di DB: <b>1 DPW + 2 DPC + 21 PAC</b> (18 Kab. Mojokerto + 3 Kota Mojokerto).</p>
-    <p class="small">TPS nyata: Kab 1.618 (845.926 pemilih), Kota 394 (105.313 pemilih). Ranting menunggu import master desa.</p>
-    <p class="small">Target dapil tersimpan di <code>field.dapil_target</code> (election_id=2). Breakdown TPS menyusul setelah import DPT.</p>`;
-  document.getElementById('detail').innerHTML=d.map(x=>`<details><summary>${x.code} ${x.name} — ${x.status} • gap +${fmt(x.gap_votes)}${x.est_tps?' • ≈'+fmt(x.est_tps)+' TPS':''}</summary>
-    <p class="small">Kecamatan: ${KEC[x.code]||'-'} • Total sah 2024: ${fmt(x.total_valid_2024)} → estimasi 2029: ${fmt(x.total_valid_2029_est)}<br>
-    Minimal Sainte-Laguë 2029: ${fmt(x.min_votes_for_target_2029)} suara untuk ${x.target_seats_2029} kursi • Target (margin 12%): ${fmt(x.target_votes_2029)}<br>
-    Kuotien kursi berikutnya (2024): ${fmt(Math.round(x.next_quotient_2024))} • Kursi terakhir 2024: ${x.last_seat_2024?x.last_seat_2024.party+' kuotien '+fmt(Math.round(x.last_seat_2024.quotient)):''}<br>
-    ${x.note?'<i>'+x.note+'</i>':''}</p></details>`).join('');
-  drawChart(d);
+}
+function tableHTML(d, opts){
+  const head = `<thead><tr><th>Dapil</th><th>Kursi</th><th>2024</th><th>Target 2029</th><th>Gap</th>${opts.tps?'<th>Est. TPS</th>':''}<th>Progress</th><th>Status</th></tr></thead>`;
+  return `<div style="overflow:auto"><table>${head}<tbody>${dapilRows(d, opts)}</tbody></table></div>`;
+}
+const optsProv = {label: x=>x.name.replace('Jawa Timur ','Provinsi '), labelName: x=>x.name, tps:false};
+const optsKab = {label: x=>x.name, labelName: x=>x.name, tps:true};
+const optsDpri = {label: x=>x.name.replace('Jawa Timur ','DPR RI '), labelName: x=>x.name, tps:false};
+
+function renderDpri(){
+  const d = DPRI.dapil, t = DPRI.totals;
+  const core = d.filter(x=>x.status==='REBUT');
+  document.getElementById('sec-dpri').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>PPP 2024</span><b>${fmt(t.ppp_votes_2024)} suara</b><span>0 kursi resmi (3 kursi hangus PT) • 5,11% suara sah Jatim</span></div>
+      <div class="kpi"><span>Target 2029</span><b>${fmt(t.target_votes_2029)} suara</b><span>3 kursi REBUT • gap +${fmt(t.gap_votes)}</span></div>
+      <div class="kpi"><span>REBUT termurah</span><b>JTRI8 +20.514</b><span>JTRI3 +26.974 • JTRI11 +71.881</span></div>
+      <div class="kpi"><span>Syarat mutlak</span><b>Lolos PT 2029</b><span>5% diajukan pemerintah / PPP usul 2,5% — status belum final</span></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">DPR RI Jawa Timur — target per dapil</h2>
+      <p class="mut">Sainte-Laguë recompute (PT lolos): PPP menang 1 kursi di JTRI3, JTRI8, JTRI11 — identik dengan 3 kursi hangus 2024. Tanpa PT nasional, ketiga target ini hangus. Verifikasi final: Dokumen D Hasil KPU RI Jawa Timur.</p>
+      ${filtersHTML()}
+      ${tableHTML(d, optsDpri)}
+      <p class="noprint" style="margin-bottom:0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button> <button class="btn" onclick="window.print()">🖨 Cetak</button></p>
+    </div>
+    <div class="card"><h2 style="margin-top:0">Detail dapil</h2>${detailHTMLDpri(d)}</div>`;
+}
+function detailHTMLDpri(d){
+  return d.map(x=>`<details><summary>${x.code} — ${x.status}${x.gap_votes!=null?' • gap +'+fmt(x.gap_votes):''}</summary>
+    <p class="small">Wilayah: ${WIL[x.code]} • Kursi: ${x.seats} • Suara sah 2024: ${fmt(x.total_valid_2024)} → est. 2029: ${fmt(x.total_valid_2029_est)}<br>
+    PPP 2024: ${fmt(x.ppp_votes_2024)} (${x.ppp_share_2024_pct}%) • kursi 2024: ${x.ppp_seats_2024} (resmi — hangus PT${x.status==='REBUT'?'; Sainte-Laguë penuh: 1':''})<br>
+    Minimal Sainte-Laguë 2029: ${x.min_votes_for_target_2029!=null?fmt(x.min_votes_for_target_2029):'—'} • Target (margin 12%): ${x.target_votes_2029!=null?fmt(x.target_votes_2029):'di luar target'}${x.note?'<br><i>'+x.note+'</i>':''}</p></details>`).join('');
+}
+
+function renderProv(){
+  const d = PROV.dapil;
+  const core = d.filter(x=>['PERTAHANKAN','REBUT'].includes(x.status));
+  const cv = core.reduce((s,x)=>s+(x.target_votes_2029||0),0), cg = core.reduce((s,x)=>s+(x.gap_votes||0),0);
+  document.getElementById('sec-prov').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>PPP 2024</span><b>${fmt(PROV.totals.ppp_votes_2024)} suara</b><span>4 kursi (JTM3/4/5/14) • 4,28% suara sah</span></div>
+      <div class="kpi"><span>Target inti 2029</span><b>${fmt(cv)} suara</b><span>7 kursi • gap +${fmt(cg)}</span></div>
+      <div class="kpi"><span>Termasuk stretch</span><b>${fmt(PROV.totals.target_votes_2029)} suara</b><span>8 kursi (+ JTM12)</span></div>
+      <div class="kpi"><span>Rebut termurah</span><b>JTM13 +18.868</b><span>JTM6 +25.229 • JTM10 +30.356</span></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">DPRD Provinsi Jawa Timur — target per dapil</h2>
+      <p class="mut">Validasi: Sainte-Laguë recompute = 4 kursi PPP 2024 = hasil resmi KPU. PANTAU = di luar target (jangan alokasi besar).</p>
+      ${filtersHTML()}
+      ${tableHTML(d, optsProv)}
+      <p class="noprint" style="margin-bottom:0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button> <button class="btn" onclick="window.print()">🖨 Cetak</button></p>
+    </div>
+    <div class="card"><h2 style="margin-top:0">Detail dapil</h2>${detailHTMLProv(d)}</div>`;
+}
+function detailHTMLProv(d){
+  const o = {labelName:x=>x.name};
+  return d.map(x=>`<details><summary>${x.code} — ${x.status}${x.gap_votes!=null?' • gap +'+fmt(x.gap_votes):''}</summary>
+    <p class="small">Wilayah: ${WIL[x.code]} • Kursi: ${x.seats} • Suara sah 2024: ${fmt(x.total_valid_2024)} → est. 2029: ${fmt(x.total_valid_2029_est)}<br>
+    PPP 2024: ${fmt(x.ppp_votes_2024)} (${x.ppp_share_2024_pct}%) • kursi 2024: ${x.ppp_seats_2024} (Sainte-Laguë)<br>
+    Minimal kursi 2029: ${x.min_votes_for_target_2029!=null?fmt(x.min_votes_for_target_2029):'—'} • Target (margin 12%): ${x.target_votes_2029!=null?fmt(x.target_votes_2029):'di luar target'}${x.note?'<br><i>'+x.note+'</i>':''}</p></details>`).join('');
+}
+function kabRows(){ return region==='ALL' ? KABKOTA.dapil : KABKOTA.dapil.filter(x=>x.regency===region); }
+function regionHTML(){
+  const rs=['ALL','Kab. Mojokerto','Kota Mojokerto','Kab. Jember','Kab. Bangkalan','Kab. Sampang','Kab. Pamekasan','Kab. Sumenep'];
+  return `<div class="filters"><span class="mut small" style="align-self:center">Wilayah:</span>${rs.map(r=>`<button class="${region===r?'on':''}" onclick="region='${r}';renderAll()">${r==='ALL'?'Semua':r}</button>`).join('')}</div>`;
+}
+function renderMojo(){
+  const all = KABKOTA.dapil, d = kabRows(), t = KABKOTA.totals;
+  document.getElementById('sec-mojo').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><span>PPP 2024</span><b>${fmt(t.ppp_votes_2024)} suara</b><span>34 kursi (Mojokerto 5 + Jember 5 + Madura 24)</span></div>
+      <div class="kpi"><span>Target 2029</span><b>${fmt(t.target_votes_2029)} suara</b><span>45 kursi kab/kota • gap +${fmt(t.gap_votes)}</span></div>
+      <div class="kpi"><span>REBUT termurah</span><b>KM1 +995</b><span>KM2 +1.679 • MJ4 +2.499 • SM5 +1.200 • SM7/SM2 (rebut Madura)</span></div>
+      <div class="kpi"><span>Madura lengkap</span><b>4 wilayah</b><span>Bangkalan 6 • Sampang 7 • Pamekasan 7 • Sumenep 8 • Σ target 426.915, gap +68.155</span></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">DPRD Kab/Kota — target per dapil (Madura 4/4 + Jember + Mojokerto, 6/38)</h2>
+      <p class="mut">Jember & Bangkalan: data KPU via Wikipedia (Sainte-Laguë = 50 kursi resmi = infobox ✓); Sampang 45 kursi = infobox ✓; Pamekasan 45 kursi = infobox ✓; Sumenep 50 kursi = infobox ✓. Mojokerto: pilot awal. Target JTM10 (provinsi) & JTRI8 (DPR RI) tidak digandakan — lihat tab masing-masing. Est. TPS hanya untuk Mojokerto.</p>
+      ${regionHTML()}
+      ${filtersHTML()}
+      ${tableHTML(d, optsKab)}
+      <p class="noprint" style="margin-bottom:0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button> <button class="btn" onclick="window.print()">🖨 Cetak</button></p>
+    </div>
+    <div class="card"><h2 style="margin-top:0">Detail dapil</h2>${detailHTMLMojo(d)}</div>`;
+}
+function detailHTMLMojo(d){
+  return d.map(x=>`<details><summary>${x.code} ${x.name} — ${x.status} • gap +${fmt(x.gap_votes)}</summary>
+    <p class="small">Wilayah: ${x.regency||''} — ${x.wilayah||WIL[x.code]||x.name} • Suara sah 2024: ${fmt(x.total_valid_2024)} → est. 2029: ${fmt(x.total_valid_2029_est)}<br>
+    Minimal Sainte-Laguë 2029: ${fmt(x.min_votes_for_target_2029)} suara • Target (margin 12%): ${fmt(x.target_votes_2029)}${x.note?'<br><i>'+x.note+'</i>':''}</p></details>`).join('');
+}
+function filtersHTML(){
+  const fs=['ALL','REBUT','PERTAHANKAN','NAIK','PANTAU','STRETCH'];
+  return `<div class="filters">${fs.map(f=>`<button class="${filter===f?'on':''}" onclick="filter='${f}';renderAll()">${f}</button>`).join('')}</div>`;
 }
 function drawChart(d){
   const c=document.getElementById('chart'), ctx=c.getContext('2d');
   const dpr=window.devicePixelRatio||1, W=c.clientWidth, H=230;
   c.width=W*dpr; c.height=H*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,W,H);
-  const padL=54, padR=10, padT=14, padB=26, max=Math.max(...d.map(x=>x.target_votes_2029))*1.05;
-  const bw=(W-padL-padR)/d.length, bh=(H-padT-padB);
+  const padL=10, padR=10, padT=14, padB=26, max=Math.max(...d.map(x=>Math.max(x.ppp_votes_2024, x.target_votes_2029||0)))*1.05;
+  const bw=(W-padL-padR)/d.length, bh=H-padT-padB;
   ctx.font='11px system-ui';
   d.forEach((x,i)=>{
     const x0=padL+i*bw, w=bw*0.32;
-    const h1=x.ppp_votes_2024/max*bh, h2=x.target_votes_2029/max*bh;
+    const h1=x.ppp_votes_2024/max*bh, h2=(x.target_votes_2029||0)/max*bh;
     ctx.fillStyle='#9db8a4'; ctx.fillRect(x0+bw*0.12, padT+bh-h1, w, h1);
-    ctx.fillStyle='#0b6b3a'; ctx.fillRect(x0+bw*0.12+w+3, padT+bh-h2, w, h2);
+    if (x.target_votes_2029){ ctx.fillStyle='#0b6b3a'; ctx.fillRect(x0+bw*0.12+w+3, padT+bh-h2, w, h2); }
     ctx.fillStyle='#17211b'; ctx.textAlign='center'; ctx.fillText(x.code, x0+bw/2, H-8);
   });
-  // axis
-  ctx.strokeStyle='#dfe6df'; ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+bh); ctx.lineTo(W-padR,padT+bh); ctx.stroke();
-  ctx.fillStyle='#9db8a4'; ctx.fillRect(W-190,6,12,12); ctx.fillStyle='#17211b'; ctx.textAlign='left'; ctx.fillText('2024', W-174,16);
-  ctx.fillStyle='#0b6b3a'; ctx.fillRect(W-110,6,12,12); ctx.fillStyle='#17211b'; ctx.fillText('Target 2029', W-94,16);
+  ctx.fillStyle='#9db8a4'; ctx.fillRect(W-190,4,12,12); ctx.fillStyle='#17211b'; ctx.textAlign='left'; ctx.fillText('2024', W-174,14);
+  ctx.fillStyle='#0b6b3a'; ctx.fillRect(W-110,4,12,12); ctx.fillStyle='#17211b'; ctx.fillText('Target 2029', W-94,14);
 }
 function exportCSV(){
-  const head=['code','name','seats','votes_2024','share_2024_pct','seats_2024','target_seats','target_votes','target_share_pct','gap_votes','status','est_tps'];
-  const lines=[head.join(',')].concat(DATA.dapil.map(x=>[x.code,'"'+x.name+'"',x.seats,x.ppp_votes_2024,x.ppp_share_2024_pct,x.ppp_seats_2024,x.target_seats_2029,x.target_votes_2029,x.target_share_2029_pct,x.gap_votes,x.status,x.est_tps??''].join(',')));
+  const d = activeTab==='prov' ? PROV.dapil : (activeTab==='dpri' ? DPRI.dapil : kabRows());
+  const head=['code','regency','name','seats','votes_2024','share_2024_pct','seats_2024','target_seats','target_votes','gap_votes','status'];
+  const lines=[head.join(',')].concat(d.map(x=>[x.code,'"'+(x.regency||'')+'"','"'+(x.name||'')+'"',x.seats,x.ppp_votes_2024,x.ppp_share_2024_pct,x.ppp_seats_2024,x.target_seats_2029,x.target_votes_2029??'',x.gap_votes??'',x.status].join(',')));
   const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sigap_target_2029.csv'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sigap_'+(activeTab==='mojo'?'kabkota':activeTab)+'_2029.csv'; a.click(); URL.revokeObjectURL(a.href);
 }
-render();
-window.addEventListener('resize',()=>drawChart(DATA.dapil));
+function renderScope(){
+  document.getElementById('scope').innerHTML=`<div class="grid2"><div>
+    <p class="small"><b>✅ DPR RI:</b> 11/11 dapil lengkap (data KPU via Wikipedia + konfirmasi alokasi 87 kursi). Target: 3 kursi REBUT — JTRI8 (+20.514), JTRI3 (+26.974), JTRI11 (+71.881); semua bergantung pada PT nasional 2029.</p>
+    <p class="small"><b>✅ DPRD Provinsi Jatim:</b> 14/14 dapil lengkap (Sainte-Laguë = 4 kursi PPP 2024 = hasil resmi). Target inti: 7 kursi, gap +174.911.</p>
+    </div><div>
+    <p class="small"><b>✅ DPRD Kab/Kota:</b> 6/38 lengkap — Madura 4/4 (Bangkalan, Sampang, Pamekasan, Sumenep) + Jember + Mojokerto, semua Sainte-Laguë tervalidasi vs infobox resmi. Urutan berikutnya: Tapal Kuda (Lumajang, Banyuwangi, Bondowoso, Situbondo).</p>
+    <p class="small"><b>Langkah:</b> lanjutkan ekstraksi per kab/kota dari Wikipedia/KPU (pola Jember di <code>scripts/build_kabkota_dataset.py</code>) dan verifikasi ke Dokumen D Hasil kab/kota. Lihat <code>docs/JATIM_SCOPE.md</code>.</p>
+  </div></div>`;
+}
+function renderAll(){
+  document.getElementById('sec-dpri').style.display = activeTab==='dpri'?'block':'none';
+  document.getElementById('sec-prov').style.display = activeTab==='prov'?'block':'none';
+  document.getElementById('sec-mojo').style.display = activeTab==='mojo'?'block':'none';
+  document.getElementById('tab-dpri').classList.toggle('on', activeTab==='dpri');
+  document.getElementById('tab-prov').classList.toggle('on', activeTab==='prov');
+  document.getElementById('tab-mojo').classList.toggle('on', activeTab==='mojo');
+  if (activeTab==='dpri') renderDpri(); else if (activeTab==='prov') renderProv(); else renderMojo();
+  drawChart(activeTab==='dpri' ? DPRI.dapil : (activeTab==='prov' ? PROV.dapil : kabRows()));
+  renderScope();
+}
+function setTab(t){ activeTab=t; filter='ALL'; if(t==='mojo') region='ALL'; renderAll(); }
+renderAll();
+window.addEventListener('resize',()=>drawChart(activeTab==='dpri' ? DPRI.dapil : (activeTab==='prov' ? PROV.dapil : kabRows())));
 </script>
 </body>
 </html>
