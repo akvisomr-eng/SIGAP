@@ -19,6 +19,8 @@ import Keuangan from './pages/Keuangan.jsx';
 import Kunjungan from './pages/Kunjungan.jsx';
 import IntegrasiVoting from './pages/IntegrasiVoting.jsx';
 import CommandCenter from './pages/CommandCenter.jsx';
+import Gotv from './pages/Gotv.jsx';
+import TargetTps from './pages/TargetTps.jsx';
 import Aspirasi from './pages/Aspirasi.jsx';
 import UsulanProgram from './pages/UsulanProgram.jsx';
 import Forecast from './pages/Forecast.jsx';
@@ -120,6 +122,8 @@ export default function App() {
         <Route path="/forecast" element={<Forecast />} />
         <Route path="/tps-realtime" element={<TPSRealtime />} />
         <Route path="/command-center" element={<CommandCenter />} />
+        <Route path="/gotv" element={<Gotv />} />
+        <Route path="/target-tps" element={<TargetTps />} />
         <Route path="/ai" element={<AIWarRoom />} />
         <Route path="/regulasi" element={<Regulasi />} />
         <Route path="/kampanye" element={<Kampanye />} />
