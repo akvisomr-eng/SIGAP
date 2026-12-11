@@ -10,6 +10,7 @@ export const DPC_ITEMS = [
   { to: '/dpc/peta', ico: '🎨', label: 'Peta Politik & Target' },
   { to: '/dpc/program', ico: '🚀', label: 'Program & Kegiatan' },
   { to: '/dpc/keuangan', ico: '💰', label: 'Keuangan & Serapan' },
+  { to: '/dpc/kunjungan', ico: '🧭', label: 'Kunjungan & Biaya Rekrut' },
   { to: '/dpc/usulan', ico: '📝', label: 'Usulan Program (PAC→DPW)' },
   { to: '/dpc/tim', ico: '🤝', label: 'Tim Sukses & Saksi' },
   { to: '/dpc/tps', ico: '🟢', label: 'TPS Real-Time (Hari-H)' },

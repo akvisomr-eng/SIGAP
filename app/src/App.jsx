@@ -16,6 +16,7 @@ import TimSukses from './pages/TimSukses.jsx';
 import Pengguna from './pages/Pengguna.jsx';
 import Program from './pages/Program.jsx';
 import Keuangan from './pages/Keuangan.jsx';
+import Kunjungan from './pages/Kunjungan.jsx';
 import Aspirasi from './pages/Aspirasi.jsx';
 import UsulanProgram from './pages/UsulanProgram.jsx';
 import Forecast from './pages/Forecast.jsx';
@@ -32,6 +33,7 @@ import DpcRingkasan from './dpc/DpcRingkasan.jsx';
 import DpcPeta from './dpc/DpcPeta.jsx';
 import DpcProgram from './dpc/DpcProgram.jsx';
 import DpcKeuangan from './dpc/DpcKeuangan.jsx';
+import DpcKunjungan from './dpc/DpcKunjungan.jsx';
 import DpcUsulan from './dpc/DpcUsulan.jsx';
 import DpcTim from './dpc/DpcTim.jsx';
 import DpcTps from './dpc/DpcTps.jsx';
@@ -52,6 +54,7 @@ import PacDpsDpt from './pac/PacDpsDpt.jsx';
 import PacInsiden from './pac/PacInsiden.jsx';
 import PacOrganisasi from './pac/PacOrganisasi.jsx';
 import PacLaporan from './pac/PacLaporan.jsx';
+import PacKunjungan from './pac/PacKunjungan.jsx';
 import RelawanApp from './relawan/RelawanApp.jsx';
 
 const PROVINCE_ONLY = ['super_admin', 'national_admin'];
@@ -65,6 +68,7 @@ export default function App() {
         <Route path="peta" element={<DpcPeta />} />
         <Route path="program" element={<DpcProgram />} />
         <Route path="keuangan" element={<DpcKeuangan />} />
+        <Route path="kunjungan" element={<DpcKunjungan />} />
         <Route path="usulan" element={<DpcUsulan />} />
         <Route path="tim" element={<DpcTim />} />
         <Route path="tps" element={<DpcTps />} />
@@ -88,6 +92,7 @@ export default function App() {
         <Route path="insiden" element={<PacInsiden />} />
         <Route path="organisasi" element={<PacOrganisasi />} />
         <Route path="chat" element={<Chat />} />
+        <Route path="kunjungan" element={<PacKunjungan />} />
         <Route path="laporan" element={<PacLaporan />} />
         <Route path="*" element={<Navigate to="/pac" replace />} />
       </Route>
@@ -106,6 +111,7 @@ export default function App() {
         <Route path="/pengguna" element={<RequireRole allow={PROVINCE_ONLY}><Pengguna /></RequireRole>} />
         <Route path="/program" element={<Program />} />
         <Route path="/keuangan" element={<Keuangan />} />
+        <Route path="/kunjungan" element={<Kunjungan />} />
         <Route path="/aspirasi" element={<Aspirasi />} />
         <Route path="/usulan-program" element={<UsulanProgram />} />
         <Route path="/forecast" element={<Forecast />} />
