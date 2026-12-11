@@ -11,6 +11,7 @@ import Dpt from './pages/Dpt.jsx';
 import DptTps from './pages/DptTps.jsx';
 import PetaPolitik from './pages/PetaPolitik.jsx';
 import Organisasi from './pages/Organisasi.jsx';
+import Chat from './pages/Chat.jsx';
 import TimSukses from './pages/TimSukses.jsx';
 import Pengguna from './pages/Pengguna.jsx';
 import Program from './pages/Program.jsx';
@@ -71,6 +72,7 @@ export default function App() {
         <Route path="aspirasi" element={<DpcAspirasi />} />
         <Route path="insiden" element={<DpcInsiden />} />
         <Route path="organisasi" element={<DpcOrganisasi />} />
+        <Route path="chat" element={<Chat />} />
         <Route path="*" element={<Navigate to="/dpc" replace />} />
       </Route>
       <Route path="/pac" element={<RequireAuth><RequireRole allow={PAC_ROLES}><PacShell /></RequireRole></RequireAuth>}>
@@ -85,6 +87,7 @@ export default function App() {
         <Route path="dps-dpt" element={<PacDpsDpt />} />
         <Route path="insiden" element={<PacInsiden />} />
         <Route path="organisasi" element={<PacOrganisasi />} />
+        <Route path="chat" element={<Chat />} />
         <Route path="laporan" element={<PacLaporan />} />
         <Route path="*" element={<Navigate to="/pac" replace />} />
       </Route>
@@ -98,6 +101,7 @@ export default function App() {
         <Route path="/dpt-tps" element={<DptTps />} />
         <Route path="/peta-politik" element={<PetaPolitik />} />
         <Route path="/organisasi" element={<Organisasi />} />
+        <Route path="/chat" element={<Chat />} />
         <Route path="/tim-sukses" element={<TimSukses />} />
         <Route path="/pengguna" element={<RequireRole allow={PROVINCE_ONLY}><Pengguna /></RequireRole>} />
         <Route path="/program" element={<Program />} />

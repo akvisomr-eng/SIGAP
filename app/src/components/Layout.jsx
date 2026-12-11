@@ -16,6 +16,7 @@ const ITEM_ROLES = {
 const GROUPS = [
   { label: 'Utama', items: [
     ['/', '📊', 'Dashboard Provinsi'],
+    ['/chat', '💬', 'Komunikasi (DM / Grup)'],
   ]},
   { label: 'Data & Master', items: [
     ['/master-kabkota', '🗺️', 'Master Kab/Kota (38)'],
@@ -56,6 +57,7 @@ const scopeText = (s) => ({ national: 'provinsi/nasional', provincial: 'provinsi
 
 const TITLES = {
   '/': 'Dashboard Super Admin Provinsi Jawa Timur',
+  '/chat': 'Komunikasi — Chat Antar Relawan & Grup',
   '/master-kabkota': 'Master Data 38 Kab/Kota',
   '/dpt': 'Daftar Pemilih Tetap (DPT) 2029 — Agregat',
   '/dpt-tps': 'DPT per TPS 2029 — Data Tetap Pemilih Tingkat TPS',

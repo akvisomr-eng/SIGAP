@@ -17,6 +17,7 @@ export const DPC_ITEMS = [
   { to: '/dpc/aspirasi', ico: '📣', label: 'Aspirasi Masyarakat' },
   { to: '/dpc/insiden', ico: '🚨', label: 'Insiden Wilayah' },
   { to: '/dpc/organisasi', ico: '🏢', label: 'Organisasi DPC–PAC' },
+  { to: '/dpc/chat', ico: '💬', label: 'Komunikasi (DM / Grup)' },
 ];
 
 export default function DpcShell() {

@@ -7,6 +7,9 @@ import { TPS_MASTER, KABKOTA, fmt } from '../lib/demoData.js';
 import { countdown, getGps, fileToScaledDataUrl, loadScope, saveScope } from '../lib/portal.js';
 import { enqueueReport, loadReports, removeReport, addReceipt, listReceipts } from '../lib/offlineQueue.js';
 import { encryptJson, decryptJson } from '../lib/cryptoVault.js';
+import ChatPanel from '../components/ChatPanel.jsx';
+import { ELECTION_KB, analyzeIncident } from '../lib/aiEngine.js';
+import { createEscalation } from '../lib/assist.js';
 
 const load = (k, f) => loadScope(k, f);
 const save = saveScope;
@@ -56,6 +59,30 @@ export default function RelawanApp() {
     ['materai', 'Materai 10.000 (2 lembar)'],
     ['jas', 'Jaket/rompi saksi + atribut PPP'],
   ];
+
+  // AI Lapangan (offline-first)
+  const [aiForm, setAiForm] = useState({ category: 'money_politics', severity: 'tinggi', description: '' });
+  const [aiResult, setAiResult] = useState(null);
+  const [aiAsk, setAiAsk] = useState('');
+  const [aiAnswer, setAiAnswer] = useState(null);
+  const [aiEscBusy, setAiEscBusy] = useState(false);
+  const [aiEscDone, setAiEscDone] = useState(null);
+  const jalankanAi = (e) => { e.preventDefault(); if (!aiForm.description.trim()) { notify('Isi kronologi dulu', 'error'); return; } setAiResult(analyzeIncident({ ...aiForm, description: aiForm.description.trim() })); setAiEscDone(null); };
+  const tanyaAi = (e) => {
+    e.preventDefault();
+    const q = aiAsk.trim().toLowerCase();
+    if (q.length < 3) { notify('Ketik pertanyaan ≥3 huruf', 'error'); return; }
+    const scored = ELECTION_KB.map((k) => ({ k, hits: k.keywords.filter((w) => q.includes(w)).length + (q.includes(k.category.replace(/_/g, ' ')) ? 2 : 0) })).filter((x) => x.hits > 0).sort((a, b) => b.hits - a.hits);
+    setAiAnswer(scored.length ? scored.slice(0, 2).map((x) => x.k) : 'none');
+  };
+  const eskalasiAi = async () => {
+    if (!aiResult) return;
+    setAiEscBusy(true);
+    const { error } = await createEscalation({ title: `[AI Relawan] ${aiResult.label} — ${aiForm.description.slice(0, 100)}`, detail: `${aiForm.description}\n\nAnalisis AI: ${aiResult.agentNama} (confidence ${aiResult.confidence}%).`, category: aiForm.category, severity: aiResult.severity, from_level: 'pac', to_level: aiResult.eskalasi.ke, from_unit: profile.wilayah || null, ref_type: 'manual', ref_id: null, ai_generated: true, ai_rationale: aiResult.ringkasan });
+    setAiEscBusy(false);
+    if (error) notify('Gagal meneruskan (offline?) — telepon DPC langsung: ' + (error.message || error), 'error');
+    else { setAiEscDone(aiResult.eskalasi.ke); notify('Teruskan ke ' + aiResult.eskalasi.ke.toUpperCase() + ' tercatat ✓'); }
+  };
 
   const TUGAS_SEED = [
     { id: 'wa-1', judul: 'Pesan WA: “Ayo coklit! Pastikan nama Anda masuk DPT”', jenis: 'Pesan WA', teks: 'Saudara/i, pastikan nama Anda & keluarga terdaftar dalam DPT 2029. Periksa ke TPS terdekat atau hubungi kader PPP di desa Anda. #Coklit2029 #PPPJawaTimur' },
@@ -400,6 +427,47 @@ export default function RelawanApp() {
         )}
       </main>}
 
+      {tab === 'ai' && <main className="relawan-body">
+        <form className="rel-card" onSubmit={jalankanAi}>
+          <div className="rel-card-title">🧠 AI Lapangan — Asisten Pemilu</div>
+          <p className="rel-hint" style={{ marginTop: 0 }}>Jalan di HP Anda (offline). Aturan UU 7/2017 &amp; PKPU. Keputusan akhir tetap pada <b>Anda &amp; DPC/DPW</b>.</p>
+          <label className="rel-field"><span>Jenis masalah</span><select value={aiForm.category} onChange={(e) => setAiForm({ ...aiForm, category: e.target.value })}>{ELECTION_KB.map((k) => <option key={k.category} value={k.category}>{k.label}</option>)}</select></label>
+          <label className="rel-field"><span>Keparahan</span><select value={aiForm.severity} onChange={(e) => setAiForm({ ...aiForm, severity: e.target.value })}>{['info', 'sedang', 'tinggi', 'kritis'].map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
+          <label className="rel-field"><span>Kronologi</span><textarea rows="3" value={aiForm.description} onChange={(e) => setAiForm({ ...aiForm, description: e.target.value })} placeholder="apa, siapa, kapan, di mana, bukti yang ada…" required /></label>
+          <button className="rel-save-btn" type="submit">Analisis Sekarang</button>
+        </form>
+        {aiResult && (
+          <div className="rel-card" style={{ borderColor: '#7c3aed' }}>
+            <div className="rel-card-title">🧠 {aiResult.agentNama}</div>
+            <p style={{ fontSize: 13, margin: '4px 0' }}><b>{aiResult.label}</b> — {aiResult.ringkasan}</p>
+            <ol className="rel-mini">{aiResult.rekomendasi.map((r, i) => <li key={i}>{r}</li>)}</ol>
+            <p className="rel-hint" style={{ margin: '6px 0 0' }}>Regulasi: {aiResult.regulasi.join(' • ')} • Keyakinan AI {aiResult.confidence}%</p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
+              {aiResult.eskalasi.perlu && !aiEscDone && <button className="rel-save-btn danger" onClick={eskalasiAi} disabled={aiEscBusy}>{aiEscBusy ? 'Meneruskan…' : `🚨 Teruskan ke ${aiResult.eskalasi.ke.toUpperCase()} sekarang`}</button>}
+              {aiEscDone && <span className="rel-status ok">✓ Eskalasi → {String(aiEscDone).toUpperCase()} tercatat</span>}
+            </div>
+            <p className="rel-hint">Butuh keputusan di atas wewenang Anda? AI meneruskan otomatis — Anda tetap harus telepon DPC bila kritis.</p>
+          </div>
+        )}
+        <form className="rel-card" onSubmit={tanyaAi}>
+          <div className="rel-card-title">❓ Tanya Aturan &amp; Solusi</div>
+          <label className="rel-field"><span>Pertanyaan bebas</span><input value={aiAsk} onChange={(e) => setAiAsk(e.target.value)} placeholder="mis. money politics apa yang harus dilakukan?" aria-label="Tanya AI" /></label>
+          <button className="rel-save-btn" type="submit">Cari Jawaban</button>
+          {aiAnswer === 'none' && <p className="rel-hint">Belum ketemu di basis pengetahuan. Coba kata kunci: money politics, intimidasi, C1, logistik, ASN, APK…</p>}
+          {Array.isArray(aiAnswer) && aiAnswer.map((k) => (
+            <div key={k.category} style={{ marginTop: 8, borderTop: '1px solid #14532d', paddingTop: 8 }}>
+              <b>{k.label}</b>
+              <ol className="rel-mini">{k.tindakan.map((t, i) => <li key={i}>{t}</li>)}</ol>
+              <p className="rel-hint" style={{ margin: 0 }}>{k.regulasi.join(' • ')}</p>
+            </div>
+          ))}
+        </form>
+      </main>}
+
+      {tab === 'chat' && <main className="relawan-body" style={{ padding: '8px 8px 96px' }}>
+        <ChatPanel compact />
+      </main>}
+
       {tab === 'panduan' && <main className="relawan-body">
         <div className="rel-card">
           <div className="rel-card-title">📋 SOP Saksi Hari-H</div>
@@ -438,12 +506,14 @@ export default function RelawanApp() {
         <p className="rel-hint" style={{ textAlign: 'center' }}>Pasal lengkap: buka <Link to="/regulasi">Pengetahuan Hukum &amp; PKPU</Link> di panel admin.</p>
       </main>}
 
-      <nav className="relawan-bottom">
+      <nav className="relawan-bottom scroll">
         <TabBtn id="beranda" current={tab} onClick={setTab} ico="🏠" label="Beranda" />
         <TabBtn id="sosialisasi" current={tab} onClick={setTab} ico="📣" label="Sebar" />
         <TabBtn id="kunjungan" current={tab} onClick={setTab} ico="🏘️" label="Kunjungan" />
         <TabBtn id="c1" current={tab} onClick={setTab} ico="🗳️" label="Lapor C1" />
         <TabBtn id="insiden" current={tab} onClick={setTab} ico="🚨" label="Insiden" />
+        <TabBtn id="ai" current={tab} onClick={setTab} ico="🧠" label="AI Lapangan" />
+        <TabBtn id="chat" current={tab} onClick={setTab} ico="💬" label="Chat" />
         <TabBtn id="antrian" current={tab} onClick={setTab} ico="📡" label={`Antrian${pendingCount ? ` (${pendingCount})` : ''}`} />
         <TabBtn id="panduan" current={tab} onClick={setTab} ico="📘" label="Panduan" />
       </nav>

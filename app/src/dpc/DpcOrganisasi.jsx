@@ -4,6 +4,7 @@ import { Kpi, Table, StatusBadge, Empty } from '../components/ui.jsx';
 import { KABKOTA, TIM_SUKSES } from '../lib/demoData.js';
 import { kabToken, CONTOH_KECAMATAN } from '../lib/scope.js';
 import OrgAccessGuide from '../components/OrgAccessGuide.jsx';
+import OrgStruktur from '../components/OrgStruktur.jsx';
 
 // Struktur organisasi wilayah: DPW → DPC kab → PAC kecamatan
 
@@ -57,6 +58,7 @@ export default function DpcOrganisasi() {
         </Table>
         <p className="mut small" style={{ marginTop: 10 }}>Saksi/capres/wali: verifikasi SK &amp; surat tugas sebelum hari-H (lihat Hari-H Checklist di aplikasi Relawan).</p>
       </div>
+          <OrgStruktur mode="dpc" />
     </>
   );
 }

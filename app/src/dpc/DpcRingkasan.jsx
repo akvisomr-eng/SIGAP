@@ -5,6 +5,8 @@ import { useTable } from '../lib/useTable.js';
 import { kabkotaTargets, fmt, miliarShort, TPS_RESULTS, ASPIRASI, INCIDENTS } from '../lib/demoData.js';
 import { estTpsFromDpt, dapilToRegency } from '../lib/portal.js';
 import { targetsForWilayah, progForWilayah, insidenForWilayah, fmtVote } from '../lib/scope.js';
+import { digestLines } from '../lib/aiEngine.js';
+import { EscalationPanel } from '../components/AiAssistCard.jsx';
 
 export default function DpcRingkasan() {
   const { kab } = useOutletContext();
@@ -27,6 +29,7 @@ export default function DpcRingkasan() {
   const serapan = planned > 0 ? (spent / planned) * 100 : 0;
   const insidenKritis = insiden.filter((i) => ['kritis', 'tinggi'].includes(i.severity)).length;
   const estTps = estTpsFromDpt(kab.dpt);
+  const aiLines = React.useMemo(() => digestLines({ level: 'dpc', incidentsPending: insiden.filter((i) => !['ditangani', 'ditolak_laporan'].includes(i.status)).length, proposalsPending: 0 }), [insiden]);
 
   return (
     <>
@@ -52,6 +55,13 @@ export default function DpcRingkasan() {
         <Kpi label="Insiden tinggi/kritis" value={insidenKritis} sub="eskalasi sesuai SOP" tone={insidenKritis ? 'red' : 'good'} />
         <Kpi label="Progres Coklit" value="lihat PAC" sub="laporan coklit per desa di konsol PAC" />
       </div>
+
+      <div className="panel" style={{ borderColor: '#1e3a8a' }}>
+        <h2 style={{ margin: 0, border: 0, padding: 0 }}>🧠 Saran AI DPC</h2>
+        <ul style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.8, fontSize: 13 }}>{aiLines.map((l, i) => <li key={i}>{l}</li>)}</ul>
+        <p className="mut small" style={{ marginTop: 6 }}>AI lokal-first (offline). Analisis insiden: Konsol DPC → <Link to="/dpc/insiden">Insiden 🧠</Link>. Analisis usulan: <Link to="/dpc/usulan">Usulan 🧠</Link>. Struktur &amp; SK: <Link to="/dpc/organisasi">Organisasi</Link>.</p>
+      </div>
+      <EscalationPanel toLevels={['dpc']} title="Keputusan yang perlu DPC (dari PAC / Relawan / AI)" />
 
       {serapan > 0 && serapan < 25 && (
         <div className="alert">⚠️ Serapan anggaran wilayah baru {serapan.toFixed(1)}% — akselerasi atau ajukan revisi ke DPW lewat modul Usulan Program.</div>

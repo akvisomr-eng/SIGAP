@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Table, StatusBadge, Kpi, downloadCSV, Modal, Field, notify, Empty } from '../components/ui.jsx';
+import AiAssistCard, { EscalationPanel } from '../components/AiAssistCard.jsx';
 import { useTable } from '../lib/useTable.js';
 import { PROPOSALS, miliarShort } from '../lib/demoData.js';
 import { kabToken } from '../lib/scope.js';
@@ -11,6 +12,7 @@ export default function DpcUsulan() {
   const { rows, insert } = useTable('program_proposal', PROPOSALS, { schema: 'service', limit: 200 });
   const wilayah = (rows || []).filter((p) => Number(p.regency_id) === kab.id);
   const [showForm, setShowForm] = useState(false);
+  const [aiFor, setAiFor] = useState(null);
   const [form, setForm] = useState({ title: '', category: 'ekonomi', beneficiary_est: 5000, budget_proposed: 300000000, proposed_by_name: '', proposed_by_unit: '' });
 
   const counts = ['diajukan', 'dipertimbangkan', 'disetujui', 'dijalankan', 'ditolak'].map((s) => [s, wilayah.filter((p) => p.status === s).length]);
@@ -51,15 +53,23 @@ export default function DpcUsulan() {
           </div>
         </div>
         <Table>
-          <thead><tr><th>Kode</th><th>Judul</th><th>Kategori</th><th>Penerima</th><th>Anggaran</th><th>Pengusul</th><th>Tanggal</th><th>Status</th></tr></thead>
+          <thead><tr><th>Kode</th><th>Judul</th><th>Kategori</th><th>Penerima</th><th>Anggaran</th><th>Pengusul</th><th>Tanggal</th><th>Status</th><th>🧠 AI</th></tr></thead>
           <tbody>
             {wilayah.map((p) => (
-              <tr key={p.id}><td><b>{p.code}</b></td><td className="small" style={{ maxWidth: 280 }}>{p.title}</td><td>{p.category}</td><td>{Number(p.beneficiary_est || 0).toLocaleString('id-ID')}</td><td>{miliarShort(p.budget_proposed)}</td><td className="small">{p.proposed_by_name}<div className="mut small">{p.proposed_by_unit}</div></td><td className="small">{String(p.created_at || '').slice(0, 10)}</td><td><StatusBadge status={p.status} /></td></tr>
+              <tr key={p.id}><td><b>{p.code}</b></td><td className="small" style={{ maxWidth: 280 }}>{p.title}</td><td>{p.category}</td><td>{Number(p.beneficiary_est || 0).toLocaleString('id-ID')}</td><td>{miliarShort(p.budget_proposed)}</td><td className="small">{p.proposed_by_name}<div className="mut small">{p.proposed_by_unit}</div></td><td className="small">{String(p.created_at || '').slice(0, 10)}</td><td><StatusBadge status={p.status} /></td><td><button className="btn secondary small" onClick={() => setAiFor(p)}>🧠 Analisis</button></td></tr>
             ))}
-            {wilayah.length === 0 && <tr><td colSpan="8" className="mut">Belum ada usulan tercatat untuk wilayah ini. PAC mengusulkan → Anda review → DPW memutuskan.</td></tr>}
+            {wilayah.length === 0 && <tr><td colSpan="9" className="mut">Belum ada usulan tercatat untuk wilayah ini. PAC mengusulkan → Anda review → DPW memutuskan.</td></tr>}
           </tbody>
         </Table>
       </div>
+
+      <EscalationPanel toLevels={['dpc']} title="Eskalasi ke DPC (dari PAC / AI) — review usulan" />
+
+      {aiFor && (
+        <Modal title={`🧠 Analisis AI — ${aiFor.code}`} onClose={() => setAiFor(null)} wide footer={<button className="btn" onClick={() => setAiFor(null)}>Tutup</button>}>
+          <AiAssistCard kind="proposal" proposal={aiFor} />
+        </Modal>
+      )}
 
       {showForm && (
         <Modal title="Ajukan Usulan Program ke DPW" onClose={() => setShowForm(false)}
