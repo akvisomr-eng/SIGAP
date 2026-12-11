@@ -3,6 +3,7 @@ import { useOutletContext, Link } from 'react-router-dom';
 import { Kpi, Table, StatusBadge, Empty } from '../components/ui.jsx';
 import { KABKOTA, TIM_SUKSES } from '../lib/demoData.js';
 import { kabToken, CONTOH_KECAMATAN } from '../lib/scope.js';
+import { useAuth, PAC_ROLES } from '../lib/auth.jsx';
 import OrgAccessGuide from '../components/OrgAccessGuide.jsx';
 import OrgStruktur from '../components/OrgStruktur.jsx';
 
@@ -10,6 +11,8 @@ import OrgStruktur from '../components/OrgStruktur.jsx';
 
 export default function DpcOrganisasi() {
   const { kab } = useOutletContext();
+  const { role, demoMode } = useAuth();
+  const canOpenPac = demoMode || (role?.role && PAC_ROLES.includes(role.role));
   const token = kabToken(kab);
   const pacList = CONTOH_KECAMATAN[kab.id] || [];
   const formed = Math.min(kab.pac || 0, pacList.length || kab.pac || 0);
@@ -42,7 +45,7 @@ export default function DpcOrganisasi() {
             {pacList.length > 0 && pacList.length < totalPac && <div className="mut small">+ {totalPac - pacList.length} PAC lainnya (belum ada daftar nama kecamatan di sistem — lengkapi via konsol PAC).</div>}
           </div>
         </div>
-        <p className="mut small" style={{ marginTop: 10 }}>Alur persetujuan: <b>PAC mengusulkan → DPC memverifikasi → DPW menetapkan.</b> Pembentukan/verifikasi PAC dilakukan DPC via menu <Link to="/pac">Konsol PAC</Link> dengan admin wilayah masing-masing.</p>
+        <p className="mut small" style={{ marginTop: 10 }}>Alur persetujuan: <b>PAC mengusulkan → DPC memverifikasi → DPW menetapkan.</b> Pembentukan/verifikasi PAC dilakukan DPC via menu {canOpenPac ? <Link to="/pac">Konsol PAC</Link> : <b>Konsol PAC (khusus peran PAC / Admin Provinsi)</b>} dengan admin wilayah masing-masing.</p>
       </div>
 
       <OrgAccessGuide />

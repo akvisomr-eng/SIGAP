@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { notify } from '../components/ui.jsx';
 import { demoMode, schemaTable, supabase } from '../lib/supabase.js';
-import { useAuth } from '../lib/auth.jsx';
+import { useAuth, PROVINCE_ROLES } from '../lib/auth.jsx';
 import { TPS_MASTER, KABKOTA, fmt } from '../lib/demoData.js';
 import { countdown, getGps, fileToScaledDataUrl, loadScope, saveScope } from '../lib/portal.js';
 import { enqueueReport, loadReports, removeReport, addReceipt, listReceipts } from '../lib/offlineQueue.js';
@@ -265,7 +265,9 @@ export default function RelawanApp() {
     <div className="relawan-shell">
       <header className="relawan-top">
         <div className="relawan-brand"><span className="relawan-logo">☾★</span><div><b>SIGAP Relawan</b><small>DPW PPP JATIM • {demoMode ? 'MODE DEMO' : 'LIVE'} • v2 🔐</small></div></div>
-        <Link to="/" className="relawan-admin-link">Panel Admin →</Link>
+        {(demoMode || (role?.role && PROVINCE_ROLES.includes(role.role))) && <Link to="/" className="relawan-admin-link">🏛️ Panel Admin →</Link>}
+        {!demoMode && role?.role === 'district_coordinator' && <Link to="/dpc" className="relawan-admin-link">🏙️ Konsol DPC →</Link>}
+        {!demoMode && ['subdistrict_coordinator', 'village_coordinator'].includes(role?.role) && <Link to="/pac" className="relawan-admin-link">🏘️ Konsol PAC →</Link>}
       </header>
 
       {tab === 'beranda' && <main className="relawan-body">
@@ -503,7 +505,9 @@ export default function RelawanApp() {
           <p style={{ margin: 0, fontSize: 12, lineHeight: 1.7 }}>DPW Jawa Timur → DPC (kab/kota) → PAC (kecamatan) → Ranting (desa) → <b>Anda: Saksi/Kader TPS</b>.<br />Aplikasi ini terbuka karena peran <b>page_worker</b> terkunci ke TPS tugas Anda — bukan hak akses umum.</p>
           <ul className="rel-mini"><li><b>Peran hanya dari Admin Provinsi</b> (super admin/nasional) lewat menu Pengguna &amp; Peran di dashboard provinsi — tidak diberikan otomatis saat daftar.</li><li>Butuh ubah tugas/TPS atau peran dicabut? Hubungi <b>DPC wilayah Anda</b> / DPW; pencabutan tercatat (<code>revoked_at</code>).</li><li>Tanpa peran, Anda hanya melihat halaman depan — tidak ada data partai.</li></ul>
         </div>
-        <p className="rel-hint" style={{ textAlign: 'center' }}>Pasal lengkap: buka <Link to="/regulasi">Pengetahuan Hukum &amp; PKPU</Link> di panel admin.</p>
+        {(demoMode || (role?.role && PROVINCE_ROLES.includes(role.role)))
+          ? <p className="rel-hint" style={{ textAlign: 'center' }}>Pasal lengkap: buka <Link to="/regulasi">Pengetahuan Hukum &amp; PKPU</Link> di panel admin.</p>
+          : <p className="rel-hint" style={{ textAlign: 'center' }}>Ringkasan aturan di atas berlaku langsung di TPS — pasal lengkap ada di konsol provinsi.</p>}
       </main>}
 
       <nav className="relawan-bottom scroll">
