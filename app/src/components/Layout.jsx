@@ -38,6 +38,7 @@ const GROUPS = [
     ['/command-center', '🛰️', 'Command Center Hari-H'],
     ['/gotv', '🔔', 'GOTV — Ajak Warga Hadir'],
     ['/target-tps', '🎯', 'Peta Target TPS (Merah/Kuning/Hijau)'],
+    ['/skor-relawan', '⭐', 'Skor Kualitas Relawan'],
   ]},
   { label: 'Intelijen & Kepatuhan', items: [
     ['/ai', '🤖', 'War Room — Multi-Agent AI'],
@@ -80,6 +81,7 @@ const TITLES = {
   '/command-center': 'Command Center Hari-H',
   '/gotv': 'GOTV — Ajak Warga Hadir & Memilih',
   '/target-tps': 'Peta Target TPS — Merah/Kuning/Hijau',
+  '/skor-relawan': 'Skor Kualitas Relawan (Pembinaan, Bukan Vonis)',
   '/ai': 'War Room — Multi-Agent Analisator AI',
   '/regulasi': 'Pengetahuan Hukum Pemilu & PKPU',
   '/integrasi-evoting': 'Integrasi & Kesiapan E-Voting',

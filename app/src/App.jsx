@@ -21,6 +21,7 @@ import IntegrasiVoting from './pages/IntegrasiVoting.jsx';
 import CommandCenter from './pages/CommandCenter.jsx';
 import Gotv from './pages/Gotv.jsx';
 import TargetTps from './pages/TargetTps.jsx';
+import SkorRelawan from './pages/SkorRelawan.jsx';
 import Aspirasi from './pages/Aspirasi.jsx';
 import UsulanProgram from './pages/UsulanProgram.jsx';
 import Forecast from './pages/Forecast.jsx';
@@ -124,6 +125,7 @@ export default function App() {
         <Route path="/command-center" element={<CommandCenter />} />
         <Route path="/gotv" element={<Gotv />} />
         <Route path="/target-tps" element={<TargetTps />} />
+        <Route path="/skor-relawan" element={<SkorRelawan />} />
         <Route path="/ai" element={<AIWarRoom />} />
         <Route path="/regulasi" element={<Regulasi />} />
         <Route path="/kampanye" element={<Kampanye />} />
