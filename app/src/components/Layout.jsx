@@ -3,6 +3,9 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { demoMode, supabase } from '../lib/supabase';
 import { useAuth, PROVINCE_ROLES, DPC_ROLES, PAC_ROLES, RELAWAN_ROLES } from '../lib/auth.jsx';
 import { Toaster } from './ui.jsx';
+import { PITCH_ALLOW } from './ProvinceGate.jsx';
+
+const PITCH = import.meta.env.VITE_PITCH === '1';
 
 const PROVINCE_ONLY = ['super_admin', 'national_admin'];
 // Item sidebar → peran yang boleh melihatnya (demo mode: semua tampil)
@@ -60,6 +63,10 @@ const GROUPS = [
 ];
 
 const scopeText = (s) => ({ national: 'provinsi/nasional', provincial: 'provinsi', province: 'provinsi', district: 'kab/kota', subdistrict: 'kecamatan', tps: 'TPS' }[String(s)] || String(s || '—'));
+
+const GROUPS_PITCH = PITCH
+  ? GROUPS.map((g) => ({ ...g, items: g.items.filter(([to]) => PITCH_ALLOW.has(to)) })).filter((g) => g.items.length > 0)
+  : GROUPS;
 
 const TITLES = {
   '/': 'Dashboard Super Admin Provinsi Jawa Timur',
@@ -145,7 +152,7 @@ export default function Layout() {
       if (!allow || liveDemo) return true;
       return role?.role && allow.includes(role.role);
     };
-    return GROUPS
+    return GROUPS_PITCH
       .map((g) => ({ ...g, items: g.items.filter(([to]) => can(to)) }))
       .filter((g) => g.items.length > 0);
   }, [role, liveDemo]);
@@ -204,6 +211,7 @@ export default function Layout() {
         </div>
       </div>
       <CommandPalette open={palOpen} onClose={() => setPalOpen(false)} items={allVisible} />
+      {PITCH && <div role="status" style={{ background: '#b45309', color: '#1c0f02', padding: '6px 12px', textAlign: 'center', fontSize: 11.5, fontWeight: 700, letterSpacing: 0.3 }}>MODE PRESENTASI — TAMPILAN TERBATAS • BELUM DEPLOY RESMI • JANGAN DIKUTIP KELUAR</div>}
       <Toaster />
     </>
   );

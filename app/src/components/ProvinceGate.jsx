@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import Layout from './Layout.jsx';
 import { useAuth, PROVINCE_ROLES } from '../lib/auth.jsx';
 
@@ -7,8 +7,13 @@ import { useAuth, PROVINCE_ROLES } from '../lib/auth.jsx';
 // kordinator provinsi/analis/keuangan/auditor) yang boleh melihat dashboard
 // provinsi. Peran lapisan bawah dialihkan otomatis ke konsolnya masing-masing;
 // akun login tanpa peran melihat layar menunggu penetapan.
+const PITCH = import.meta.env.VITE_PITCH === '1';
+// Menu yang boleh tampil di MODE PRESENTASI (showcase ke pimpinan) — sisanya 404→'/'
+export const PITCH_ALLOW = new Set(['/', '/keuangan', '/kunjungan', '/command-center', '/gotv', '/target-tps', '/skor-relawan', '/integrasi-evoting', '/tps-realtime', '/dpc', '/pac', '/relawan']);
 export default function ProvinceGate() {
+  const location = useLocation();
   const { demoMode, loading, role, roleError, signOut } = useAuth();
+  if (PITCH && !PITCH_ALLOW.has(location.pathname)) return <Navigate to="/" replace />;
   if (demoMode) return <Layout />;
   if (loading) {
     return (
