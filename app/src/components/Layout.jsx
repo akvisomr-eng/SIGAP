@@ -35,6 +35,7 @@ const GROUPS = [
     ['/usulan-program', '📝', 'Usulan Program (PAC→DPW)'],
     ['/forecast', '🔮', 'Forecast Suara 2029'],
     ['/tps-realtime', '🟢', 'TPS Real-Time (Hari-H)'],
+    ['/command-center', '🛰️', 'Command Center Hari-H'],
   ]},
   { label: 'Intelijen & Kepatuhan', items: [
     ['/ai', '🤖', 'War Room — Multi-Agent AI'],
@@ -74,6 +75,7 @@ const TITLES = {
   '/usulan-program': 'Usulan Program dari PAC / DPC',
   '/forecast': 'Forecast Perolehan Suara 2029',
   '/tps-realtime': 'Input Perolehan Suara TPS Real-Time',
+  '/command-center': 'Command Center Hari-H',
   '/ai': 'War Room — Multi-Agent Analisator AI',
   '/regulasi': 'Pengetahuan Hukum Pemilu & PKPU',
   '/integrasi-evoting': 'Integrasi & Kesiapan E-Voting',
