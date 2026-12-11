@@ -8,6 +8,7 @@ import { countdown, getGps, fileToScaledDataUrl, loadScope, saveScope } from '..
 import { enqueueReport, loadReports, removeReport, addReceipt, listReceipts } from '../lib/offlineQueue.js';
 import { encryptJson, decryptJson } from '../lib/cryptoVault.js';
 import ChatPanel from '../components/ChatPanel.jsx';
+import RekrutTab from '../components/RekrutTab.jsx';
 import { ELECTION_KB, analyzeIncident } from '../lib/aiEngine.js';
 import { createEscalation } from '../lib/assist.js';
 
@@ -391,6 +392,8 @@ export default function RelawanApp() {
         ))}
       </main>}
 
+      {tab === 'rekrut' && <RekrutTab profile={profile} />}
+
       {tab === 'antrian' && <main className="relawan-body">
         <div className="rel-card">
           <div className="rel-card-title">📡 Antrian Laporan ({pendingCount} belum tersinkron)</div>
@@ -514,6 +517,7 @@ export default function RelawanApp() {
         <TabBtn id="beranda" current={tab} onClick={setTab} ico="🏠" label="Beranda" />
         <TabBtn id="sosialisasi" current={tab} onClick={setTab} ico="📣" label="Sebar" />
         <TabBtn id="kunjungan" current={tab} onClick={setTab} ico="🏘️" label="Kunjungan" />
+        <TabBtn id="rekrut" current={tab} onClick={setTab} ico="🧭" label="Rekrut" />
         <TabBtn id="c1" current={tab} onClick={setTab} ico="🗳️" label="Lapor C1" />
         <TabBtn id="insiden" current={tab} onClick={setTab} ico="🚨" label="Insiden" />
         <TabBtn id="ai" current={tab} onClick={setTab} ico="🧠" label="AI Lapangan" />

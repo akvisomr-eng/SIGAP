@@ -30,6 +30,7 @@ const GROUPS = [
   { label: 'Pemenangan', items: [
     ['/program', '🚀', 'Program & Kegiatan'],
     ['/keuangan', '💰', 'Keuangan & Serapan'],
+    ['/kunjungan', '🧭', 'Kunjungan & Rekrut'],
     ['/aspirasi', '📣', 'Aspirasi Masyarakat'],
     ['/usulan-program', '📝', 'Usulan Program (PAC→DPW)'],
     ['/forecast', '🔮', 'Forecast Suara 2029'],
@@ -67,6 +68,7 @@ const TITLES = {
   '/pengguna': 'Pengguna & Role Assignment',
   '/program': 'Program & Kegiatan Pemenangan',
   '/keuangan': 'Keuangan — Rencana vs Serapan',
+  '/kunjungan': 'Kunjungan & Rekrut Relawan (Visit Intelligence)',
   '/aspirasi': 'Aspirasi Masyarakat per Dapil',
   '/usulan-program': 'Usulan Program dari PAC / DPC',
   '/forecast': 'Forecast Perolehan Suara 2029',

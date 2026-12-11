@@ -12,7 +12,7 @@ export function Kpi({ label, value, sub, tone }) {
 
 export function StatusBadge({ status }) {
   const map = {
-    verified: ['b-green', 'Terverifikasi'], pending: ['b-gold', 'Menunggu'], rejected: ['b-red', 'Ditolak'], disputed: ['b-purple', 'Sengketa'],
+    verified: ['b-green', 'Terverifikasi'], pending: ['b-gold', 'Menunggu'], rejected: ['b-red', 'Ditolak'], disputed: ['b-purple', 'Sengketa'], approved: ['b-green', 'Disetujui'],
     baru: ['b-blue', 'Baru'], diproses: ['b-gold', 'Diproses'], selesai: ['b-green', 'Selesai'],
     diajukan: ['b-blue', 'Diajukan'], dipertimbangkan: ['b-gold', 'Dipertimbangkan'], disetujui: ['b-green', 'Disetujui'], ditolak: ['b-red', 'Ditolak'], dijalankan: ['b-green', 'Dijalankan'],
     berjalan: ['b-green', 'Berjalan'], selesai_program: ['b-gray', 'Selesai'], draft: ['b-gray', 'Draft'],

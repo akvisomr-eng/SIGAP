@@ -13,6 +13,7 @@ export const PAC_ITEMS = [
   { to: '/pac/tim', ico: '🤝', label: 'Tim Sukses & Saksi' },
   { to: '/pac/peta', ico: '🎨', label: 'Peta Politik (dari PAC)' },
   { to: '/pac/program', ico: '🚀', label: 'Program & Kegiatan' },
+  { to: '/pac/kunjungan', ico: '💰', label: 'Biaya & Kunjungan Rekrut' },
   { to: '/pac/usulan', ico: '📝', label: 'Usulan & Aspirasi' },
   { to: '/pac/tps', ico: '🟢', label: 'TPS Real-Time' },
   { to: '/pac/dps-dpt', ico: '🗳️', label: 'DPS & DPT' },

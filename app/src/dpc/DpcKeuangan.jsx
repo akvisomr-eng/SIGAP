@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { Link } from 'react-router-dom';
 import { Kpi, Table, ProgressBar, StatusBadge, downloadCSV, Modal, Field, notify, Empty } from '../components/ui.jsx';
+import { viStats, getCaps, capFor, rp } from '../lib/visitIntel.js';
 import { miliarShort, PROGRAMS } from '../lib/demoData.js';
 import { progForWilayah } from '../lib/scope.js';
 
@@ -41,6 +43,8 @@ export default function DpcKeuangan() {
     notify(`Realisasi Rp ${(amount / 1e9).toFixed(2)} miliar dicatat ke ${target.code}`);
   };
 
+  const viD = viStats({ regencyId: kab.id });
+  const dpcCap = capFor(getCaps(), kab.id);
   return (
     <>
       <div className="kpis">
@@ -87,6 +91,20 @@ export default function DpcKeuangan() {
           </tbody>
         </Table>
         <p className="mut small" style={{ marginTop: 10 }}>Realisasi tercatat per wilayah di perangkat ini dan ikut menambah kolom Terserap. Live: struktur `money.expense`/`money.budget_line` sudah tersedia; impor dari akuntansi partai menyusul setelah FY2029 ditutup.</p>
+      </div>
+
+
+      <div className="panel">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <h2 style={{ margin: 0, border: 0, padding: 0 }}>💰 Biaya Kunjungan Relawan (Visit Intelligence)</h2>
+          <Link className="btn secondary" to="/dpc/kunjungan">Buka Kunjungan &amp; Verifikasi →</Link>
+        </div>
+        <div className="kpis" style={{ marginTop: 10 }}>
+          <Kpi label="Menunggu verifikasi" value={viD.biayaPendingCount} sub={rp(viD.biayaPending)} tone="red" />
+          <Kpi label="Disetujui (total)" value={rp(viD.biayaDisetujui)} tone="good" />
+          <Kpi label="Batas daerah" value={rp(dpcCap)} sub="per kunjungan — DPW atur di menu Kunjungan" tone="gold" />
+        </div>
+        <p className="mut small">Biaya kunjungan relawan (konsumsi/transport dll) WAJIB nota + verifikasi berjenjang: ≤ batas PAC diverifikasi PAC, di atas batas DPC. Apa pun nominalnya tidak ada yang otomatis cair. Hanya wilayah kab/kota ini.</p>
       </div>
 
       {showForm && (

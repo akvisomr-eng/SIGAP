@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { Link } from 'react-router-dom';
 import { Kpi, Table, ProgressBar, StatusBadge, downloadCSV, Modal, Field, notify } from '../components/ui.jsx';
+import { viStats, getCaps, capFor, rp } from '../lib/visitIntel.js';
 import { demoMode } from '../lib/supabase.js';
 import { PROGRAMS as SEED, TOTAL_BUDGET, TOTAL_SPENT, miliarShort } from '../lib/demoData.js';
 
@@ -36,6 +38,8 @@ export default function Keuangan() {
     notify(`Realisasi Rp ${(amount / 1e9).toFixed(2)} miliar dicatat ke ${target.code}`);
   };
 
+  const viP = viStats({});
+  const provCap = capFor(getCaps(), 'default');
   return (
     <>
       <div className="kpis">
@@ -101,6 +105,20 @@ export default function Keuangan() {
           </tbody>
         </Table>
         <p className="mut small" style={{ marginTop: 10 }}>{demoMode ? 'Mode demo — realisasi tersimpan di browser & langsung menambah kolom Terserap.' : 'Live: struktur money.expense sudah tersedia; input via modul ini akan diaktifkan setelah money.budget_line terisi (Fiscal Year 2029).'}</p>
+      </div>
+
+
+      <div className="panel">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <h2 style={{ margin: 0, border: 0, padding: 0 }}>💰 Biaya Kunjungan Relawan (Visit Intelligence)</h2>
+          <Link className="btn secondary" to="/kunjungan">Buka Kunjungan &amp; Verifikasi →</Link>
+        </div>
+        <div className="kpis" style={{ marginTop: 10 }}>
+          <Kpi label="Menunggu verifikasi" value={viP.biayaPendingCount} sub={rp(viP.biayaPending)} tone="red" />
+          <Kpi label="Disetujui (total)" value={rp(viP.biayaDisetujui)} tone="good" />
+          <Kpi label="Batas daerah" value={rp(provCap)} sub="per kunjungan — DPW atur di menu Kunjungan" tone="gold" />
+        </div>
+        <p className="mut small">Biaya kunjungan relawan (konsumsi/transport dll) WAJIB nota + verifikasi berjenjang: ≤ batas PAC diverifikasi PAC, di atas batas DPC. Apa pun nominalnya tidak ada yang otomatis cair. Angka agregat seluruh Jawa Timur.</p>
       </div>
 
       {showForm && (
