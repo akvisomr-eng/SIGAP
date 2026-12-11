@@ -6,9 +6,9 @@ import { useAuth, PROVINCE_ROLES } from '../lib/auth.jsx';
 import { TPS_MASTER, KABKOTA, fmt } from '../lib/demoData.js';
 import { countdown, getGps, fileToScaledDataUrl, loadScope, saveScope } from '../lib/portal.js';
 import { enqueueReport, loadReports, removeReport, addReceipt, listReceipts } from '../lib/offlineQueue.js';
-import { encryptJson, decryptJson } from '../lib/cryptoVault.js';
 import ChatPanel from '../components/ChatPanel.jsx';
 import RekrutTab from '../components/RekrutTab.jsx';
+import KunjunganForm from '../components/KunjunganForm.jsx';
 import { ELECTION_KB, analyzeIncident } from '../lib/aiEngine.js';
 import { createEscalation } from '../lib/assist.js';
 
@@ -92,17 +92,7 @@ export default function RelawanApp() {
     { id: 'wa-4', judul: 'Ajakan hadir pengajian akbar PAC', jenis: 'Pesan WA', teks: 'Undangan: Pengajian Akbar PAC setempat — hadirkan warga. Lihat grup PAC untuk waktu & tempat.' },
   ];
   const [tugas, setTugas] = useState(() => load('sigap_relawan_tugas', { tersebar: 0, target: 30, doneIds: [] }));
-  const [kunjungan, setKunjungan] = useState([]);
-
-  // Brankas terenkripsi: muat antrean + kunjungan warga (migrasi plaintext lama otomatis & dihapus)
-  const persistKunjungan = async (rows) => {
-    try {
-      const env = await encryptJson(rows);
-      localStorage.setItem('sigap_relawan_kunjungan_enc', JSON.stringify(env));
-    } catch (e) {
-      notify('Gagal menyimpan kunjungan terenkripsi: ' + (e?.message || e), 'error');
-    }
-  };
+  // Brankas terenkripsi: muat antrean laporan
   React.useEffect(() => {
     (async () => {
       try {
@@ -113,22 +103,10 @@ export default function RelawanApp() {
       } finally {
         setQueueReady(true);
       }
-      try {
-        const raw = localStorage.getItem('sigap_relawan_kunjungan_enc');
-        if (raw) {
-          const dec = await decryptJson(JSON.parse(raw));
-          setKunjungan(Array.isArray(dec) ? dec : []);
-        } else {
-          const legacy = loadScope('sigap_relawan_kunjungan', []);
-          try { localStorage.removeItem('sigap_relawan_kunjungan'); } catch { /* sudah bersih */ }
-          if (Array.isArray(legacy) && legacy.length) { setKunjungan(legacy); await persistKunjungan(legacy); }
-        }
-      } catch { setKunjungan([]); }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const setMode = (m) => { setModeState(m); modeRef.current = m; save('sigap_relawan_mode', m); };
-  const [visit, setVisit] = useState({ rtRw: '', keperluan: 'coklit', catatan: '' });
   const [installPrompt, setInstallPrompt] = useState(null);
   React.useEffect(() => {
     const h = (e) => { e.preventDefault(); setInstallPrompt(e); };
@@ -142,14 +120,6 @@ export default function RelawanApp() {
       const next = { ...tugas, tersebar: tugas.tersebar + 1, doneIds: [...new Set([...(tugas.doneIds || []), item.id])] };
       setTugas(next); save('sigap_relawan_tugas', next);
     } catch { /* user batal share */ }
-  };
-  const tambahKunjungan = (e) => {
-    e.preventDefault();
-    if (!visit.rtRw.trim()) { notify('Isi RT/RW atau keterangan lokasi', 'error'); return; }
-    const next = [{ id: Date.now(), ...visit, rtRw: visit.rtRw.trim(), catatan: visit.catatan.trim(), created_at: new Date().toISOString() }, ...kunjungan];
-    setKunjungan(next); persistKunjungan(next);
-    setVisit({ rtRw: '', keperluan: 'coklit', catatan: '' });
-    notify('Kunjungan tercatat — laporkan rekap ke PAC Anda');
   };
   const pasangApk = async () => { if (!installPrompt) return; installPrompt.prompt(); try { await installPrompt.userChoice; } catch {} setInstallPrompt(null); };
 
@@ -368,28 +338,7 @@ export default function RelawanApp() {
       </main>}
 
       {tab === 'kunjungan' && <main className="relawan-body">
-        <form className="rel-card" onSubmit={tambahKunjungan}>
-          <div className="rel-card-title">🏘️ Kunjungan Rumah / Bantu Coklit</div>
-          <label className="rel-field"><span>RT/RW atau titik lokasi</span><input value={visit.rtRw} onChange={(e) => setVisit({ ...visit, rtRw: e.target.value })} placeholder="mis. RT 02/RW 03, Dusun Blega Barat" required /></label>
-          <label className="rel-field"><span>Keperluan</span><select value={visit.keperluan} onChange={(e) => setVisit({ ...visit, keperluan: e.target.value })}><option value="coklit">Coklit / pendataan warga</option><option value="sosialisasi">Sosialisasi program</option><option value="aspirasi">Serap aspirasi warga</option><option value="jemput-bola">Jemput bola (lansia/disabilitas)</option></select></label>
-          <label className="rel-field"><span>Catatan (jumlah KK, temuan, tindak lanjut)</span><textarea rows="2" value={visit.catatan} onChange={(e) => setVisit({ ...visit, catatan: e.target.value })} placeholder="mis. 12 KK ditemui, 3 warga belum terdaftar — sudah dicatat untuk pantarlih" /></label>
-          <button className="rel-save-btn" type="submit">💾 Simpan Kunjungan</button>
-          <p className="rel-hint">Data tersimpan <b>TERENKRIPSI (AES-256-GCM) di HP ini</b>. Rekap kunjungan tunjukkan ke PAC setempat saat pertemuan — jangan sebar data warga ke grup umum.</p>
-        </form>
-        <div className="rel-card">
-          <div className="rel-card-title">📊 Rekap Anda</div>
-          <div className="rel-grid2" style={{ textAlign: 'center' }}>
-            <div><b style={{ fontSize: 22 }}>{kunjungan.length}</b><small style={{ display: 'block', color: '#7fd6a4' }}>total kunjungan</small></div>
-            <div><b style={{ fontSize: 22 }}>{kunjungan.filter((k) => k.keperluan === 'coklit').length}</b><small style={{ display: 'block', color: '#7fd6a4' }}>kunjungan coklit</small></div>
-          </div>
-        </div>
-        {kunjungan.slice(0, 10).map((k) => (
-          <div key={k.id} className="rel-queue-item">
-            <div className="rel-queue-head"><b>🏘️ {k.rtRw}</b><span className="rel-status ok">{k.keperluan.toUpperCase()}</span></div>
-            <div className="rel-queue-body">{k.catatan || '—'}</div>
-            <div className="rel-queue-foot"><small>{new Date(k.created_at).toLocaleString('id-ID')}</small><button className="rel-delete" onClick={() => { const next = kunjungan.filter((x) => x.id !== k.id); setKunjungan(next); persistKunjungan(next); }}>Hapus</button></div>
-          </div>
-        ))}
+        <KunjunganForm profile={profile} />
       </main>}
 
       {tab === 'rekrut' && <RekrutTab profile={profile} />}
