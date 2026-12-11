@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Kpi, Table, StatusBadge, Modal, Field, notify } from '../components/ui.jsx';
+import AiAssistCard, { EscalationPanel } from '../components/AiAssistCard.jsx';
 import { useTable } from '../lib/useTable.js';
 import { demoMode } from '../lib/supabase.js';
 import { PROPOSALS, KABKOTA, miliarShort } from '../lib/demoData.js';
@@ -12,6 +13,7 @@ export default function UsulanProgram() {
   const [filter, setFilter] = useState('semua');
   const [showAjukan, setShowAjukan] = useState(false);
   const [confirmDel, setConfirmDel] = useState(null);
+  const [aiFor, setAiFor] = useState(null);
   const [ajukan, setAjukan] = useState({ title: '', regency_id: 3526, category: 'ekonomi', beneficiary_est: 5000, budget_proposed: 500000000, proposed_by_name: '', proposed_by_unit: 'DPC Bangkalan' });
   const filtered = rows.filter((r) => (filter === 'semua' ? true : r.status === filter));
   const open = rows.filter((r) => ['diajukan', 'dipertimbangkan'].includes(r.status)).length;
@@ -73,6 +75,7 @@ export default function UsulanProgram() {
                 <td className="small">{r.beneficiary_est != null ? Number(r.beneficiary_est).toLocaleString('id-ID') + ' jiwa' : '—'}</td>
                 <td><StatusBadge status={r.status} /></td>
                 <td style={{ whiteSpace: 'nowrap' }}>
+                  <button className="btn secondary small" onClick={() => setAiFor(r)}>🧠 AI</button>{' '}
                   {NEXT[r.status] && <button className="btn small" onClick={() => update(r.id, { status: NEXT[r.status] })}>{NEXT_LABEL[r.status]}</button>}{' '}
                   {['diajukan', 'dipertimbangkan'].includes(r.status) && <button className="btn danger small" onClick={() => update(r.id, { status: 'ditolak', review_note: 'Ditolak via dashboard' })}>Tolak</button>}{' '}
                   <button className="btn secondary small" onClick={() => setConfirmDel(r)}>Hapus</button>
@@ -83,6 +86,14 @@ export default function UsulanProgram() {
         </Table>
         <p className="mut small" style={{ marginTop: 10 }}>{demoMode ? 'Mode demo — tersimpan di browser.' : 'Live — terhubung service.program_proposal.'} Pengajuan via tombol “+ Ajukan Usulan”; review &amp; approval berjenjang tersedia di halaman ini.</p>
       </div>
+
+      <EscalationPanel toLevels={['dpw']} title="Eskalasi membutuhkan keputusan DPW" />
+
+      {aiFor && (
+        <Modal wide title={`🧠 Analisis AI — ${aiFor.code}`} onClose={() => setAiFor(null)} footer={<button className="btn" onClick={() => setAiFor(null)}>Tutup</button>}>
+          <AiAssistCard kind="proposal" proposal={aiFor} compact />
+        </Modal>
+      )}
 
       {showAjukan && (
         <Modal wide title="Ajukan usulan program (PAC/DPC/caleg)" onClose={() => setShowAjukan(false)}

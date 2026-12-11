@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Table, StatusBadge, Kpi, downloadCSV, Modal, Field, notify, Empty } from '../components/ui.jsx';
+import AiAssistCard, { EscalationPanel } from '../components/AiAssistCard.jsx';
 import { useTable } from '../lib/useTable.js';
 import { PROPOSALS, ASPIRASI, miliarShort } from '../lib/demoData.js';
 import { dapilToRegency, loadScope, saveScope } from '../lib/portal.js';
@@ -15,6 +16,7 @@ export default function PacUsulan() {
   const [showForm, setShowForm] = useState(false);
   const [ajukan, setAjukan] = useState({ title: '', category: 'ekonomi', beneficiary_est: 1000, budget_proposed: 150000000, proposed_by_name: '', proposed_by_unit: '' });
   const [aspirasiForm, setAspirasiForm] = useState({ subject: '', category: 'infrastruktur' });
+  const [aiFor, setAiFor] = useState(null);
 
   useEffect(() => { setAspirasi(loadScope(aspirasiKey, []) || []); }, [aspirasiKey]);
   const saveAspirasi = (next) => { setAspirasi(next); saveScope(aspirasiKey, next); };
@@ -61,10 +63,10 @@ export default function PacUsulan() {
         <div className="panel" style={{ margin: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}><h2 style={{ margin: 0, border: 0, padding: 0 }}>Usulan Program (PAC→DPW)</h2><button className="btn" onClick={() => setShowForm(true)}>+ Ajukan</button></div>
           <Table>
-            <thead><tr><th>Kode</th><th>Judul</th><th>Anggaran</th><th>Status</th></tr></thead>
+            <thead><tr><th>Kode</th><th>Judul</th><th>Anggaran</th><th>Status</th><th></th></tr></thead>
             <tbody>
-              {wilayah.map((p) => <tr key={p.id}><td><b>{p.code}</b></td><td className="small" style={{ maxWidth: 220 }}>{p.title}</td><td>{miliarShort(p.budget_proposed)}</td><td><StatusBadge status={p.status} /></td></tr>)}
-              {wilayah.length === 0 && <tr><td colSpan="4" className="mut">Belum ada usulan. PAC → DPC → DPW.</td></tr>}
+              {wilayah.map((p) => <tr key={p.id}><td><b>{p.code}</b></td><td className="small" style={{ maxWidth: 220 }}>{p.title}</td><td>{miliarShort(p.budget_proposed)}</td><td><StatusBadge status={p.status} /></td><td><button className="btn secondary small" onClick={() => setAiFor(p)}>🧠 AI</button></td></tr>)}
+              {wilayah.length === 0 && <tr><td colSpan="5" className="mut">Belum ada usulan. PAC → DPC → DPW.</td></tr>}
             </tbody>
           </Table>
         </div>
@@ -85,6 +87,14 @@ export default function PacUsulan() {
           </Table>
         </div>
       </div>
+
+      <EscalationPanel toLevels={['pac']} title="Eskalasi membutuhkan keputusan jenjang di atas (dari Relawan / AI)" />
+
+      {aiFor && (
+        <Modal title={`🧠 Analisis AI — ${aiFor.code}`} onClose={() => setAiFor(null)} wide footer={<button className="btn" onClick={() => setAiFor(null)}>Tutup</button>}>
+          <AiAssistCard kind="proposal" proposal={aiFor} />
+        </Modal>
+      )}
 
       {showForm && (
         <Modal title="Ajukan Usulan Program ke DPC/DPW" onClose={() => setShowForm(false)}

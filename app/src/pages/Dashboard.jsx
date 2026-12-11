@@ -4,6 +4,8 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 import { Kpi, ProgressBar, StatusBadge, Table } from '../components/ui.jsx';
 import { KABKOTA, PROGRAMS, TOTAL_BUDGET, TOTAL_SPENT, TPS_RESULTS, ASPIRASI, PROPOSALS, kabkotaTargets, fmt, miliarShort } from '../lib/demoData.js';
 import { runAllAgents, generateDailyBrief } from '../lib/ai/agents.js';
+import { EscalationPanel } from '../components/AiAssistCard.jsx';
+import { digestLines } from '../lib/aiEngine.js';
 
 export default function Dashboard() {
   const t = kabkotaTargets.totals;
@@ -18,6 +20,7 @@ export default function Dashboard() {
   const allFindings = runAllAgents();
   const critAi = allFindings.flatMap((x) => x.findings).filter((f) => f.severity === 'crit').length;
   const topActions = generateDailyBrief(allFindings).slice(0, 3);
+  const aiDigest = React.useMemo(() => digestLines({ level: 'dpw', incidentsPending: 0, proposalsPending: proposalsOpen, skEmpty: null }), [proposalsOpen]);
 
   const byRegion = useMemo(() => {
     const regions = {};
@@ -54,6 +57,15 @@ export default function Dashboard() {
           <Link className="btn" to="/ai">Buka War Room →</Link>
         </div>
       </div>
+
+      <div className="panel" style={{ borderColor: '#1e3a8a' }}>
+        <h2 style={{ margin: 0, border: 0, padding: 0 }}>🧠 Saran AI Hari Ini</h2>
+        <ul style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.8, fontSize: 13 }}>
+          {aiDigest.map((l, i) => <li key={i}>{l}</li>)}
+        </ul>
+        <p className="mut small" style={{ marginTop: 6 }}>Dihasilkan AI lokal-first (rule-based, offline, tanpa biaya API) di atas data dashboard. Analisis mendalam: buka menu Insiden / Usulan Program / Organisasi — AI menganalisa + menyiapkan eskalasi ke jenjang di atas.</p>
+      </div>
+      <EscalationPanel toLevels={['dpw']} title="Eskalasi membutuhkan keputusan DPW (dari DPC/PAC/Relawan / AI)" />
 
       <div className="kpis">
         <Kpi label="Kursi Kab/Kota 2024" value="34" sub="6/38 wilayah terisi data SL-terverifikasi" tone="blue" />

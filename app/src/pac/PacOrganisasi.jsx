@@ -2,6 +2,7 @@ import React from 'react';
 import { useOutletContext, Link } from 'react-router-dom';
 import { Kpi, Table, StatusBadge } from '../components/ui.jsx';
 import OrgAccessGuide from '../components/OrgAccessGuide.jsx';
+import OrgStruktur from '../components/OrgStruktur.jsx';
 import { estTpsFromDpt } from '../lib/portal.js';
 
 // Struktur organisasi & hak akses dari jenjang PAC — siapa berwenang di kecamatan ini
@@ -47,6 +48,7 @@ export default function PacOrganisasi() {
       </div>
 
       <OrgAccessGuide />
+          <OrgStruktur mode="pac" />
     </>
   );
 }

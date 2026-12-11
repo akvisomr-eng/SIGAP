@@ -4,6 +4,8 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { Kpi, ProgressBar, Table, Empty } from '../components/ui.jsx';
 import { fmt } from '../lib/demoData.js';
 import { estTpsFromDpt, loadScope } from '../lib/portal.js';
+import { digestLines } from '../lib/aiEngine.js';
+import { EscalationPanel } from '../components/AiAssistCard.jsx';
 
 const seedDesa = [
   { id: 1, desa: 'Blega', dpt: 2450, tercoklit: 1830 },
@@ -28,6 +30,7 @@ export default function PacRingkasan() {
   const pct = totalDpt > 0 ? (totalCoklit / totalDpt) * 100 : 0;
   const hadir = kader.filter((k) => k.hadir).length;
   const estTps = estTpsFromDpt(totalDpt || kab.dpt / Math.max(1, kab.pac || 1));
+  const aiLines = React.useMemo(() => digestLines({ level: 'pac', incidentsPending: 0, proposalsPending: 0, dpsCoverage: pct }), [pct]);
 
   return (
     <>
@@ -45,6 +48,13 @@ export default function PacRingkasan() {
         <Kpi label="Kader hadir" value={`${hadir}/${kader.length}`} tone={hadir === kader.length ? 'good' : 'gold'} />
         <Kpi label="Est. TPS kecamatan" value={fmt(estTps)} sub="±270 pemilih/TPS" tone="blue" />
       </div>
+      <div className="panel" style={{ borderColor: '#1e3a8a' }}>
+        <h2 style={{ margin: 0, border: 0, padding: 0 }}>🧠 Saran AI PAC</h2>
+        <ul style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.8, fontSize: 13 }}>{aiLines.map((l, i) => <li key={i}>{l}</li>)}</ul>
+        <p className="mut small" style={{ marginTop: 6 }}>AI lokal-first (offline). Analisis insiden: <Link to="/pac/insiden">Insiden 🧠</Link>. Analisis usulan: <Link to="/pac/usulan">Usulan 🧠</Link>. Struktur &amp; SK PAC: <Link to="/pac/organisasi">Organisasi</Link>.</p>
+      </div>
+      <EscalationPanel toLevels={['pac']} title="Keputusan dari jenjang di atas / AI untuk PAC" />
+
       {pct < 50 && <div className="alert">⚠️ Coklit baru {pct.toFixed(1)}% — kerahkan kader ke desa tertinggal (lihat tab Coklit) sebelum masa HM ditutup KPU.</div>}
 
       <div className="panel">

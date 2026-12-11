@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Kpi, Table, StatusBadge } from '../components/ui.jsx';
 import OrgAccessGuide from '../components/OrgAccessGuide.jsx';
+import OrgStruktur from '../components/OrgStruktur.jsx';
 import { KABKOTA, fmt } from '../lib/demoData.js';
 import { demoMode, supabase } from '../lib/supabase.js';
 import { useAuth } from '../lib/auth.jsx';
@@ -28,8 +29,8 @@ export default function Organisasi() {
       <div className="alert info">Pohon organisasi resmi (skema <code>core.party_unit</code>): <b>DPW Jawa Timur → DPC (38) → PAC (per kecamatan) → Ranting → Anak Ranting</b>. Terhubung ke <code>core.party_position</code> (pengurus), <code>field.page_worker</code> (kader/saksi), dan <code>ref.tps</code>.</div>
       <div className="kpis">
         <Kpi label="DPW" value="1" sub="DPW PPP Jawa Timur" tone="good" />
-        <Kpi label="DPC terverifikasi" value={`${dpcVerified}/38`} tone="gold" />
-        <Kpi label="PAC terdaftar" value={fmt(pacTotal)} sub={`Madura: ${pacMadura} PAC`} tone="blue" />
+        <Kpi label="DPC terverifikasi" value={`${KABKOTA.filter((k) => k.dpc === 'Terverifikasi').length}/38`} tone="gold" />
+        <Kpi label="PAC terdaftar" value={fmt(KABKOTA.reduce((a, k) => a + (k.pac || 0), 0))} sub={`Madura: ${KABKOTA.filter((k) => [3526, 3527, 3528, 3529].includes(k.id)).reduce((a, k) => a + (k.pac || 0), 0)} PAC`} tone="blue" />
         <Kpi label="Target struktur" value="38 DPC + 656 PAC" sub="1 PAC per kecamatan (total Jatim ±656)" />
       </div>
       <div className="panel">
@@ -48,7 +49,7 @@ export default function Organisasi() {
             ))}
           </tbody>
         </Table>
-        <p className="mut small" style={{ marginTop: 10 }}>DPC belum terverifikasi: {KABKOTA.length - dpcVerified}. Prioritas pembentukan mengikuti <code>docs/JATIM_SCOPE.md</code> (Madura ✅ → Tapal Kuda → Malang → Pantura → lainnya).</p>
+        <p className="mut small" style={{ marginTop: 10 }}>DPC belum terverifikasi: {KABKOTA.length - KABKOTA.filter((k) => k.dpc === 'Terverifikasi').length}. Prioritas pembentukan mengikuti <code>docs/JATIM_SCOPE.md</code> (Madura ✅ → Tapal Kuda → Malang → Pantura → lainnya).</p>
       </div>
 
       {(isAdmin || demoMode) && (
@@ -66,6 +67,7 @@ export default function Organisasi() {
         </div>
       )}
 
+      <OrgStruktur mode="province" />
       <OrgAccessGuide />
     </>
   );

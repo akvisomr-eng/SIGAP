@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Kpi, Table, StatusBadge, downloadCSV, Modal, Field, notify } from '../components/ui.jsx';
+import AiAssistCard, { EscalationPanel } from '../components/AiAssistCard.jsx';
 import { useTable } from '../lib/useTable.js';
 import { INCIDENTS } from '../lib/demoData.js';
 import { kabToken } from '../lib/scope.js';
@@ -11,6 +12,7 @@ export default function PacInsiden() {
   const { rows, insert, update } = useTable('incident', INCIDENTS, { schema: 'ops', limit: 500 });
   const wilayah = useMemo(() => (rows || []).filter((i) => Number(i.regency_id) === kab.id), [rows, kab.id]);
   const [showForm, setShowForm] = useState(false);
+  const [aiFor, setAiFor] = useState(null);
   const [form, setForm] = useState({ village: '', category: 'money_politics', severity: 'sedang', description: '' });
 
   const kritis = wilayah.filter((i) => ['kritis', 'tinggi'].includes(i.severity));
@@ -51,7 +53,7 @@ export default function PacInsiden() {
           </div>
         </div>
         <Table>
-          <thead><tr><th>Waktu</th><th>Desa/Kec.</th><th>Kategori</th><th>Severity</th><th>Deskripsi</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th>Waktu</th><th>Desa/Kec.</th><th>Kategori</th><th>Severity</th><th>Deskripsi</th><th>Status</th><th></th><th>🧠 AI</th></tr></thead>
           <tbody>
             {wilayah.map((i) => (
               <tr key={i.id}>
@@ -62,12 +64,21 @@ export default function PacInsiden() {
                 <td className="small" style={{ maxWidth: 260 }}>{i.description}</td>
                 <td><StatusBadge status={i.status} /></td>
                 <td>{!['ditangani', 'ditolak_laporan'].includes(i.status) && <button className="btn secondary small" onClick={() => update(i.id, { status: 'ditangani' })}>Tandai</button>}</td>
+                <td><button className="btn secondary small" onClick={() => setAiFor(i)}>🧠 Analisis</button></td>
               </tr>
             ))}
-            {wilayah.length === 0 && <tr><td colSpan="7" className="mut">Tidak ada insiden tercatat di {kecamatan}. Tetap waspada pada hari-H.</td></tr>}
+            {wilayah.length === 0 && <tr><td colSpan="8" className="mut">Tidak ada insiden tercatat di {kecamatan}. Tetap waspada pada hari-H.</td></tr>}
           </tbody>
         </Table>
       </div>
+
+      <EscalationPanel toLevels={['pac']} title="Eskalasi masuk ke PAC (dari Saksi/Relawan / AI)" />
+
+      {aiFor && (
+        <Modal title="🧠 Analisis AI — Insiden" onClose={() => setAiFor(null)} wide footer={<button className="btn" onClick={() => setAiFor(null)}>Tutup</button>}>
+          <AiAssistCard kind="incident" incident={aiFor} />
+        </Modal>
+      )}
 
       {showForm && (
         <Modal title="Lapor Insiden — PAC" onClose={() => setShowForm(false)}
