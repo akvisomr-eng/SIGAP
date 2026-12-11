@@ -38,13 +38,35 @@ export default function PacLaporan() {
   <p class="mut" style="margin-top:24px;border-top:1px solid #999;padding-top:8px">Dokumen operasional internal partai. Bukan hasil resmi KPU. Data DPT 2029 masih ESTIMASI sampai KPU menetapkan.</p>
   </body></html>`;
 
+  // Cetak via iframe tersembunyi — tidak bergantung pada izin popup browser.
   const printReport = () => {
-    const w = window.open('', '_blank', 'width=820,height=900');
-    if (!w) { notify('Popup diblokir browser — izinkan popup untuk cetak laporan', 'error'); return; }
-    w.document.write(html);
-    w.document.close();
-    w.focus();
-    w.print();
+    try {
+      const prev = document.getElementById('pac-print-frame');
+      if (prev) prev.remove();
+      const iframe = document.createElement('iframe');
+      iframe.id = 'pac-print-frame';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '0';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      document.body.appendChild(iframe);
+      const doc = iframe.contentWindow && iframe.contentWindow.document;
+      if (!doc) throw new Error('iframe document unavailable');
+      doc.open();
+      doc.write(html);
+      doc.close();
+      iframe.contentWindow.focus();
+      setTimeout(() => {
+        try { iframe.contentWindow.print(); } catch { /* abaikan — dialog cetak gagal terbuka */ }
+        setTimeout(() => iframe.remove(), 60000);
+      }, 150);
+      notify('Menyiapkan dokumen cetak… pilih “Simpan sebagai PDF” bila ingin arsip', 'ok');
+    } catch {
+      notify('Gagal menyiapkan dokumen cetak — coba lagi atau gunakan tombol CSV di bawah', 'error');
+    }
   };
 
   return (
