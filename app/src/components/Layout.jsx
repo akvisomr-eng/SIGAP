@@ -39,6 +39,7 @@ const GROUPS = [
   { label: 'Intelijen & Kepatuhan', items: [
     ['/ai', '🤖', 'War Room — Multi-Agent AI'],
     ['/regulasi', '⚖️', 'Pengetahuan Hukum & PKPU'],
+    ['/integrasi-evoting', '🔌', 'Integrasi & Kesiapan E-Voting'],
   ]},
   { label: 'Kampanye & Audiens', items: [
     ['/kampanye', '📣', 'Kampanye WA / SMS / Email / Medsos'],
@@ -75,6 +76,7 @@ const TITLES = {
   '/tps-realtime': 'Input Perolehan Suara TPS Real-Time',
   '/ai': 'War Room — Multi-Agent Analisator AI',
   '/regulasi': 'Pengetahuan Hukum Pemilu & PKPU',
+  '/integrasi-evoting': 'Integrasi & Kesiapan E-Voting',
   '/kampanye': 'Kampanye & Audiens — WA / SMS / Email / Medsos',
   '/laporan': 'Laporan & Ekspor Data',
   '/pengaturan': 'Pengaturan Aplikasi',

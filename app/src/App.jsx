@@ -17,6 +17,7 @@ import Pengguna from './pages/Pengguna.jsx';
 import Program from './pages/Program.jsx';
 import Keuangan from './pages/Keuangan.jsx';
 import Kunjungan from './pages/Kunjungan.jsx';
+import IntegrasiVoting from './pages/IntegrasiVoting.jsx';
 import Aspirasi from './pages/Aspirasi.jsx';
 import UsulanProgram from './pages/UsulanProgram.jsx';
 import Forecast from './pages/Forecast.jsx';
@@ -112,6 +113,7 @@ export default function App() {
         <Route path="/program" element={<Program />} />
         <Route path="/keuangan" element={<Keuangan />} />
         <Route path="/kunjungan" element={<Kunjungan />} />
+        <Route path="/integrasi-evoting" element={<IntegrasiVoting />} />
         <Route path="/aspirasi" element={<Aspirasi />} />
         <Route path="/usulan-program" element={<UsulanProgram />} />
         <Route path="/forecast" element={<Forecast />} />
